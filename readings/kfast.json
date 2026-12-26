@@ -263,5 +263,12 @@
   "dropped": {
     "maintenance_cover": "“1.25:1”, with words that are not in the document: “The Issuer shall ensure that the Interest Coverage Ratio is at least 1.25:1”",
     "put_price": "“101 per cent. or 100 per cent.”, with words that are not in the document: “The repurchase price per Bond shall be 101 per cent. of the Nominal Amount together with accrued but unpaid interest in the case of a Change of Control Event, a Listing Failure Event or a Delisting, and 100 per cent. of the Nominal Amount together with accrued but unpaid interest in the case of a Brinova Disposal or a Brinova Distribution.”"
+  },
+  "person": {
+    "put_price": {
+      "value": "101",
+      "page": 51,
+      "quote": "in the event of a Change of Control Event, a Listing Failure Event or a Delisting, 101 per cent. of the Nominal Amount"
+    }
   }
 }

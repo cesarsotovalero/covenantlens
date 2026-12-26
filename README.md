@@ -60,7 +60,7 @@ follows.
 | Is the calculation right? | It gives the ratio that the company itself reports in **18 of 18 quarters** of two companies, MEKO and Stillfront |
 | Does it read the contract right? | Two readers look for 30 terms, without seeing each other. On 12 bonds that were kept aside, 86 % of the values were the same, and **97 % of those were right**. The rest waits for a person |
 | Does the model make things up? | An answer counts only if the words that it quotes are in the document. It never calculates |
-| Can I check it? | Every value has its words and a link to the page |
+| Can I check it? | All 538 values of the 24 bonds have their words and a link to the page of the contract |
 | What if a sentence is not clear? | The page calculates both ways to read it, and asks you |
 
 [The whole test](docs/test.md), with what goes wrong and why.

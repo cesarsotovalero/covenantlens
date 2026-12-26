@@ -34,3 +34,8 @@ general_basket = "SEK 2"
 cross_default = "SEK 5"
 annual_report = "4"
 quarterly_report = "2"
+
+# The words for the values that neither reader found.
+[words]
+initial_amount = "The total Nominal Amount of the Initial Notes is SEK 200,000,000"
+first_call = "The Issuer may redeem all, but not only some, of the Notes on any CSD Business Day before the Maturity Date"

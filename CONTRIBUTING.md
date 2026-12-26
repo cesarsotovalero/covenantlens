@@ -56,5 +56,6 @@ cargo run --release -- record meko-2025 --model-url http://localhost:11434/v1
 
 1. Open the PDF file on the page *Open a bond*, let a model read it too, and decide every term.
 2. Save the test case into `bonds/`, and add the address of the document as `url`.
-3. Put the PDF file into `data/bonds/` under the same name, run `cargo run --release -- record <name>`, and commit the
-   files in `bonds/` and `readings/`.
+3. Put the PDF file into `data/bonds/` under the same name, and run `cargo run --release -- record <name>`.
+4. Run `npm run engine`. It stops at a value that neither reader found. Add its words to the file in `bonds/` under
+   `[words]`, as in `bonds/moment.toml`, and record the bond again. Then commit the files in `bonds/` and `readings/`.

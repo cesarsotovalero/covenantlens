@@ -387,5 +387,17 @@
       "page": 14,
       "quote": "The Notes constitute direct, unconditional, unsubordinated and secured obligations of the Issuer"
     }
+  },
+  "person": {
+    "first_call": {
+      "value": "0",
+      "page": 19,
+      "quote": "The Issuer may redeem all, but not only some, of the Notes on any CSD Business Day before the Maturity Date"
+    },
+    "initial_amount": {
+      "value": "SEK 200",
+      "page": 14,
+      "quote": "The total Nominal Amount of the Initial Notes is SEK 200,000,000"
+    }
   }
 }

@@ -34,3 +34,7 @@ general_basket = "none"
 cross_default = "SEK 25"
 annual_report = "4"
 quarterly_report = "2"
+
+# The words for the values that neither reader found.
+[words]
+incurrence_equity = "The Distribution Test is met if: (a) the Equity Ratio is greater than or equal to 25 per cent."

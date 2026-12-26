@@ -383,5 +383,22 @@
   },
   "dropped": {
     "base_rate": "“fixed”, with words that are not in the document: “”"
+  },
+  "person": {
+    "annual_report": {
+      "value": "6",
+      "page": 36,
+      "quote": "on its website not later than foursix (46) months after the expiry of each financial year"
+    },
+    "maintenance_leverage": {
+      "value": "8, 5.5 after 2027-06-30, 4 after 2028-06-30",
+      "page": 38,
+      "quote": "the Net Leverage Ratio in respect of any Reference Period ending on the Reference Date specified in column 1 below is less than the ratio set out in column 2"
+    },
+    "quarterly_report": {
+      "value": "3",
+      "page": 36,
+      "quote": "on its website not later than twothree (23) months after the expiry of each relevant"
+    }
   }
 }

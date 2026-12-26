@@ -9,7 +9,7 @@ use covenantlens::definitions::Definitions;
 use covenantlens::document::Document;
 use covenantlens::model;
 use covenantlens::server::{self, Model};
-use covenantlens::terms::{Date, TERMS};
+use covenantlens::terms::{Date, NONE, TERMS};
 use serde_json::{Value, json};
 
 /// Reads the terms of a bond, turns its covenants into formulas, and runs them on the reported numbers.
@@ -94,6 +94,7 @@ async fn main() -> Result<()> {
                 let path = Path::new("readings").join(format!("{name}.json"));
                 let document = Document::read(&data)?;
                 let mut record = read(&document, &cli.server).await?;
+                record.person = bond.person(&document).with_context(|| name.clone())?;
                 // Without a model, its earlier answers stay.
                 if cli.server.model_url.is_none()
                     && let Ok(old) = std::fs::read(&path)
@@ -312,11 +313,15 @@ fn library() -> Result<Value> {
         let mut words = BTreeMap::new();
         for (key, right) in &bond.terms {
             scores[usize::from(bond.kept_aside)].add(right, &record, key);
-            let mut found = [&record.rules, &record.model].into_iter().filter_map(|reader| reader.get(key));
+            let mut found = [&record.rules, &record.model, &record.person]
+                .into_iter()
+                .filter_map(|reader| reader.get(key));
             if let Some(found) =
                 found.find(|found| compare::same(&found.value, right) && found.page.is_some())
             {
                 words.insert(key.clone(), json!({ "page": found.page, "quote": found.quote }));
+            } else {
+                ensure!(right == NONE, "{id}: no words for {key}. Add them under [words] and run `record`");
             }
         }
         let values = |reader: &Reader| -> BTreeMap<String, String> {

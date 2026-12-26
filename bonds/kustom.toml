@@ -34,3 +34,7 @@ general_basket = "SEK 60"
 cross_default = "SEK 15"
 annual_report = "4"
 quarterly_report = "2"
+
+# The words for the values that neither reader found.
+[words]
+equity_claw = "following the occurrence of an Equity Listing Event, partially repay the Bonds"

@@ -509,6 +509,9 @@ tbody th {
 .scroll {
   overflow-x: auto;
 }
+.scroll + h2 {
+  margin-top: 2.5rem;
+}
 .market th[aria-sort] .link {
   font-weight: 700;
   color: var(--ink);
@@ -572,7 +575,7 @@ tbody th {
 }
 .reading {
   display: block;
-  white-space: nowrap;
+  max-width: 14rem;
 }
 .reading s {
   color: var(--quiet);

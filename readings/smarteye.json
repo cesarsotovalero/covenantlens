@@ -403,5 +403,12 @@
       "page": 1,
       "quote": "Senior Unsecured Floating Rate Bonds"
     }
+  },
+  "person": {
+    "maintenance_cash": {
+      "value": "12 months of interest",
+      "page": 27,
+      "quote": "equal to or exceed the lower of: (a) twelve (12) months’ interest payments under the Bonds"
+    }
   }
 }

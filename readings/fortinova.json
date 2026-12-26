@@ -320,5 +320,12 @@
       "page": 14,
       "quote": "The Bonds constitute direct, general, unconditional, unsubordinated and unsecured obligations of the Issuer"
     }
+  },
+  "person": {
+    "incurrence_equity": {
+      "value": "25",
+      "page": 25,
+      "quote": "The Distribution Test is met if: (a) the Equity Ratio is greater than or equal to 25 per cent"
+    }
   }
 }

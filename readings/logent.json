@@ -411,5 +411,12 @@
       "page": 20,
       "quote": "The Notes constitute direct, general, unconditional, unsubordinated and secured obligations of the Issuer"
     }
+  },
+  "person": {
+    "leases": {
+      "value": "not debt",
+      "page": 89,
+      "quote": "a lease which in accordance with the Accounting Principles applicable on 31 December 2018 is treated as an asset and a corresponding liability, shall continue to be classified in the same manner"
+    }
   }
 }

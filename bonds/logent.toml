@@ -34,3 +34,7 @@ general_basket = "SEK 33.75"
 cross_default = "SEK 8"
 annual_report = "4"
 quarterly_report = "2"
+
+# The words for the values that neither reader found.
+[words]
+leases = "a lease which in accordance with the Accounting Principles applicable on 31 December 2018 is treated as an asset and a corresponding liability, shall continue to be classified in the same manner"

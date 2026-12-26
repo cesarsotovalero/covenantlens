@@ -2,13 +2,15 @@
 
 use std::collections::BTreeMap;
 
+use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
 
 use crate::definitions::Definitions;
 use crate::document::{Document, Mark};
 use crate::formula::{self, Formula};
+use crate::model;
 use crate::rules::{self, Readings};
-use crate::terms::{Date, NONE, TERMS};
+use crate::terms::{self, Date, NONE, Reading, TERMS};
 
 /// A value with its words and their page.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -59,6 +61,9 @@ pub struct Record {
     /// Answers of the model that could not be used.
     #[serde(skip_serializing_if = "BTreeMap::is_empty", default)]
     pub dropped: BTreeMap<String, String>,
+    /// The values that only a person found.
+    #[serde(skip_serializing_if = "Reader::is_empty", default)]
+    pub person: Reader,
 }
 
 impl Record {
@@ -86,6 +91,24 @@ pub struct Bond {
     #[serde(default)]
     pub kept_aside: bool,
     pub terms: BTreeMap<String, String>,
+    /// The words that a person found for a value that neither reader found.
+    #[serde(default)]
+    pub words: BTreeMap<String, String>,
+}
+
+impl Bond {
+    /// Where the words of a person are in the document.
+    pub fn person(&self, document: &Document) -> Result<Reader> {
+        let mut readings = Readings::new();
+        for (key, words) in &self.words {
+            let term = terms::find(key).with_context(|| format!("there is no term {key}"))?;
+            let part = model::find(document, words)
+                .with_context(|| format!("the words for {key} are not in the document"))?;
+            let value = self.terms.get(key).with_context(|| format!("no value for {key}"))?.clone();
+            readings.insert(term.key, Reading { value, part: Some(part) });
+        }
+        Ok(found(document, &readings, false))
+    }
 }
 
 /// How two readings relate.
@@ -153,6 +176,25 @@ pub fn score<'a>(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_words_of_a_person_have_to_be_in_the_document() {
+        let document = Document::plain(include_str!("../examples/bond/terms.txt"));
+        let bond = |words: &str| Bond {
+            name: "Example".into(),
+            url: String::new(),
+            sha256: String::new(),
+            kept_aside: false,
+            terms: [("control_threshold".into(), "50".into())].into(),
+            words: [("control_threshold".into(), words.into())].into(),
+        };
+        let found = bond("more than fifty (50) per cent").person(&document).unwrap();
+        assert_eq!(
+            (found["control_threshold"].value.as_str(), found["control_threshold"].page),
+            ("50", Some(1))
+        );
+        assert!(bond("more than thirty (30) per cent").person(&document).is_err());
+    }
 
     #[test]
     fn agreement_is_counted_apart_from_being_right() {

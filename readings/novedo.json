@@ -417,5 +417,12 @@
       "page": 12,
       "quote": "The Bonds constitute direct, general, unconditional, unsubordinated and secured obligations of the Issuer"
     }
+  },
+  "person": {
+    "equity_claw": {
+      "value": "35",
+      "page": 83,
+      "quote": "in connection with an Equity Listing, redeem in part up to thirty-five (35.00) per cent. of the total aggregate Nominal Amount"
+    }
   }
 }

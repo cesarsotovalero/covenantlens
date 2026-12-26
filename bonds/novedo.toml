@@ -34,3 +34,7 @@ general_basket = "SEK 25"
 cross_default = "SEK 25"
 annual_report = "4"
 quarterly_report = "2"
+
+# The words for the values that neither reader found.
+[words]
+equity_claw = "in connection with an Equity Listing, redeem in part up to thirty-five (35.00) per cent. of the total aggregate Nominal Amount"

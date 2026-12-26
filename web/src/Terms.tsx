@@ -56,6 +56,11 @@ export function Terms({ sheet, terms, decide }: Props) {
           <li>
             <Glyph who="both" /> both, the same value
           </li>
+          {!sheet.own && (
+            <li>
+              <s>value</s> read wrongly
+            </li>
+          )}
         </ul>
         <table className="terms-table">
           <thead>
@@ -137,7 +142,7 @@ function Row(props: { sheet: Sheet; term: Term; picked: boolean; pick: () => voi
         )}
       </td>
       <td className="found">
-        {state === 'agree' && <Glyph who="both" />}
+        {state === 'agree' && <Reading who="both" keyOf={key} value={rules!} right={value!} />}
         {state === 'person' && 'you'}
         {state === 'none' && 'nobody'}
         {(state === 'differ' || state === 'one') && !sheet.own && (
@@ -152,7 +157,7 @@ function Row(props: { sheet: Sheet; term: Term; picked: boolean; pick: () => voi
   )
 }
 
-function Reading(props: { who: 'rules' | 'model'; keyOf: string; value: string; right: string }) {
+function Reading(props: { who: 'rules' | 'model' | 'both'; keyOf: string; value: string; right: string }) {
   return (
     <span className="reading">
       <Glyph who={props.who} />

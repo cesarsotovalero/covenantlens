@@ -93,6 +93,9 @@ compared letter by letter:
 | Level that changes | `4.9, 4.7 after 12m, 4.5 after 2026-12-31` |
 | The bond has no such term | `none` |
 
+The words behind a value come from the readers. Where both missed it, `[words]` has them, and `record` looks up their page.
+The page can't be built with a value that has no words.
+
 ## Not solved yet
 
 - A glossary without quotation marks. Without “…” around the terms, no definition is found, and the page says so.

@@ -34,3 +34,11 @@ general_basket = "SEK 20"
 cross_default = "SEK 10"
 annual_report = "4"
 quarterly_report = "2"
+
+# The words for the values that neither reader found.
+[words]
+incurrence_leverage = "the ratio of Net Total Debt to EBITDA is not greater than: (i) four point twenty-five (4.25) during the period from (and including) the Issue Date up to (and including) 31 March 2018; (ii) three point seventy-five (3.75) during the period from (and including) 1 April 2018 up to (and including) 31 March 2020; or (iii) three point twenty-five (3.25)"
+distribution_leverage = "“Distribution Test” is met if the ratio of Net Total Debt to EBITDA is not greater than three point twenty-five (3.25)"
+incurrence_cover = "the Interest Coverage Ratio exceeds: (i) three point zero (3.00) during the period from (and including) the Issue Date up to (and including) 31 March 2018; (ii) three point twenty-five (3.25) during the period from (and including) 1 April 2018 up to (and including) 31 March 2020; or (iii) three point five (3.50)"
+leases = "any leases treated as operating leases under the Accounting Principles as applicable on the Issue Date shall not, regardless of any subsequent changes or amendments of the Accounting Principles, be considered as finance or capital leases"
+cross_default = "in the aggregate exceeds an amount corresponding to SEK ten million (10,000,000)"

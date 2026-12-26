@@ -34,3 +34,7 @@ general_basket = "SEK 25"
 cross_default = "SEK 10"
 annual_report = "4"
 quarterly_report = "2"
+
+# The words for the values that neither reader found.
+[words]
+maintenance_cash = "equal to or exceed the lower of: (a) twelve (12) months’ interest payments under the Bonds"

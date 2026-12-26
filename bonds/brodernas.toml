@@ -34,3 +34,9 @@ general_basket = "SEK 5"
 cross_default = "SEK 5"
 annual_report = "6"
 quarterly_report = "3"
+
+# The words for the values that neither reader found.
+[words]
+maintenance_leverage = "the Net Leverage Ratio in respect of any Reference Period ending on the Reference Date specified in column 1 below is less than the ratio set out in column 2"
+annual_report = "on its website not later than foursix (46) months after the expiry of each financial year"
+quarterly_report = "on its website not later than twothree (23) months after the expiry of each relevant"

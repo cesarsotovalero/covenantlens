@@ -403,5 +403,12 @@
       "page": 22,
       "quote": "The Bonds constitute direct, unconditional, unsubordinated and secured obligations of the Issuer and shall at all times rank (i) without any preference among them, (ii) at least pari passu with all other senior creditors of the Issuer (except in respect of claims mandatorily preferred by law) and (i …"
     }
+  },
+  "person": {
+    "equity_claw": {
+      "value": "no limit",
+      "page": 24,
+      "quote": "following the occurrence of an Equity Listing Event, partially repay the Bonds"
+    }
   }
 }

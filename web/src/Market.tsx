@@ -20,7 +20,7 @@ const COLUMNS: { name: string; show: (s: Sheet) => string; sort: (s: Sheet) => n
     show: (s) => ({ none: 'none', 'no limit': 'all' })[s.terms.exceptional_cap!] ?? `up to ${s.terms.exceptional_cap} %`,
     sort: (s) => (s.terms.exceptional_cap === 'no limit' ? 1000 : (first(s.terms.exceptional_cap) ?? 0)),
   },
-  { name: 'Leases', show: (s) => (s.terms.leases === 'debt' ? 'debt' : 'not debt'), sort: (s) => s.terms.leases },
+  { name: 'Leases', show: (s) => (s.terms.leases === 'none' ? '–' : s.terms.leases!), sort: (s) => s.terms.leases },
   {
     name: 'Dividends, share of net profit',
     show: (s) => (s.terms.distribution_cap === 'none' ? '–' : shown('distribution_cap', s.terms.distribution_cap)),

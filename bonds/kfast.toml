@@ -34,3 +34,7 @@ general_basket = "none"
 cross_default = "SEK 25"
 annual_report = "4"
 quarterly_report = "2"
+
+# The words for the values that neither reader found.
+[words]
+put_price = "in the event of a Change of Control Event, a Listing Failure Event or a Delisting, 101 per cent. of the Nominal Amount"
