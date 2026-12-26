@@ -91,7 +91,7 @@ export function Open({ done }: { done: (sheet: Sheet) => void }) {
 }
 
 /** Connects a model, which reads the same file without knowing what the rules found. */
-export function Second({ sheet, change }: { sheet: Sheet; change: (sheet: Sheet) => void }) {
+export function Second({ sheet, change }: { sheet: Sheet; change: (update: (now?: Sheet) => Sheet | undefined) => void }) {
   const [server, setServer] = useState<Server>(LOCAL)
   const [names, setNames] = useState<string[]>([])
   const [progress, setProgress] = useState<[number, number]>()
@@ -116,18 +116,17 @@ export function Second({ sheet, change }: { sheet: Sheet; change: (sheet: Sheet)
     setError('')
     const { file } = sheet.own!
     const forms = file.forms()
-    let next: Sheet = { ...sheet, model: {}, own: { ...sheet.own!, dropped: {} } }
+    let model: Sheet['model'] = {}
+    let dropped: Record<string, string> = {}
     try {
       for (const [at, form] of forms.entries()) {
         setProgress([at, forms.length])
         const answers = file.answer(at, await ask(server, form), sheet.terms.issue_date)
-        next = {
-          ...next,
-          model: { ...next.model, ...answers.model },
-          own: { ...next.own!, dropped: { ...next.own!.dropped, ...answers.dropped } },
-        }
+        model = { ...model, ...answers.model }
+        dropped = { ...dropped, ...answers.dropped }
       }
-      change(settle(next))
+      // Meanwhile the person may have decided a term or opened another file.
+      change((now) => (now?.own?.file === file ? settle({ ...now, model, own: { ...now.own, dropped } }) : now))
     } catch (reason) {
       setError(`The model stopped: ${(reason as Error).message}`)
     }

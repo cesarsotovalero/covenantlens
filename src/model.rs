@@ -304,7 +304,8 @@ pub fn read(document: &Document, form: &Form, reply: &str, issued: Option<Date>)
     answers
 }
 
-/// The place of a quote, or of its longest part if the model left words out with "...". Gaps, quotation marks, points and the case of the letters may differ.
+/// The place of a quote, or of its longest part if the model left words out with "...". Gaps, quotation marks, points
+/// and the case of the letters may differ.
 pub fn find(document: &Document, quote: &str) -> Option<Range<usize>> {
     let mut parts: Vec<&str> = quote.split("...").flat_map(|part| part.split('…')).collect();
     parts.sort_by_key(|part| std::cmp::Reverse(part.len()));
