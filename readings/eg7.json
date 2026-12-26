@@ -140,5 +140,298 @@
       "page": 15,
       "quote": "constitute direct, general, unconditional, unsubordinated and unsecured"
     }
+  },
+  "earnings": {
+    "term": "Consolidated EBITDA",
+    "steps": [
+      {
+        "item": "profit",
+        "effect": "start",
+        "page": 22,
+        "quote": "“Consolidated EBITDA” means in respect of a Reference Period, the consolidated profit of the Group from ordinary activities according to the latest Financial Statement(s):"
+      },
+      {
+        "item": "tax",
+        "effect": "add",
+        "page": 22,
+        "quote": "before deducting any amount of tax on profits, gains or income paid or payable by any Group Company;"
+      },
+      {
+        "item": "finance_costs",
+        "effect": "add",
+        "page": 22,
+        "quote": "before deducting any Net Finance Charges;"
+      },
+      {
+        "item": "group_interest",
+        "effect": "leave",
+        "page": 23,
+        "quote": "not including any accrued interest owing to any Group Company;"
+      },
+      {
+        "item": "depreciation",
+        "effect": "add",
+        "page": 23,
+        "quote": "after adding back any amount attributable to the amortisation, depreciation or impairment of assets of Group Companies;"
+      },
+      {
+        "item": "exceptional_items",
+        "effect": "add",
+        "cap": {
+          "share": 0.15,
+          "before": true
+        },
+        "page": 23,
+        "quote": "before taking into account any Exceptional Items, in an aggregate amount not exceeding fifteen (15.00) per cent. of Consolidated EBITDA for the relevant Reference Period (prior to any adjustments for Exceptional Items);"
+      },
+      {
+        "item": "transaction_costs",
+        "effect": "add",
+        "page": 23,
+        "quote": "before deducting any Transaction Costs;"
+      },
+      {
+        "item": "minorities",
+        "effect": "deduct",
+        "page": 23,
+        "quote": "after deducting the amount of any profit (or adding back the amount of any loss) of any Group Company which is attributable to minority interests;"
+      },
+      {
+        "item": "associates",
+        "effect": "add",
+        "page": 23,
+        "quote": "plus or minus the Group’s share of the profits or losses (after finance costs and tax) of entities which are not part of the Group;"
+      },
+      {
+        "item": "derivatives",
+        "effect": "add",
+        "page": 23,
+        "quote": "before taking into account any unrealised gains or losses on any derivative instrument;"
+      },
+      {
+        "item": "disposals",
+        "effect": "add",
+        "page": 23,
+        "quote": "after adding back or deducting, as the case may be, the amount of any loss or gain against book value arising on a disposal of any asset (other than in the ordinary course of trading);"
+      },
+      {
+        "item": "revaluations",
+        "effect": "add",
+        "page": 23,
+        "quote": "before taking into account any gain or loss arising from an upward or downward revaluation of any other asset;"
+      },
+      {
+        "item": "debt_buybacks",
+        "effect": "add",
+        "page": 23,
+        "quote": "before taking into account any gains from debt buy-backs;"
+      },
+      {
+        "item": "earn_out_changes",
+        "effect": "add",
+        "page": 23,
+        "quote": "not including any revaluation of amounts payable under any Earn-Out Agreement;"
+      },
+      {
+        "item": "subordinated_interest",
+        "effect": "add",
+        "page": 23,
+        "quote": "and not including any accrued interest on Subordinated Debt."
+      }
+    ]
+  },
+  "net_debt": {
+    "term": "Net Interest Bearing Debt",
+    "steps": [
+      {
+        "item": "debt",
+        "effect": "start",
+        "page": 24,
+        "quote": "“Net Interest Bearing Debt” means the consolidated interest bearing Financial Indebtedness of the Group:"
+      },
+      {
+        "item": "leases",
+        "effect": "leave",
+        "page": 24,
+        "quote": "excluding any Financial Indebtedness related to any agreements under which a Group Company leases office space (Sw"
+      },
+      {
+        "item": "cash",
+        "effect": "deduct",
+        "page": 24,
+        "quote": "less the consolidated Cash"
+      },
+      {
+        "item": "earn_outs",
+        "effect": "leave",
+        "page": 24,
+        "quote": "excluding any amounts payable under the Earn-Out Agreement related to Daybreak Game Company LLC"
+      },
+      {
+        "item": "own_bonds",
+        "effect": "leave",
+        "page": 24,
+        "quote": "excluding any Bonds owned by the Issuer"
+      },
+      {
+        "item": "guarantees",
+        "effect": "leave",
+        "page": 24,
+        "quote": "guarantees"
+      },
+      {
+        "item": "subordinated",
+        "effect": "leave",
+        "page": 24,
+        "quote": "Subordinated Debt"
+      },
+      {
+        "item": "group_loans",
+        "effect": "leave",
+        "page": 24,
+        "quote": "and interest bearing Financial Indebtedness borrowed from any Group Company."
+      }
+    ]
+  },
+  "model_name": "gemma4:e4b-it-qat",
+  "model": {
+    "annual_report": {
+      "value": "4",
+      "page": 21,
+      "quote": "within four (4) months after the expiry of each financial year of the Group beginning with the financial year ending 31 December 2024"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 4,
+      "quote": "Base Rate” means 3-months STIBOR or any reference rate replacing 3-months STIBOR in accordance with Clause 18 (Base Rate Replacement"
+    },
+    "call_price": {
+      "value": "103.125",
+      "page": 5,
+      "quote": "103.125 per cent. of the Nominal Amount if the call option is exercised on or after the First Call Date up to (but excluding) the date falling twenty-eight (28) months after the First Issue Date"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 5,
+      "quote": "controlling, directly or indirectly, more than fifty (50.00) per cent. of the total number of voting shares of the Issuer"
+    },
+    "cross_default": {
+      "value": "none"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 15,
+      "quote": "The Bonds are denominated in SEK and each Bond is constituted by these Terms and Conditions"
+    },
+    "distribution_cap": {
+      "value": "50",
+      "page": 27,
+      "quote": "does not exceed fifty (50.00) per cent. of the Group’s consolidated net profit"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "15",
+      "page": 23,
+      "quote": "before taking into account any Exceptional Items, in an aggregate amount not exceeding fifteen (15.00) per cent. of Consolidated EBITDA for the relevant Reference Period (prior to any adjustments for Exceptional Items"
+    },
+    "first_call": {
+      "value": "24",
+      "page": 7,
+      "quote": "First Call Date” means the date falling twenty-four (24) months after the First Issue Date"
+    },
+    "general_basket": {
+      "value": "SEK 50",
+      "page": 10,
+      "quote": "not otherwise permitted by paragraphs (a) to (p) above, in an aggregate amount not at any time exceeding the higher of (i) SEK 50,000,000 (or its equivalent in any other currency or currencies) and (ii) twenty (20.00) per cent. of Consolidated EBITDA"
+    },
+    "incurrence_cover": {
+      "value": "2.75",
+      "page": 25,
+      "quote": "the Interest Coverage Ratio exceeds 2.75:1"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "2.5",
+      "page": 25,
+      "quote": "the Leverage Ratio is less than: 2.50:1"
+    },
+    "initial_amount": {
+      "value": "SEK 350",
+      "page": 15,
+      "quote": "The total aggregate nominal amount of the Initial Bonds is SEK 350,000,000 (the “Initial Bond Issue"
+    },
+    "isin": {
+      "value": "SE0023950720",
+      "page": 15,
+      "quote": "The ISIN for the Bonds is SE0023950720"
+    },
+    "issue_date": {
+      "value": "2025-02-28",
+      "page": 7,
+      "quote": "First Issue Date” means 28 February 2025"
+    },
+    "issuer": {
+      "value": "Enad Global 7 AB (publ)",
+      "page": 8,
+      "quote": "Issuer” means Enad Global 7 AB (publ), a public limited liability company incorporated in Sweden with reg. no. 556923-2837"
+    },
+    "leases": {
+      "value": "not debt",
+      "page": 24,
+      "quote": "excluding any Financial Indebtedness related to any agreements under which a Group Company leases office space (Sw. kontorshyresavtal) or other premises or sites"
+    },
+    "maintenance_cash": {
+      "value": "100",
+      "page": 24,
+      "quote": "the Available Liquidity is equal to or higher than SEK 100,000,000"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "3.5",
+      "page": 24,
+      "quote": "the Leverage Ratio is less than 3.50:1"
+    },
+    "margin": {
+      "value": "6.25",
+      "page": 8,
+      "quote": "Interest Rate” means the Base Rate plus 625 basis points per annum"
+    },
+    "maturity": {
+      "value": "2028-02-28",
+      "page": 9,
+      "quote": "Maturity Date” means 28 February 2028"
+    },
+    "maximum_amount": {
+      "value": "SEK 1000",
+      "page": 15,
+      "quote": "The maximum aggregate nominal amount of the Bonds will be an amount of up to SEK 1,000,000,000 which will be represented by Bonds, each of a nominal amount of SEK 1,250,000 or full multiples thereof (the “Initial Nominal Amount"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 20,
+      "quote": "at a price per Bond equal to one hundred and one (101.00) per cent. of the Nominal Amount"
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 21,
+      "quote": "within two (2) months after the expiry of each relevant interim period from and including the interim period ending 31 December 2024"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 15,
+      "quote": "The Bonds constitute direct, general, unconditional, unsubordinated and unsecured obligations of the Issuer and shall at all times rank pari passu with all direct, general unconditional, unsubordinated and unsecured obligations of the Issuer, except those obligations mandatorily preferred by law, an …"
+    }
   }
 }

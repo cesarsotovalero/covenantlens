@@ -140,5 +140,282 @@
       "page": 76,
       "quote": "constitute direct, general, unconditional, unsubordinated and secured"
     }
+  },
+  "earnings": {
+    "term": "Consolidated EBITDA",
+    "steps": [
+      {
+        "item": "profit",
+        "effect": "start",
+        "page": 64,
+        "quote": "“Consolidated EBITDA” means, in respect of the Reference Period, the consolidated profit of the Group from ordinary activities according to the latest Financial Statements (without double counting):"
+      },
+      {
+        "item": "tax",
+        "effect": "add",
+        "page": 64,
+        "quote": "(a) before deducting any amount of tax on profits, gains or income paid or payable by any Group Company;"
+      },
+      {
+        "item": "finance_costs",
+        "effect": "add",
+        "page": 64,
+        "quote": "(b) before taking into account any interest, commission, fees, discounts, prepayment fees, premiums or charges and other finance payments in respect of Financial Indebtedness whether paid, payable or capitalised by any Group Company (calculated on a consolidated basis) in respect of that Reference P …"
+      },
+      {
+        "item": "exceptional_items",
+        "effect": "add",
+        "cap": {
+          "share": 0.1,
+          "before": true
+        },
+        "page": 64,
+        "quote": "(c) before taking into account any extraordinary items and any non-recurring items which are not in line with the ordinary course of business of the Group (“Exceptional Items”), in an aggregate amount not exceeding ten (10.00) per cent. of Consolidated EBITDA for the relevant Reference Period (prior …"
+      },
+      {
+        "item": "transaction_costs",
+        "effect": "add",
+        "page": 64,
+        "quote": "(d) before taking into account any Transaction Costs;"
+      },
+      {
+        "item": "unknown",
+        "effect": "leave",
+        "page": 64,
+        "quote": "(e) before taking into account any costs derived from non-vested preferential shares paid by the Group as a part of any non-cash purchase price in connection with an acquisition of another entity;"
+      },
+      {
+        "item": "group_interest",
+        "effect": "leave",
+        "page": 64,
+        "quote": "(f) not including any accrued interest owing to any Group Company;"
+      },
+      {
+        "item": "subordinated_interest",
+        "effect": "add",
+        "page": 64,
+        "quote": "(g) not including any accrued interest on Subordinated Debt;"
+      },
+      {
+        "item": "derivatives",
+        "effect": "add",
+        "page": 64,
+        "quote": "(h) before taking into account any unrealised gains or losses on any derivative instrument (other than any derivative instruments which is accounted for on a hedge account basis);"
+      },
+      {
+        "item": "disposals",
+        "effect": "add",
+        "page": 64,
+        "quote": "(i) after adding back or deducting, as the case may be, the amount of any loss or gain against book value arising on a disposal of any asset (other than in the ordinary course of trading) and any loss or gain arising from an upward or downward revaluation of any asset;"
+      },
+      {
+        "item": "minorities",
+        "effect": "deduct",
+        "page": 64,
+        "quote": "(j) after deducting the amount of any profit (or adding back the amount of any loss) of any Group Company which is attributable to minority interests;"
+      },
+      {
+        "item": "associates",
+        "effect": "add",
+        "page": 64,
+        "quote": "(k) plus or minus the Group’s share of the profits or losses of entities which are not part of the Group; and"
+      },
+      {
+        "item": "depreciation",
+        "effect": "add",
+        "page": 64,
+        "quote": "(l) after adding back any amount attributable to the amortisation, depreciation or depletion of assets of members of the Group (including any amortisation or impairment of any goodwill arising on any acquisition)."
+      }
+    ]
+  },
+  "net_debt": {
+    "term": "Net Interest Bearing Debt",
+    "steps": [
+      {
+        "item": "debt",
+        "effect": "start",
+        "page": 69,
+        "quote": "“Net Interest Bearing Debt” means the consolidated interest bearing Financial Indebtedness of the Group (without double counting):"
+      },
+      {
+        "item": "leases",
+        "effect": "add",
+        "page": 66,
+        "quote": "“Finance Lease” means any lease or hire purchase contract, a liability under which would, in accordance with the Accounting Principles, be treated as a balance sheet liability."
+      },
+      {
+        "item": "guarantees",
+        "effect": "leave",
+        "page": 69,
+        "quote": "excluding guarantees"
+      },
+      {
+        "item": "subordinated",
+        "effect": "leave",
+        "page": 69,
+        "quote": "excluding any Subordinated Debt"
+      },
+      {
+        "item": "earn_outs",
+        "effect": "leave",
+        "page": 69,
+        "quote": "excluding any non-interest bearing Earn-out Financing"
+      },
+      {
+        "item": "group_loans",
+        "effect": "leave",
+        "page": 69,
+        "quote": "excluding any interest bearing Financial Indebtedness borrowed from any Group Company"
+      },
+      {
+        "item": "cash",
+        "effect": "deduct",
+        "page": 69,
+        "quote": "less Cash"
+      }
+    ]
+  },
+  "model_name": "gemma4:e4b-it-qat",
+  "model": {
+    "annual_report": {
+      "value": "4",
+      "page": 85,
+      "quote": "as soon as they are available, but in any event within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 15,
+      "quote": "Interest on the Bonds is paid at a rate equal to the sum of (i) 3-months STIBOR, plus (ii) 7.00 per cent. per annum"
+    },
+    "call_price": {
+      "value": "103.5",
+      "page": 63,
+      "quote": "a) if the call option is exercised on or after the First Issue Date to, but not including, the First Call Date, an amount equivalent to the sum of (i) 103.50 per cent. of the Nominal Amount and (ii) the remaining interest payments to, but not including, the First Call Date"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 18,
+      "quote": "acquiring or controlling, directly or indirectly, more than fifty (50.00) per cent. of the voting rights of the Issuer"
+    },
+    "cross_default": {
+      "value": "SEK 25",
+      "page": 96,
+      "quote": "the aggregate amount of Financial Indebtedness falling within paragraphs (a) to (c) above is less than SEK 25,000,000 (or its equivalent in any other currency or currencies"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 16,
+      "quote": "The Bonds are denominated in SEK"
+    },
+    "distribution_cap": {
+      "value": "50",
+      "page": 89,
+      "quote": "the aggregate amount paid (aggregated with all other Restricted Payments made by the Issuer the same financial year) does not exceed fifty (50.00) per cent. of the Group’s consolidated net profit according to the Annual Report for the previous financial year"
+    },
+    "distribution_leverage": {
+      "value": "2",
+      "page": 87,
+      "quote": "the Leverage Ratio is less than 2.00:1.00"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "10",
+      "page": 64,
+      "quote": "in an aggregate amount not exceeding ten (10.00) per cent. of Consolidated EBITDA for the relevant Reference Period (prior to any adjustments for Exceptional Items"
+    },
+    "first_call": {
+      "value": "18",
+      "page": 67,
+      "quote": "First Call Date” means the date falling eighteen (18) months after the First Issue Date"
+    },
+    "general_basket": {
+      "value": "SEK 25",
+      "page": 71,
+      "quote": "any other Financial Indebtedness not otherwise permitted by paragraphs (a) to (r) above, in an aggregate amount at any time not exceeding SEK 25,000,000 (or its equivalent in any other currency or currencies) (“Permitted Basket"
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "3",
+      "page": 87,
+      "quote": "The Debt Incurrence Test is met if: (a) the Leverage Ratio is less than 3.00:1.00; and (b) no Event of Default is continuing or would result from the expiry of a grace period, the giving of a notice, the making of any determination (or any combination of the foregoing) or from the relevant incurrenc …"
+    },
+    "initial_amount": {
+      "value": "SEK 1250",
+      "page": 76,
+      "quote": "The total nominal amount of the Initial Bonds is SEK 1,250,000,000 (“Initial Bond Issue"
+    },
+    "isin": {
+      "value": "SE0022240529",
+      "page": 1,
+      "quote": "ISIN: SE0022240529"
+    },
+    "issue_date": {
+      "value": "2024-09-23",
+      "page": 2,
+      "quote": "23 September 2024"
+    },
+    "issuer": {
+      "value": "Novedo Holding AB (publ)",
+      "page": 1,
+      "quote": "Novedo Holding AB (publ"
+    },
+    "leases": {
+      "value": "debt",
+      "page": 71,
+      "quote": "incurred under any Finance Lease of cars, office space (Sw. kontorshyresavtal), other premises or properties and other equipment or machinery in the ordinary course of"
+    },
+    "maintenance_cash": {
+      "value": "150",
+      "page": 86,
+      "quote": "the Minimum Cash is not less than SEK 150,000,000 on each Reference Date"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "4.5",
+      "page": 86,
+      "quote": "the Leverage Ratio is less than 4.50:1.00, calculated in accordance with the Clause 14.5 (Calculation principles"
+    },
+    "margin": {
+      "value": "7",
+      "page": 15,
+      "quote": "Interest on the Bonds is paid at a rate equal to the sum of (i) 3-months STIBOR, plus (ii) 7.00 per cent. per annum"
+    },
+    "maturity": {
+      "value": "2027-09-23",
+      "page": 15,
+      "quote": "Senior secured callable floating rate bonds in an aggregate principal amount of SEK 1,250,000,000 due 23 September 2027"
+    },
+    "maximum_amount": {
+      "value": "SEK 2000",
+      "page": 76,
+      "quote": "The aggregate amount of the bond loan will be an amount of up to SEK 2,000,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 18,
+      "quote": "at a price per Bond equal to one hundred and one (101.00) per cent. of the Nominal Amount"
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 85,
+      "quote": "as soon as they are available, but in any event within two (2) months after the end of each quarter of each of its financial years"
+    },
+    "ranking": {
+      "value": "secured",
+      "page": 12,
+      "quote": "The Bonds constitute direct, general, unconditional, unsubordinated and secured obligations of the Issuer"
+    }
   }
 }

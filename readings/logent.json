@@ -132,5 +132,284 @@
       "page": 98,
       "quote": "constitute direct, general, unconditional and secured"
     }
+  },
+  "earnings": {
+    "term": "EBITDA",
+    "steps": [
+      {
+        "item": "profit",
+        "effect": "start",
+        "page": 82,
+        "quote": "“EBITDA” means, for the Relevant Period, the consolidated profit of the Group from ordinary activities according to the latest Financial Report (without double counting):"
+      },
+      {
+        "item": "tax",
+        "effect": "add",
+        "page": 82,
+        "quote": "before deducting any amount of tax on profits, gains or income paid or payable by any Group Company;"
+      },
+      {
+        "item": "finance_costs",
+        "effect": "add",
+        "page": 82,
+        "quote": "before taking into account any interest, commission, fees, discounts, prepayment fees, premiums or charges and other finance payments whether paid, payable or capitalised by any Group Company (calculated on a consolidated basis) in respect of that Relevant Period;"
+      },
+      {
+        "item": "exceptional_items",
+        "effect": "add",
+        "cap": {
+          "share": 0.1,
+          "amount": 22.5,
+          "before": false,
+          "higher": true
+        },
+        "page": 83,
+        "quote": "before taking into account any exceptional, one off, non-recurring or extraordinary items in an aggregated amount not exceeding the higher of (i) SEK 22,500,000 and (ii) ten (10) per cent. of EBITDA of the Group pursuant to the most recently delivered Original Accounting Principles Report, in any Re …"
+      },
+      {
+        "item": "transaction_costs",
+        "effect": "add",
+        "page": 83,
+        "quote": "before taking into account any Transaction Costs;"
+      },
+      {
+        "item": "group_interest",
+        "effect": "leave",
+        "page": 83,
+        "quote": "not including any accrued interest owing to any Group Company;"
+      },
+      {
+        "item": "derivatives",
+        "effect": "add",
+        "page": 83,
+        "quote": "before taking into account any unrealized gains or losses on any derivative instrument (other than any derivative instruments which is accounted for on a hedge account basis);"
+      },
+      {
+        "item": "disposals",
+        "effect": "add",
+        "page": 83,
+        "quote": "after adding back or deducting, as the case may be, the amount of any loss or gain against book value arising on a disposal of any asset (other than in the ordinary course of trading) and any loss or gain arising from an upward or downward revaluation of any asset;"
+      },
+      {
+        "item": "minorities",
+        "effect": "deduct",
+        "page": 83,
+        "quote": "after deducting the amount of any profit (or adding back the amount of any loss) of any Group Company which is attributable to minority interests;"
+      },
+      {
+        "item": "associates",
+        "effect": "add",
+        "page": 83,
+        "quote": "plus or minus the Group’s share of the profits or losses of entities which are not part of the Group;"
+      },
+      {
+        "item": "unknown",
+        "effect": "leave",
+        "page": 83,
+        "quote": "minus any gain arising from any purchase of Notes (or the Subsequent Notes, as applicable) by the Issuer;"
+      },
+      {
+        "item": "insurance",
+        "effect": "add",
+        "page": 83,
+        "quote": "after adding any amounts claimed under loss of profit, business interruption or equivalent insurance;"
+      },
+      {
+        "item": "unknown",
+        "effect": "leave",
+        "page": 83,
+        "quote": "before taking into account any income or charge attributable to a post-employment benefit scheme other than the current service costs and any past service costs and curtailments and settlements attributable to the scheme;"
+      },
+      {
+        "item": "depreciation",
+        "effect": "add",
+        "page": 83,
+        "quote": "and after adding back any amount attributable to the amortization, depreciation or depletion of assets (including any amortisation or impairment of any goodwill arising on any acquisition)."
+      },
+      {
+        "item": "lease_costs",
+        "effect": "deduct",
+        "page": 89,
+        "quote": "“Original Accounting Principles Report” means a report on EBITDA and Net Debt calculated on the basis that the amount of any liability under any existing or future finance leases, a lease which in accordance with the Accounting Principles applicable on 31 December 2018 is treated as an asset and a c …"
+      }
+    ]
+  },
+  "net_debt": {
+    "term": "Net Debt",
+    "steps": [
+      {
+        "item": "debt",
+        "effect": "start",
+        "page": 88,
+        "quote": "“Net Debt” means on a Group consolidated basis as set out in the most recently delivered Original Accounting Principles Report (i) the aggregate amount of all interest-bearing obligations (excluding Financial Indebtedness under Notes and any Subsequent Notes held by the Issuer or a Group Company, an …"
+      },
+      {
+        "item": "leases",
+        "effect": "add",
+        "page": 84,
+        "quote": "“Financial Indebtedness” means any indebtedness in respect of: monies borrowed or raised (including under bank financing or Market Loans); the amount of any liability in respect of any lease or hire purchase contract (which in accordance with the Accounting Principles is treated as a balance sheet l …"
+      },
+      {
+        "item": "own_bonds",
+        "effect": "leave",
+        "page": 88,
+        "quote": "and any Subsequent Notes held by the Issuer or a Group Company"
+      },
+      {
+        "item": "subordinated",
+        "effect": "leave",
+        "page": 88,
+        "quote": "any Shareholder Debt"
+      },
+      {
+        "item": "group_loans",
+        "effect": "leave",
+        "page": 88,
+        "quote": "and Financial Indebtedness under any permitted intra-Group loans"
+      },
+      {
+        "item": "cash",
+        "effect": "deduct",
+        "page": 88,
+        "quote": "freely available cash in hand or at a bank"
+      }
+    ]
+  },
+  "model_name": "gemma4:e4b-it-qat",
+  "model": {
+    "annual_report": {
+      "value": "4",
+      "page": 109,
+      "quote": "as soon as the same become available, but in any event within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 19,
+      "quote": "Interest on the Notes will be paid at a floating rate of threemonth STIBOR plus 6.25 per cent. per annum"
+    },
+    "call_price": {
+      "value": "103.125",
+      "page": 22,
+      "quote": "at any time from and including the First Call Date to, but excluding, the first Business Day falling twenty-four (24) months after the First Issue Date, an amount per Note equal to 103.125 per cent. of the Nominal Amount, together with accrued but unpaid interest"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 22,
+      "quote": "cease to own and control more than 50 per cent. of the shares and votes of the Issuer"
+    },
+    "cross_default": {
+      "value": "none"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 2,
+      "quote": "denominated in SEK"
+    },
+    "distribution_cap": {
+      "value": "50",
+      "page": 92,
+      "quote": "Permitted Distribution Amount” means, for each financial year, fifty (50) per cent. of the consolidated net profit"
+    },
+    "distribution_leverage": {
+      "value": "2.5",
+      "page": 116,
+      "quote": "the Leverage Ratio is less than 2.50:1"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "10",
+      "page": 83,
+      "quote": "before taking into account any exceptional, one off, non-recurring or extraordinary items in an aggregated amount not exceeding the higher of (i) SEK 22,500,000 and (ii) ten (10) per cent. of EBITDA of the Group pursuant to the most recently delivered Original Accounting Principles Report, in any Re …"
+    },
+    "first_call": {
+      "value": "18",
+      "page": 22,
+      "quote": "First Call Date Means the date falling eighteen (18) months after the First Issue Date"
+    },
+    "general_basket": {
+      "value": "SEK 33.75",
+      "page": 91,
+      "quote": "if not permitted by any of paragraphs (a) – (u) above which does not in aggregate at any time does not exceed the higher of SEK 33,750,000 (or its equivalent in other currencies) and 15 per cent. of EBITDA of the Group"
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "4, 3.5 after 18m",
+      "page": 116,
+      "quote": "the Leverage Ratio is, if being tested on or before the day falling eighteen (18) months after the First Issue Date, less than 4.00:1, or, if being tested thereafter, less than 3.50:1"
+    },
+    "initial_amount": {
+      "value": "SEK 850",
+      "page": 2,
+      "quote": "in an initial amount of SEK 850,000,000"
+    },
+    "isin": {
+      "value": "SE0021021193",
+      "page": 1,
+      "quote": "ISIN: SE0021021193"
+    },
+    "issue_date": {
+      "value": "2023-12-05",
+      "page": 19,
+      "quote": "First Issue Date 5 December 2023"
+    },
+    "issuer": {
+      "value": "SSCP Lager Bidco AB (publ)",
+      "page": 1,
+      "quote": "SSCP Lager Bidco AB (publ"
+    },
+    "leases": {
+      "value": "debt",
+      "page": 91,
+      "quote": "incurred in the ordinary course of business pursuant to any lease or hire purchase contract which according to the Accounting Principles applicable prior to 31 December 2018 would be treated as an operating lease"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "6.25",
+      "page": 87,
+      "quote": "Margin” means 6.25 per cent. per annum"
+    },
+    "maturity": {
+      "value": "2026-12-05",
+      "page": 22,
+      "quote": "Final Maturity Date Means the date falling three (3) years after the First Issue Date"
+    },
+    "maximum_amount": {
+      "value": "SEK 1300",
+      "page": 19,
+      "quote": "The aggregate nominal amount of the note loan will be an amount of up to a maximum of SEK 1,300,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 22,
+      "quote": "each Noteholder, during a period of twenty (20) Business Days following a notice from the Issuer of the Change of Control Event"
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 109,
+      "quote": "as soon as the same become available, but in any event within two (2) months after the end of each quarter"
+    },
+    "ranking": {
+      "value": "secured",
+      "page": 20,
+      "quote": "The Notes constitute direct, general, unconditional, unsubordinated and secured obligations of the Issuer"
+    }
   }
 }

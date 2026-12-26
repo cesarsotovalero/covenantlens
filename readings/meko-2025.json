@@ -132,5 +132,223 @@
       "page": 15,
       "quote": "constitute direct, general, unconditional, unsubordinated and unsecured"
     }
+  },
+  "earnings": {
+    "term": "EBITDA",
+    "steps": [
+      {
+        "item": "profit",
+        "effect": "start",
+        "page": 6,
+        "quote": "“EBITDA” means the consolidated earnings before interest, taxes and depreciation and amortization on tangible and intangible assets of the Group, as shown in the Financial Report but after excluding any cost for any Operating Lease."
+      },
+      {
+        "item": "tax",
+        "effect": "add",
+        "page": 6,
+        "quote": "“EBITDA” means the consolidated earnings before interest, taxes and depreciation and amortization on tangible and intangible assets of the Group, as shown in the Financial Report but after excluding any cost for any Operating Lease."
+      },
+      {
+        "item": "finance_costs",
+        "effect": "add",
+        "page": 6,
+        "quote": "“EBITDA” means the consolidated earnings before interest, taxes and depreciation and amortization on tangible and intangible assets of the Group, as shown in the Financial Report but after excluding any cost for any Operating Lease."
+      },
+      {
+        "item": "depreciation",
+        "effect": "add",
+        "page": 6,
+        "quote": "“EBITDA” means the consolidated earnings before interest, taxes and depreciation and amortization on tangible and intangible assets of the Group, as shown in the Financial Report but after excluding any cost for any Operating Lease."
+      },
+      {
+        "item": "lease_costs",
+        "effect": "leave",
+        "or": "deduct",
+        "page": 6,
+        "quote": "but after excluding any cost for any Operating Lease."
+      }
+    ]
+  },
+  "net_debt": {
+    "term": "Net Debt",
+    "steps": [
+      {
+        "item": "debt",
+        "effect": "start",
+        "page": 9,
+        "quote": "“Net Debt” means (i) the consolidated interest-bearing debt of the Group as shown in the Financial Report (excluding pension liabilities, Operating Lease, liabilities under Finance Leases, liabilities under hedging arrangements relating to fx or interest derivatives and subordinated debt), less (ii) …"
+      },
+      {
+        "item": "leases",
+        "effect": "leave",
+        "page": 9,
+        "quote": "excluding pension liabilities, Operating Lease"
+      },
+      {
+        "item": "pensions",
+        "effect": "leave",
+        "page": 9,
+        "quote": "excluding pension liabilities"
+      },
+      {
+        "item": "hedging",
+        "effect": "leave",
+        "page": 9,
+        "quote": "liabilities under hedging arrangements relating to fx or interest derivatives"
+      },
+      {
+        "item": "subordinated",
+        "effect": "leave",
+        "page": 9,
+        "quote": "and subordinated debt"
+      },
+      {
+        "item": "cash",
+        "effect": "deduct",
+        "page": 9,
+        "quote": "Cash"
+      },
+      {
+        "item": "own_bonds",
+        "effect": "deduct",
+        "page": 9,
+        "quote": "any Bonds held by any Group Company."
+      }
+    ]
+  },
+  "model_name": "gemma4:e4b-it-qat",
+  "model": {
+    "annual_report": {
+      "value": "4",
+      "page": 22,
+      "quote": "as soon as the same become available, but in any event within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 8,
+      "quote": "Interest Rate” means STIBOR (3 months) plus 2.15 per cent. per annum"
+    },
+    "call_price": {
+      "value": "100",
+      "page": 20,
+      "quote": "at an amount per Bond equal to 100 per cent. of the Nominal Amount together with accrued but unpaid Interest"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 6,
+      "quote": "acquiring fifty (50) per cent or more of the shares in the Issuer or otherwise establishing control over fifty (50) per cent. or more of the shares and/or votes in the Issuer"
+    },
+    "cross_default": {
+      "value": "SEK 50",
+      "page": 28,
+      "quote": "provided that no Event of Default will occur under this paragraph (c) if the aggregate amount of Financial Indebtedness referred to herein is less than SEK 50,000,000 (or its equivalent in other currencies"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 7,
+      "quote": "SEK 1,250,000,000 existing bonds issued by the Issuer (with ISIN: SE0015660022"
+    },
+    "distribution_cap": {
+      "value": "none"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "none"
+    },
+    "first_call": {
+      "value": "6",
+      "page": 20,
+      "quote": "The Issuer may redeem all, but not some only, of the outstanding Bonds in full any time from and including the first Business Day falling six (6) months prior to the Final Maturity Date to, but excluding, the Final Maturity Date"
+    },
+    "general_basket": {
+      "value": "1.75%",
+      "page": 11,
+      "quote": "not permitted by paragraphs (a) to (q) above incurred in the ordinary course of the Group’s business and in an aggregate amount not at any time exceeding 1.75 per cent. of the total consolidated assets of the Group"
+    },
+    "incurrence_cover": {
+      "value": "3",
+      "page": 24,
+      "quote": "EBITDA to Net Interest Expenses Ratio for the latest Test Period is equal to or greater than 3.00:1.00"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "3.5",
+      "page": 24,
+      "quote": "the Net Debt to EBITDA Ratio for the latest Test Period is not greater than three point five (3.50"
+    },
+    "initial_amount": {
+      "value": "SEK 1250",
+      "page": 15,
+      "quote": "The Total Nominal Amount of the Initial Bonds is SEK 1,250,000,000"
+    },
+    "isin": {
+      "value": "SE0025159254",
+      "page": 15,
+      "quote": "The ISIN of the Bonds is SE0025159254"
+    },
+    "issue_date": {
+      "value": "2025-06-18",
+      "page": 8,
+      "quote": "First Issue Date” means 18 June 2025"
+    },
+    "issuer": {
+      "value": "MEKO AB (publ)",
+      "page": 8,
+      "quote": "Issuer” means MEKO AB (publ), a public limited liability company incorporated under the laws of Sweden with Reg. No. 556392-1971"
+    },
+    "leases": {
+      "value": "not debt",
+      "page": 9,
+      "quote": "Net Debt” means (i) the consolidated interest-bearing debt of the Group as shown in the Financial Report (excluding pension liabilities, Operating Lease, liabilities under Finance Leases, liabilities under hedging arrangements relating to fx or interest derivatives and subordinated debt), less (ii) …"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "2.15",
+      "page": 8,
+      "quote": "Interest Rate” means STIBOR (3 months) plus 2.15 per cent. per annum"
+    },
+    "maturity": {
+      "value": "2030-06-18",
+      "page": 7,
+      "quote": "Final Maturity Date” means the date falling five (5) years after the First Issue Date"
+    },
+    "maximum_amount": {
+      "value": "SEK 2000",
+      "page": 15,
+      "quote": "The maximum Total Nominal Amount of the Bonds (the Initial Bonds and all Subsequent Bonds) may not exceed SEK 2,000,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 21,
+      "quote": "each Bondholder shall during a period of twenty (20) Business Days from the effective date of a notice from the Issuer of the Change of Control Event, a De-listing Event or Listing Failure Event, as the case may be, pursuant to Clause 10.1.2 (after which time period such right shall lapse), have the …"
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 22,
+      "quote": "as soon as the same become available, but in any event within two (2) months after the end of each quarter of its financial year"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 15,
+      "quote": "The Bonds constitute direct, general, unconditional, unsubordinated and unsecured obligations of the Issuer and shall at all times rank pari passu with all direct, general, unconditional, unsubordinated and unsecured obligations of the Issuer"
+    }
   }
 }
