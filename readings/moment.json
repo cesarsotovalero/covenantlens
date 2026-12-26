@@ -1,0 +1,403 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 21,
+      "quote": "but in any event within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 7,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "100",
+      "page": 19,
+      "quote": "Issuer may redeem all, but not only some, of the Notes on any CSD Business Day before the Maturity Date at a price equal to 100 per cent"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 3,
+      "quote": "more than 50 per cent."
+    },
+    "cross_default": {
+      "value": "SEK 5",
+      "page": 27,
+      "quote": "due and payable without such prior written request). 15.3 Payment Cross Default and Cross-Acceleration Any Financial Indebtedness of a Group Company is not paid when due as extended by any originally applicable grace period or is declared to be due and payable prior to its specified maturity as a re …"
+    },
+    "currency": {
+      "value": "none"
+    },
+    "distribution_cap": {
+      "value": "none"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "10",
+      "page": 4,
+      "quote": "(c) excluding any items (positive or negative) of a one off, non-recurring, non-operational, extraordinary, unusual or exceptional nature (including, without limitation, restructuring expenditures), provided that such items in no event shall exceed an aggregate amount of the higher of (i) SEK 5,000, …"
+    },
+    "first_call": {
+      "value": "12",
+      "page": 6,
+      "quote": "means the date falling twelve (12) months after"
+    },
+    "general_basket": {
+      "value": "SEK 2",
+      "page": 10,
+      "quote": "not permitted by the preceding paragraphs and the outstanding amount of which does not exceed SEK 2,000,000"
+    },
+    "incurrence_cover": {
+      "value": "2",
+      "page": 22,
+      "quote": "2.00:1.00"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "3",
+      "page": 22,
+      "quote": "3.00:1.00"
+    },
+    "initial_amount": {
+      "value": "none"
+    },
+    "isin": {
+      "value": "SE0010985978",
+      "page": 1,
+      "quote": "ISIN: SE0010985978"
+    },
+    "issue_date": {
+      "value": "2018-03-27",
+      "page": 6,
+      "quote": "27 March 2018"
+    },
+    "issuer": {
+      "value": "Moment Group AB (publ)",
+      "page": 7,
+      "quote": "means Moment Group AB (publ)"
+    },
+    "leases": {
+      "value": "debt",
+      "page": 5,
+      "quote": "“Finance Lease” means any finance leases, to the extent the arrangement is or would have been treated as a finance or a capital lease in accordance with IFRS (a lease which in the accounts of the Group is treated as an asset and a corresponding liability), and for the avoidance of doubt, any leases …"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "6.75",
+      "page": 7,
+      "quote": "6.75 per cent."
+    },
+    "maturity": {
+      "value": "none"
+    },
+    "maximum_amount": {
+      "value": "none"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 20,
+      "quote": "right to request that all, or only some, of its Notes be repurchased at a price per Note equal to one hundred and one (101) per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 21,
+      "quote": "but in any event within two (2) months after the end of each quarter"
+    },
+    "ranking": {
+      "value": "secured",
+      "page": 14,
+      "quote": "constitute direct, unconditional, unsubordinated and secured"
+    }
+  },
+  "earnings": {
+    "term": "EBITDA",
+    "steps": [
+      {
+        "item": "profit",
+        "effect": "start",
+        "page": 4,
+        "quote": "“EBITDA” means, in respect of the Relevant Period, the consolidated profit of the Group from ordinary activities according to the latest Financial Report(s), without double counting and in each case, if and only to the extent these items arise during the Relevant Period:"
+      },
+      {
+        "item": "tax",
+        "effect": "add",
+        "page": 4,
+        "quote": "(a) before deducting any amount of tax on profits, gains or income paid or payable by any Group Company;"
+      },
+      {
+        "item": "finance_costs",
+        "effect": "add",
+        "page": 4,
+        "quote": "(b) before deducting any Net Finance Charges;"
+      },
+      {
+        "item": "exceptional_items",
+        "effect": "add",
+        "cap": {
+          "share": 0.1,
+          "amount": 5.0,
+          "before": false,
+          "higher": true
+        },
+        "page": 4,
+        "quote": "(c) excluding any items (positive or negative) of a one off, non-recurring, non-operational, extraordinary, unusual or exceptional nature (including, without limitation, restructuring expenditures), provided that such items in no event shall exceed an aggregate amount of the higher of (i) SEK 5,000, …"
+      },
+      {
+        "item": "transaction_costs",
+        "effect": "add",
+        "page": 4,
+        "quote": "(d) excluding any Transaction Costs;"
+      },
+      {
+        "item": "derivatives",
+        "effect": "add",
+        "page": 4,
+        "quote": "(e) before taking into account any unrealised gains or losses in relation to any currency exchange or on any derivative instrument (other than any derivative instruments which are accounted for on a hedge account basis);"
+      },
+      {
+        "item": "share_based_pay",
+        "effect": "add",
+        "page": 4,
+        "quote": "(g) after adding back the amount of acquisition costs relating to any stock based compensation made to departing management and costs or provisions relating to share incentive schemes of the Group to the extent deducted;"
+      },
+      {
+        "item": "disposals",
+        "effect": "add",
+        "page": 4,
+        "quote": "(h) after adding back or deducting, as the case may be, the amount of any loss or gain against book value arising on a disposal of any asset (other than in the ordinary course of trading) and any loss or gain arising from an upward or downward revaluation of any asset;"
+      },
+      {
+        "item": "minorities",
+        "effect": "deduct",
+        "page": 4,
+        "quote": "(i) after deducting the amount of any profit (or adding back the amount of any loss) of any Group Company which is attributable to minority interests; | 5633526/3EMEA 117121441 2"
+      },
+      {
+        "item": "insurance",
+        "effect": "add",
+        "page": 5,
+        "quote": "(j) after adding back any losses to the extent covered by any insurance and in respect of which insurance proceeds have been received by the Group; and"
+      },
+      {
+        "item": "depreciation",
+        "effect": "add",
+        "page": 5,
+        "quote": "(k) after adding back any amount attributable to the amortisation, depreciation, impairment or depletion of assets of the Group Companies, (including goodwill or other tangible assets) and taking no account of the reversal of any previous impairment charge made in that Relevant Period."
+      },
+      {
+        "item": "lease_costs",
+        "effect": "deduct",
+        "page": 6,
+        "quote": "“IFRS” means the International Financial Reporting Standards (IFRS) and guidelines and interpretations issued by the International Accounting Standards Board (or any predecessor and successor thereof) as in force on the First Issue Date."
+      }
+    ]
+  },
+  "net_debt": {
+    "term": "Net Interest Bearing Debt",
+    "steps": [
+      {
+        "item": "debt",
+        "effect": "start",
+        "page": 8,
+        "quote": "“Net Interest Bearing Debt” means the aggregate interest bearing Financial Indebtedness of the Group, excluding:"
+      },
+      {
+        "item": "leases",
+        "effect": "add",
+        "page": 5,
+        "quote": "“Finance Lease” means any finance leases, to the extent the arrangement is or would have been treated as a finance or a capital lease in accordance with IFRS (a lease which in the accounts of the Group is treated as an asset and a corresponding liability), and for the avoidance of doubt, any leases …"
+      },
+      {
+        "item": "group_loans",
+        "effect": "leave",
+        "page": 8,
+        "quote": "any Financial Indebtedness owing by a wholly-owned Group Company to another wholly-owned Group Company"
+      },
+      {
+        "item": "own_bonds",
+        "effect": "leave",
+        "page": 8,
+        "quote": "any Notes owned by the Issuer or another Group Company"
+      },
+      {
+        "item": "pensions",
+        "effect": "leave",
+        "page": 8,
+        "quote": "any pension"
+      },
+      {
+        "item": "cash",
+        "effect": "deduct",
+        "page": 8,
+        "quote": "less cash"
+      }
+    ]
+  },
+  "model_name": "gemma4:e4b-it-qat",
+  "model": {
+    "annual_report": {
+      "value": "4",
+      "page": 21,
+      "quote": "within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 7,
+      "quote": "Interest Rate” means STIBOR plus the Margin"
+    },
+    "call_price": {
+      "value": "100",
+      "page": 19,
+      "quote": "The Issuer may redeem all, but not only some, of the Notes on any CSD Business Day before the Maturity Date at a price equal to 100 per cent of the Outstanding Nominal Amount (plus any accrued but unpaid Interest"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 3,
+      "quote": "acquire control, directly or indirectly, over more than 50 per cent. of the voting shares of the Issuer or the Decisive Influence over the Issuer"
+    },
+    "cross_default": {
+      "value": "SEK 5",
+      "page": 27,
+      "quote": "the aggregate amount of Financial Indebtedness that has fallen due is less than SEK 5,000,000"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 5,
+      "quote": "SEK 49,100,000"
+    },
+    "distribution_cap": {
+      "value": "none"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "10",
+      "page": 4,
+      "quote": "excluding any items (positive or negative) of a one off, non-recurring, non-operational, extraordinary, unusual or exceptional nature (including, without limitation, restructuring expenditures), provided that such items in no event shall exceed an aggregate amount of the higher of (i) SEK 5,000,000 …"
+    },
+    "first_call": {
+      "value": "12",
+      "page": 6,
+      "quote": "First Call Date” means the date falling twelve (12) months after the First Issue Date"
+    },
+    "general_basket": {
+      "value": "SEK 2",
+      "page": 10,
+      "quote": "not permitted by the preceding paragraphs and the outstanding amount of which does not exceed SEK 2,000,000"
+    },
+    "incurrence_cover": {
+      "value": "2",
+      "page": 22,
+      "quote": "the Interest Coverage Ratio is equal to or greater than 2.00:1.00"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "3",
+      "page": 22,
+      "quote": "the Leverage Ratio is less than 3.00:1.00"
+    },
+    "initial_amount": {
+      "value": "SEK 109.238",
+      "page": 14,
+      "quote": "total Outstanding Nominal Amount being SEK 109,238,000"
+    },
+    "isin": {
+      "value": "SE0010985978",
+      "page": 1,
+      "quote": "ISIN: SE0010985978"
+    },
+    "issue_date": {
+      "value": "2018-03-27",
+      "page": 6,
+      "quote": "First Issue Date” means 27 March 2018"
+    },
+    "issuer": {
+      "value": "Moment Group AB (publ)",
+      "page": 7,
+      "quote": "Issuer” means Moment Group AB (publ), a limited liability company incorporated in Sweden with registration number 556301-2730"
+    },
+    "leases": {
+      "value": "not debt",
+      "page": 5,
+      "quote": "any leases treated as operating leases under IFRS shall not, regardless of any subsequent changes or amendments to the accounting principles, be considered as finance or capital leases"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "6.75",
+      "page": 7,
+      "quote": "Margin” means 6.75 per cent. per annum"
+    },
+    "maturity": {
+      "value": "2027-03-28",
+      "page": 8,
+      "quote": "Maturity Date” means 28 March 2027"
+    },
+    "maximum_amount": {
+      "value": "SEK 200",
+      "page": 14,
+      "quote": "until the total aggregate amount under such Subsequent Note Issue(s) and the Initial Note Issue equals SEK 200,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 20,
+      "quote": "each Noteholder shall have the right to request that all, or only some, of its Notes be repurchased at a price per Note equal to one hundred and one (101) per cent. of the Outstanding Nominal Amount"
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 21,
+      "quote": "within two (2) months after the end of each quarter of its financial year"
+    },
+    "ranking": {
+      "value": "secured",
+      "page": 14,
+      "quote": "The Notes constitute direct, unconditional, unsubordinated and secured obligations of the Issuer"
+    }
+  },
+  "person": {
+    "first_call": {
+      "value": "0",
+      "page": 19,
+      "quote": "The Issuer may redeem all, but not only some, of the Notes on any CSD Business Day before the Maturity Date"
+    },
+    "initial_amount": {
+      "value": "SEK 200",
+      "page": 14,
+      "quote": "The total Nominal Amount of the Initial Notes is SEK 200,000,000"
+    }
+  }
+}

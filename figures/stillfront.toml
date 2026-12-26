@@ -1,0 +1,114 @@
+# Stillfront, twelve months rolling, SEK million. Every number is from the pages of the report named next to it. Debt is
+# the sum of the parts of net debt that the company reports before cash. Net finance costs leave out revaluations and the
+# interest on earn-outs, as in the interest coverage that the company reports.
+name = "Stillfront"
+bond = "stillfront-2026"
+currency = "SEK"
+
+[[periods]]
+day = "2024-09-30"
+source = "https://storage.mfn.se/1196d603-9a13-433a-bb06-881a248d77ff/eng-stillfront-interim-report-q3-2024.pdf"
+pages = [20, 21]
+reported = 1.87
+reported_cover = 5.59
+ebitda = 2197
+exceptional_items = 79
+net_finance_costs = 407
+debt = 5104
+cash = 857
+
+[[periods]]
+day = "2024-12-31"
+source = "https://storage.mfn.se/a693e7d7-0957-4122-96f2-9657bef956ac/stillfront-quarterly-report-q1-2025.pdf"
+pages = [28, 29]
+reported = 1.81
+reported_cover = 5.76
+ebitda = 2145
+exceptional_items = 111
+net_finance_costs = 391
+debt = 5049
+cash = 957
+
+[[periods]]
+day = "2025-03-31"
+source = "https://storage.mfn.se/a693e7d7-0957-4122-96f2-9657bef956ac/stillfront-quarterly-report-q1-2025.pdf"
+pages = [28, 29]
+reported = 1.66
+reported_cover = 6.32
+ebitda = 2155
+exceptional_items = 119
+net_finance_costs = 360
+debt = 4719
+cash = 934
+
+[[periods]]
+day = "2025-06-30"
+source = "https://storage.mfn.se/c694750b-fe57-4485-af54-24c30bacd4be/stillfront-quarterly-report-q2-2025.pdf"
+pages = [29, 30]
+reported = 1.99
+reported_cover = 6.12
+ebitda = 1980
+exceptional_items = 130
+net_finance_costs = 345
+debt = 5108
+cash = 912
+
+[[periods]]
+day = "2025-09-30"
+source = "https://storage.mfn.se/bc539ad4-c081-454d-ab0d-702d84c462e2/stillfront-quarterly-report-q3-2025.pdf"
+pages = [29, 30]
+reported = 1.87
+reported_cover = 6.51
+ebitda = 2004
+exceptional_items = 124
+net_finance_costs = 327
+debt = 4749
+cash = 773
+
+[[periods]]
+day = "2025-12-31"
+source = "https://storage.mfn.se/a069d38e-a40e-4913-bf11-b4337f3566b8/stillfront-interim-report-q1-2026.pdf"
+pages = [20, 21]
+reported = 1.80
+reported_cover = 6.20
+ebitda = 2013
+exceptional_items = 74
+net_finance_costs = 337
+debt = 4448
+cash = 701
+
+[[periods]]
+day = "2026-03-31"
+source = "https://storage.mfn.se/a069d38e-a40e-4913-bf11-b4337f3566b8/stillfront-interim-report-q1-2026.pdf"
+pages = [20, 21]
+reported = 1.96
+reported_cover = 6.18
+ebitda = 1910
+exceptional_items = 68
+net_finance_costs = 319
+debt = 4529
+cash = 646
+
+[[periods]]
+day = "2026-06-30"
+source = "https://storage.mfn.se/3dd9c6e4-fa13-4a0a-9402-25e3113bcd94/report-interim-report-q2-2026.pdf"
+pages = [20, 21]
+reported = 1.97
+reported_cover = 6.95
+ebitda = 2086
+exceptional_items = -99 # a gain
+net_finance_costs = 286
+debt = 4828
+cash = 907
+
+[[periods]]
+day = "2026-09-30"
+source = "https://storage.mfn.se/1f975d2c-41e6-4d6e-9675-abe556aedaab/report-interim-report-q3-2026.pdf"
+pages = [22, 23]
+reported = 1.95
+reported_cover = 6.76
+ebitda = 2021
+exceptional_items = -101 # a gain
+net_finance_costs = 284
+debt = 4510
+cash = 758

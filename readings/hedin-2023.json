@@ -1,0 +1,441 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 53,
+      "quote": "but in any event within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 33,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "102.875",
+      "page": 34,
+      "quote": "102.8750 per cent. of the Nominal Amount if the call option is exercised on or after the First Call Date"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 34,
+      "quote": "50.00 per cent."
+    },
+    "cross_default": {
+      "value": "SEK 50",
+      "page": 60,
+      "quote": "default and cross-acceleration (a) Any Financial Indebtedness of a Group Company is not paid when due as extended by any originally applicable grace period, or is declared to be due and payable prior to its specified maturity as a result of an event of default (however described). (b) Any security i …"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 47,
+      "quote": "SEK 1,000,000,000"
+    },
+    "distribution_cap": {
+      "value": "50",
+      "page": 57,
+      "quote": "does not exceed fifty (50.00) per cent. of the Group’s consolidated net profit"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "35",
+      "page": 51,
+      "quote": "Equity Claw Back The Issuer may on one occasion, in connection with an Equity Listing Event, repay up to thirty- five (35) per cent"
+    },
+    "exceptional_cap": {
+      "value": "10",
+      "page": 36,
+      "quote": "(d) before taking into account any extraordinary items and any non-recurring items which are not in line with the ordinary course of business of the Group (“Exceptional Items”), in an aggregate amount not exceeding ten (10.00) per cent. of EBITDA for the Relevant Period (prior to any adjustments for …"
+    },
+    "first_call": {
+      "value": "18",
+      "page": 38,
+      "quote": "means the date falling eighteen (18) months after"
+    },
+    "general_basket": {
+      "value": "SEK 100",
+      "page": 42,
+      "quote": "not permitted by paragraphs (a) to (s) above, in an aggregate amount not at any time exceeding SEK 100,000,000"
+    },
+    "incurrence_cover": {
+      "value": "3",
+      "page": 55,
+      "quote": "3.00:1"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "2.75, 2.5 after 18m",
+      "page": 55,
+      "quote": "2.75:1 from and including the First Issue Date to and including the date falling eighteen (18) months after the First Issue Date; and (ii) 2.50:1"
+    },
+    "initial_amount": {
+      "value": "SEK 1000",
+      "page": 47,
+      "quote": "nominal amount of the Initial Bonds is SEK 1,000,000,000"
+    },
+    "isin": {
+      "value": "SE0018742033",
+      "page": 47,
+      "quote": "ISIN for the Bonds is SE0018742033"
+    },
+    "issue_date": {
+      "value": "2023-07-06",
+      "page": 38,
+      "quote": "6 July 2023"
+    },
+    "issuer": {
+      "value": "Hedin Mobility Group AB (publ)",
+      "page": 39,
+      "quote": "means Hedin Mobility Group AB (publ)"
+    },
+    "leases": {
+      "value": "not debt",
+      "page": 37,
+      "quote": "hire purchase contract, a liability under which would, in accordance with the Accounting Principles as applied prior to 1 January 2019, have been treated as a balance sheet liability"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "5.75",
+      "page": 39,
+      "quote": "the Base Rate plus five point seventy-five (5.75) per cent."
+    },
+    "maturity": {
+      "value": "2026-07-06",
+      "page": 37,
+      "quote": "6 July 2026"
+    },
+    "maximum_amount": {
+      "value": "SEK 2000",
+      "page": 47,
+      "quote": "Subsequent Bond Issue(s) and the Initial Bond Issue equals SEK 2,000,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 52,
+      "quote": "right to request that all, or only some, of its Bonds are repurchased (whereby the Issuer shall have the obligation to repurchase such Bonds) at a price per Bond equal to one hundred one (101.00) per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 53,
+      "quote": "but in any event within two (2) months after the end of each quarter"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 46,
+      "quote": "constitute direct, general, unconditional, unsubordinated and unsecured"
+    }
+  },
+  "earnings": {
+    "term": "EBITDA",
+    "steps": [
+      {
+        "item": "profit",
+        "effect": "start",
+        "page": 35,
+        "quote": "“EBITDA” means, in respect of the Relevant Period, the consolidated profit of the Group from ordinary activities according to the latest Financial Statements (without double counting):"
+      },
+      {
+        "item": "tax",
+        "effect": "add",
+        "page": 35,
+        "quote": "(a) before deducting any amount of tax on profits, gains or income paid or payable by any Group Company;"
+      },
+      {
+        "item": "finance_costs",
+        "effect": "add",
+        "page": 35,
+        "quote": "(b) before deducting any Net Finance Charges;"
+      },
+      {
+        "item": "lease_costs",
+        "effect": "deduct",
+        "page": 36,
+        "quote": "(c) minus the amount of depreciation and the interest element in respect of any lease of hire purchase agreement which would, in accordance with the Accounting Principles as applied prior to 1 January 2019, be treated as an operating lease;"
+      },
+      {
+        "item": "exceptional_items",
+        "effect": "add",
+        "cap": {
+          "share": 0.1,
+          "before": true
+        },
+        "page": 36,
+        "quote": "(d) before taking into account any extraordinary items and any non-recurring items which are not in line with the ordinary course of business of the Group (“Exceptional Items”), in an aggregate amount not exceeding ten (10.00) per cent. of EBITDA for the Relevant Period (prior to any adjustments for …"
+      },
+      {
+        "item": "transaction_costs",
+        "effect": "add",
+        "page": 36,
+        "quote": "(e) before taking into account any Transaction Costs;"
+      },
+      {
+        "item": "group_interest",
+        "effect": "leave",
+        "page": 36,
+        "quote": "(f) not including any accrued interest owing to any Group Company;"
+      },
+      {
+        "item": "unknown",
+        "effect": "leave",
+        "page": 36,
+        "quote": "(g) before taking into account interest in respect of any Financial Indebtedness incurred pursuant to paragraph (i) of the definition Permitted Debt;"
+      },
+      {
+        "item": "derivatives",
+        "effect": "add",
+        "page": 36,
+        "quote": "(h) before taking into account any unrealised gains or losses on any derivative instrument (other than any derivative instruments which are accounted for on a hedge account basis);"
+      },
+      {
+        "item": "disposals",
+        "effect": "add",
+        "page": 36,
+        "quote": "(i) after adding back or deducting, as the case may be, the amount of any loss or gain against book value arising on a disposal of any asset (other than in the ordinary course of trading) and any loss or gain arising from an upward or downward revaluation of any asset;"
+      },
+      {
+        "item": "earn_out_changes",
+        "effect": "add",
+        "page": 36,
+        "quote": "(j) not including any revaluation of amounts payable under contractual non-interest bearing earn-out payments relating to acquisitions made by the Group regardless of how such earn-out payments are accounted for in the Accounting Principles;"
+      },
+      {
+        "item": "minorities",
+        "effect": "deduct",
+        "page": 36,
+        "quote": "(k) after deducting the amount of any profit (or adding back the amount of any loss) of any Group Company which is attributable to minority interests;"
+      },
+      {
+        "item": "associates",
+        "effect": "add",
+        "page": 36,
+        "quote": "(l) after deducting the Group’s share of the profits/net income (or adding back the Group’s share of losses/net loss) of entities which are not part of the Group;"
+      },
+      {
+        "item": "unknown",
+        "effect": "deduct",
+        "page": 36,
+        "quote": "(m) after deducting the amount of any depreciation, amortisation and interest expense relating to leasing agreements with repurchase obligations recorded as leasing vehicles in the balance sheet;"
+      },
+      {
+        "item": "insurance",
+        "effect": "add",
+        "page": 36,
+        "quote": "(n) before deducting any amounts received under business interruption insurance (or its equivalent); and"
+      },
+      {
+        "item": "depreciation",
+        "effect": "add",
+        "page": 36,
+        "quote": "(o) after adding back any amount attributable to the amortisation, depreciation or depletion of assets of Group Companies."
+      }
+    ]
+  },
+  "net_debt": {
+    "term": "Net Interest Bearing Debt",
+    "steps": [
+      {
+        "item": "debt",
+        "effect": "start",
+        "page": 40,
+        "quote": "“Net Interest Bearing Debt” means the consolidated interest bearing Financial Indebtedness of the Group (however, excluding any Financial Indebtedness incurred pursuant to paragraph (i) of the definition Permitted Debt, Bonds owned by the Issuer, guarantees, bank guarantees, letters of credit, Hybri …"
+      },
+      {
+        "item": "leases",
+        "effect": "leave",
+        "page": 37,
+        "quote": "hire purchase contract, a liability under which would, in accordance with the Accounting Principles as applied prior to 1 January 2019, have been treated as a balance sheet liability"
+      },
+      {
+        "item": "own_bonds",
+        "effect": "leave",
+        "page": 40,
+        "quote": "Bonds owned by the Issuer"
+      },
+      {
+        "item": "guarantees",
+        "effect": "leave",
+        "page": 40,
+        "quote": "guarantees"
+      },
+      {
+        "item": "hybrids",
+        "effect": "leave",
+        "page": 40,
+        "quote": "Hybrid Instruments"
+      },
+      {
+        "item": "subordinated",
+        "effect": "leave",
+        "page": 40,
+        "quote": "Subordinated Debt"
+      },
+      {
+        "item": "group_loans",
+        "effect": "leave",
+        "page": 40,
+        "quote": "and interest bearing Financial Indebtedness borrowed from any Group Company"
+      },
+      {
+        "item": "unknown",
+        "effect": "deduct",
+        "page": 40,
+        "quote": "the lower of the book value"
+      },
+      {
+        "item": "cash",
+        "effect": "deduct",
+        "page": 40,
+        "quote": "Cash"
+      }
+    ]
+  },
+  "model_name": "gemma4:e4b-it-qat",
+  "model": {
+    "annual_report": {
+      "value": "4",
+      "page": 53,
+      "quote": "as soon as they are available, but in any event within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 14,
+      "quote": "The interest payable under the Bonds is calculated by reference to the regulation benchmark STIBOR"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 34,
+      "quote": "more than fifty (50.00 per cent. of the issued share capital or voting rights of the Issuer"
+    },
+    "cross_default": {
+      "value": "SEK 50",
+      "page": 61,
+      "quote": "the aggregate amount of Financial Indebtedness falling within paragraphs (a) to (b) above is equal to or less than SEK 50,000,000 (or its equivalent in any other currency or currencies"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 1,
+      "quote": "SEK"
+    },
+    "distribution_cap": {
+      "value": "50",
+      "page": 57,
+      "quote": "does not exceed fifty (50.00) per cent. of the Group’s consolidated net profit (Sw. årets resultat"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "35",
+      "page": 15,
+      "quote": "The Issuer may on one occasion, in connection with an Equity Listing Event, repay up to 35.00 per cent. of the aggregate outstanding Nominal Amount"
+    },
+    "exceptional_cap": {
+      "value": "10",
+      "page": 36,
+      "quote": "in an aggregate amount not exceeding ten (10.00) per cent. of EBITDA for the Relevant Period (prior to any adjustments for Exceptional Items"
+    },
+    "first_call": {
+      "value": "18",
+      "page": 38,
+      "quote": "First Call Date” means the date falling eighteen (18) months after the First Issue Date"
+    },
+    "general_basket": {
+      "value": "SEK 100",
+      "page": 42,
+      "quote": "in an aggregate amount not at any time exceeding SEK 100,000,000 (or its equivalent in any other currency or currencies"
+    },
+    "incurrence_cover": {
+      "value": "3",
+      "page": 55,
+      "quote": "the Interest Coverage Ratio exceeds 3.00:1"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "2.75, 2.5 after 18m",
+      "page": 55,
+      "quote": "the ratio of Net Interest Bearing Debt to EBITDA is less than: (i) 2.75:1 from and including the First Issue Date to and including the date falling eighteen (18) months after the First Issue Date; and (ii) 2.50:1 from but excluding the date falling eighteen (18) months after the First Issue Date to …"
+    },
+    "initial_amount": {
+      "value": "SEK 1000",
+      "page": 47,
+      "quote": "The total nominal amount of the Initial Bonds is SEK 1,000,000,000"
+    },
+    "isin": {
+      "value": "SE0018742033",
+      "page": 1,
+      "quote": "SE0018742033"
+    },
+    "issue_date": {
+      "value": "2023-07-06",
+      "page": 13,
+      "quote": "First Issue Date: 6 July 2023"
+    },
+    "issuer": {
+      "value": "HEDIN MOBILITY GROUP AB (PUBL)",
+      "page": 1,
+      "quote": "HEDIN MOBILITY GROUP AB (PUBL"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "5.75",
+      "page": 14,
+      "quote": "Each Bond carries a Base Rate plus 5,75 per cent. per annum as adjusted by"
+    },
+    "maturity": {
+      "value": "2026-07-06",
+      "page": 37,
+      "quote": "Final Redemption Date” means 6 July 2026"
+    },
+    "maximum_amount": {
+      "value": "SEK 2000",
+      "page": 47,
+      "quote": "The aggregate amount of the bond loan will be an amount of up to SEK 2,000,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 14,
+      "quote": "each Bondholder shall have the right to request that all, (put option): or some only, of its Bonds be repurchased at a price per Bond equal to 101.00 per cent. of the Nominal Amount"
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 53,
+      "quote": "as soon as they are available, but in any event within two (2) months after the end of each quarter of each of its financial years"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 14,
+      "quote": "The Bonds constitute direct, general, unconditional, unsubordinated and unsecured obligations of the Issuer"
+    }
+  },
+  "dropped": {
+    "call_price": "“102.875 per cent”, with words that are not in the document: “102.875 per cent. of the Nominal Amount if the Bonds are redeemed on or after the First Issue Date up to (but not including) the First Call Date;”",
+    "leases": "“not debt”, with words that are not in the document: “not including (ii) liability under any lease or hire purchase agreement which would, in accordance with the Accounting Principles as applied prior to 1 January 2019, have been treated as an operating lease;”"
+  }
+}

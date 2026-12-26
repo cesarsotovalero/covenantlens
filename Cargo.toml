@@ -1,0 +1,51 @@
+[package]
+name = "covenantlens"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+description = "Reads the terms of a bond, turns its covenants into formulas, and runs them on the reported numbers"
+license = "MIT"
+repository = "https://github.com/cesarsotovalero/covenantlens"
+readme = "README.md"
+keywords = ["bonds", "covenants", "finance", "contracts", "wasm"]
+categories = ["finance", "command-line-utilities", "wasm"]
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+anyhow = "1"
+hayro = "0.10.0"
+regex = "1"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+toml = "1.2.3"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+axum = "0.8.9"
+clap = { version = "4", features = ["derive", "env"] }
+reqwest = { version = "0.13.5", features = ["json"] }
+sha2 = "0.11.3"
+tokio = { version = "1.55.0", features = ["macros", "net", "rt-multi-thread", "signal"] }
+tower-http = { version = "0.7.1", features = ["fs", "compression-gzip"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2.131" # the wasm-bindgen program must have the version in Cargo.lock
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[profile.web]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = false # wasm-bindgen reads the names
+
+[profile.dev.package."*"]
+opt-level = 2 # reading a PDF file is slow without it

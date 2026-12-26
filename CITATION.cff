@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: If you use this software or its data, please cite it.
+type: software
+title: "CovenantLens: the covenants of Swedish corporate bonds, calculated the way each contract defines them"
+authors:
+  - family-names: Soto Valero
+    given-names: César
+license: MIT
+repository-code: https://github.com/cesarsotovalero/covenantlens
+url: https://www.cesarsotovalero.net/covenantlens/
+keywords:
+  - covenants
+  - corporate bonds
+  - leveraged finance
+  - contract analysis
+  - information extraction
+  - Sweden
+  - Rust
+  - WebAssembly

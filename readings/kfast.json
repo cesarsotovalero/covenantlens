@@ -1,0 +1,274 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 52,
+      "quote": "four months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 37,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "103",
+      "page": 50,
+      "quote": "from and including the First Call Date to, but excluding, the date falling 24 months after the First Issue Date at an amount per Bond equal to 103 per cent."
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 38,
+      "quote": "more than 50 per cent."
+    },
+    "cross_default": {
+      "value": "SEK 25",
+      "page": 58,
+      "quote": "default and cross-acceleration Any Financial Indebtedness of a Group Company is: (a) not paid when due as extended by any originally applicable grace period (if there is one); or (b) declared to be due and payable prior to its specified maturity as a result of an event of default (however described) …"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 45,
+      "quote": "SEK 500,000,000"
+    },
+    "distribution_cap": {
+      "value": "50",
+      "page": 56,
+      "quote": "50 per cent. of the Group's consolidated net profit"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "none"
+    },
+    "first_call": {
+      "value": "18",
+      "page": 39,
+      "quote": "18 months after"
+    },
+    "general_basket": {
+      "value": "50%",
+      "page": 62,
+      "quote": "not covered by Clause 15(f) shall require the consent of Bondholders representing more than 50 per cent."
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "30",
+      "page": 54,
+      "quote": "30 per cent."
+    },
+    "incurrence_leverage": {
+      "value": "none"
+    },
+    "initial_amount": {
+      "value": "SEK 500",
+      "page": 45,
+      "quote": "nominal amount of the Initial Bonds is SEK 500,000,000"
+    },
+    "isin": {
+      "value": "SE0017105505",
+      "page": 45,
+      "quote": "ISIN of the Bonds is SE0017105505"
+    },
+    "issue_date": {
+      "value": "2025-07-03",
+      "page": 40,
+      "quote": "3 July 2025"
+    },
+    "issuer": {
+      "value": "K-Fast Holding AB (publ)",
+      "page": 41,
+      "quote": "means K-Fast Holding AB (publ)"
+    },
+    "leases": {
+      "value": "none"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "1.25",
+      "page": 54,
+      "quote": "1.25:1"
+    },
+    "maintenance_equity": {
+      "value": "25",
+      "page": 54,
+      "quote": "25 per cent."
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "6",
+      "page": 40,
+      "quote": "6.00 per cent."
+    },
+    "maturity": {
+      "value": "2028-07-03",
+      "page": 39,
+      "quote": "3 July 2028"
+    },
+    "maximum_amount": {
+      "value": "SEK 1000",
+      "page": 45,
+      "quote": "Nominal Amount. The maximum Total Nominal Amount of the Bonds (the Initial Bonds and all Subsequent Bonds) may not exceed SEK 1,000,000,000"
+    },
+    "put_price": {
+      "value": "none"
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 52,
+      "quote": "two months after the end of each quarter"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 45,
+      "quote": "constitute direct, general, unconditional, unsubordinated and unsecured"
+    }
+  },
+  "model_name": "gemma4:e4b-it-qat",
+  "model": {
+    "annual_report": {
+      "value": "4",
+      "page": 52,
+      "quote": "as soon as the same become available, but in any event within four months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 37,
+      "quote": "Base Rate\" means STIBOR or any reference rate replacing STIBOR in accordance with Clause 19 (Replacement of Base Rate"
+    },
+    "call_price": {
+      "value": "103",
+      "page": 19,
+      "quote": "any time from and including the First Call Date to, but excluding, the date falling 24 months after the First Issue Date at an amount per Bond equal to 103 per cent. of the Nominal Amount, together with accrued but unpaid Interest"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 18,
+      "quote": "a) owning or controlling, directly or indirectly, more than 50 per cent. of the voting shares of the Issuer"
+    },
+    "cross_default": {
+      "value": "SEK 25",
+      "page": 58,
+      "quote": "the aggregate amount of Financial Indebtedness that has fallen due is less than SEK 25,000,000"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 1,
+      "quote": "SEK"
+    },
+    "distribution_cap": {
+      "value": "50",
+      "page": 56,
+      "quote": "does not exceed 50 per cent. of the Group's consolidated net profit for the previous financial year"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "none"
+    },
+    "first_call": {
+      "value": "18",
+      "page": 39,
+      "quote": "First Call Date\" means the date falling 18 months after the First Issue Date"
+    },
+    "general_basket": {
+      "value": "none"
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "30",
+      "page": 54,
+      "quote": "The Incurrence Test is met if: (a) the Equity Ratio is at least 30 per cent"
+    },
+    "incurrence_leverage": {
+      "value": "none"
+    },
+    "initial_amount": {
+      "value": "SEK 500",
+      "page": 45,
+      "quote": "The maximum total nominal amount of the Initial Bonds is SEK 500,000,000"
+    },
+    "isin": {
+      "value": "SE0017105505",
+      "page": 1,
+      "quote": "SE0017105505"
+    },
+    "issue_date": {
+      "value": "2025-07-03",
+      "page": 17,
+      "quote": "First issue date 3 July 2025"
+    },
+    "issuer": {
+      "value": "K-Fast Holding AB (publ)",
+      "page": 1,
+      "quote": "K-FAST HOLDING AB (PUBL"
+    },
+    "leases": {
+      "value": "debt",
+      "page": 39,
+      "quote": "Finance Leases\" means any finance leases, to the extent the arrangement is or would have been treated as a finance or a capital lease in accordance with the Accounting Principles"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "25",
+      "page": 20,
+      "quote": "The Issuer shall ensure that the Equity Ratio is at least 25 per cent"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "6",
+      "page": 17,
+      "quote": "The Bonds carry interest at STIBOR plus the floating rate Interest margin of 6.00 per cent. per annum"
+    },
+    "maturity": {
+      "value": "2028-07-03",
+      "page": 39,
+      "quote": "Final Maturity Date\" means 3 July 2028"
+    },
+    "maximum_amount": {
+      "value": "SEK 1000",
+      "page": 45,
+      "quote": "The maximum Total Nominal Amount of the Bonds (the Initial Bonds and all Subsequent Bonds) may not exceed SEK 1,000,000,000"
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 52,
+      "quote": "as soon as the same become available, but in any event within two months after the end of each quarter of its financial year"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 16,
+      "quote": "The Bonds constitute direct, general, unconditional, unsubordinated and unsecured obligations of the Issuer"
+    }
+  },
+  "dropped": {
+    "maintenance_cover": "“1.25:1”, with words that are not in the document: “The Issuer shall ensure that the Interest Coverage Ratio is at least 1.25:1”",
+    "put_price": "“101 per cent. or 100 per cent.”, with words that are not in the document: “The repurchase price per Bond shall be 101 per cent. of the Nominal Amount together with accrued but unpaid interest in the case of a Change of Control Event, a Listing Failure Event or a Delisting, and 100 per cent. of the Nominal Amount together with accrued but unpaid interest in the case of a Brinova Disposal or a Brinova Distribution.”"
+  },
+  "person": {
+    "put_price": {
+      "value": "101",
+      "page": 51,
+      "quote": "in the event of a Change of Control Event, a Listing Failure Event or a Delisting, 101 per cent. of the Nominal Amount"
+    }
+  }
+}

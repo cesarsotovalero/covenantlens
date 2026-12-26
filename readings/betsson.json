@@ -1,0 +1,391 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 20,
+      "quote": "but in any event within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "EURIBOR",
+      "page": 4,
+      "quote": "EURIBOR"
+    },
+    "call_price": {
+      "value": "101.625",
+      "page": 5,
+      "quote": "101.625 per cent. of the Nominal Amount if the call option is exercised on or after the First Call Date"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 5,
+      "quote": "more than fifty (50.00) per cent."
+    },
+    "cross_default": {
+      "value": "EUR 2.5",
+      "page": 27,
+      "quote": "payable without such prior written notice. Cross payment default/Cross-acceleration Any Financial Indebtedness of a Group Company is not paid when due as extended by any originally applicable grace period, or is declared to be due and payable prior to its specified maturity as a result of an event o …"
+    },
+    "currency": {
+      "value": "EUR",
+      "page": 14,
+      "quote": "EUR 100,000,000"
+    },
+    "distribution_cap": {
+      "value": "none"
+    },
+    "distribution_leverage": {
+      "value": "3",
+      "page": 23,
+      "quote": "3.00:1"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "5",
+      "page": 22,
+      "quote": "before taking into account any exceptional, one off, non-recurring or extraordinary items, provided that such do not in aggregate exceed five (5.00) per cent. of EBITDA during the applicable Relevant Period;"
+    },
+    "first_call": {
+      "value": "24",
+      "page": 7,
+      "quote": "means the date falling twenty-four (24) months after"
+    },
+    "general_basket": {
+      "value": "EUR 2.5",
+      "page": 10,
+      "quote": "not covered under paragraphs (a) to (m) above in an aggregate maximum amount of EUR 2,500,000"
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "3.5",
+      "page": 23,
+      "quote": "3.50:1"
+    },
+    "initial_amount": {
+      "value": "EUR 100",
+      "page": 14,
+      "quote": "Nominal Amount of the Initial Bonds is EUR 100,000,000"
+    },
+    "isin": {
+      "value": "SE0022759270",
+      "page": 14,
+      "quote": "ISIN for the Bonds is SE0022759270"
+    },
+    "issue_date": {
+      "value": "2024-09-23",
+      "page": 7,
+      "quote": "23 September 2024"
+    },
+    "issuer": {
+      "value": "Betsson AB (publ)",
+      "page": 8,
+      "quote": "means Betsson AB (publ)"
+    },
+    "leases": {
+      "value": "debt",
+      "page": 7,
+      "quote": "“Finance Lease” means a lease which in accordance with the Accounting Principles is treated as an asset and a corresponding liability."
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "3.25",
+      "page": 8,
+      "quote": "3.25 per cent."
+    },
+    "maturity": {
+      "value": "2027-09-23",
+      "page": 7,
+      "quote": "23 September 2027"
+    },
+    "maximum_amount": {
+      "value": "EUR 250",
+      "page": 14,
+      "quote": "Nominal Amount. The maximum Total Nominal Amount of the Bonds (the Initial Bonds and all Subsequent Bonds) may not exceed EUR 250,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 20,
+      "quote": "right to request that all, or some only, of its Bonds be repurchased at a price per Bond equal to one hundred and one (101.00) per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 21,
+      "quote": "but in any event within two (2) months after the end of each quarter"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 13,
+      "quote": "constitute direct, general, unconditional, unsubordinated and unsecured"
+    }
+  },
+  "earnings": {
+    "term": "EBITDA",
+    "steps": [
+      {
+        "item": "profit",
+        "effect": "start",
+        "page": 22,
+        "quote": "“EBITDA” means, in respect of the Relevant Period, the consolidated profit of the Group from ordinary activities according to the latest consolidated Financial Report(s):"
+      },
+      {
+        "item": "tax",
+        "effect": "add",
+        "page": 22,
+        "quote": "before deducting any amount of tax on profits, gains or income paid or payable by any member of the Group;"
+      },
+      {
+        "item": "finance_costs",
+        "effect": "add",
+        "page": 22,
+        "quote": "before deducting any Net Finance Charges;"
+      },
+      {
+        "item": "exceptional_items",
+        "effect": "add",
+        "cap": {
+          "share": 0.05,
+          "before": false
+        },
+        "page": 22,
+        "quote": "before taking into account any exceptional, one off, non-recurring or extraordinary items, provided that such do not in aggregate exceed five (5.00) per cent. of EBITDA during the applicable Relevant Period;"
+      },
+      {
+        "item": "transaction_costs",
+        "effect": "add",
+        "page": 22,
+        "quote": "before taking into account any Transaction Costs;"
+      },
+      {
+        "item": "group_interest",
+        "effect": "leave",
+        "page": 22,
+        "quote": "not including any accrued interest owing to any member of the Group;"
+      },
+      {
+        "item": "derivatives",
+        "effect": "add",
+        "page": 22,
+        "quote": "before taking into account any unrealised gains or losses on any derivative instrument (other than any derivative instruments which is accounted for on a hedge account basis);"
+      },
+      {
+        "item": "disposals",
+        "effect": "add",
+        "page": 22,
+        "quote": "after adding back or deducting, as the case may be, the amount of any loss or gain against book value arising on a disposal of any asset (other than in the ordinary course of trading) and any loss or gain arising from an upward or downward revaluation of any asset;"
+      },
+      {
+        "item": "minorities",
+        "effect": "deduct",
+        "page": 22,
+        "quote": "after deducting the amount of any profit (or adding back the amount of any loss) of any member of the Group which is attributable to minority interests;"
+      },
+      {
+        "item": "associates",
+        "effect": "add",
+        "page": 22,
+        "quote": "plus or minus the Group’s share of the profits or losses of entities which are not part of the Group;"
+      },
+      {
+        "item": "depreciation",
+        "effect": "add",
+        "page": 22,
+        "quote": "and after adding back any amount attributable to the amortisation, depreciation or depletion of assets of members of the Group."
+      }
+    ]
+  },
+  "net_debt": {
+    "term": "Net Interest Bearing Debt",
+    "steps": [
+      {
+        "item": "debt",
+        "effect": "start",
+        "page": 23,
+        "quote": "“Net Interest Bearing Debt” means the aggregate interest bearing debt of the Group excluding Subordinated Instruments and loans between members of the Group:"
+      },
+      {
+        "item": "leases",
+        "effect": "add",
+        "page": 7,
+        "quote": "“Finance Lease” means a lease which in accordance with the Accounting Principles is treated as an asset and a corresponding liability."
+      },
+      {
+        "item": "subordinated",
+        "effect": "leave",
+        "page": 23,
+        "quote": "excluding Subordinated Instruments"
+      },
+      {
+        "item": "group_loans",
+        "effect": "leave",
+        "page": 23,
+        "quote": "and loans between members of the Group"
+      },
+      {
+        "item": "cash",
+        "effect": "deduct",
+        "page": 23,
+        "quote": "less cash"
+      },
+      {
+        "item": "unknown",
+        "effect": "deduct",
+        "page": 23,
+        "quote": "less Payment Provider Balances."
+      }
+    ]
+  },
+  "model_name": "gemma4:e4b-it-qat",
+  "model": {
+    "annual_report": {
+      "value": "4",
+      "page": 20,
+      "quote": "as soon as the same become available, but in any event within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "EURIBOR",
+      "page": 4,
+      "quote": "Base Rate” means 3-month EURIBOR or any reference rate replacing EURIBOR in accordance with Clause 19 (Replacement of Base Rate"
+    },
+    "call_price": {
+      "value": "101.625",
+      "page": 5,
+      "quote": "i) 101.625 per cent. of the Nominal Amount; and (ii) the remaining interest payments up to and including the First Call Date"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 5,
+      "quote": "controlling, directly or indirectly, more than fifty (50.00) per cent. of the voting shares of the Issuer"
+    },
+    "cross_default": {
+      "value": "EUR 2.5",
+      "page": 28,
+      "quote": "the aggregate amount of Financial Indebtedness that has fallen due is less than EUR 2,500,000"
+    },
+    "currency": {
+      "value": "EUR",
+      "page": 1,
+      "quote": "EUR"
+    },
+    "distribution_cap": {
+      "value": "none"
+    },
+    "distribution_leverage": {
+      "value": "3",
+      "page": 23,
+      "quote": "for the purpose of making a Restricted Payment pursuant to paragraph (b)(A) of Clause 14.2 (Distributions), Leverage does not exceed 3.00:1"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "5",
+      "page": 22,
+      "quote": "before taking into account any exceptional, one off, non-recurring or extraordinary items, provided that such do not in aggregate exceed five (5.00) per cent. of EBITDA during the applicable Relevant Period"
+    },
+    "first_call": {
+      "value": "24",
+      "page": 7,
+      "quote": "First Call Date” means the date falling twenty-four (24) months after the First Issue Date"
+    },
+    "general_basket": {
+      "value": "EUR 2.5",
+      "page": 10,
+      "quote": "any other Financial Indebtedness not covered under paragraphs (a) to (m) above in an aggregate maximum amount of EUR 2,500,000 (or its equivalent in other currencies"
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "3.5",
+      "page": 23,
+      "quote": "for the purpose of the incurrence of Financial Indebtedness which requires that the Incurrence Test is met, Leverage does not exceed 3.50:1"
+    },
+    "initial_amount": {
+      "value": "EUR 100",
+      "page": 14,
+      "quote": "The Total Nominal Amount of the Initial Bonds is EUR 100,000,000 (the “Initial Bond Issue"
+    },
+    "isin": {
+      "value": "SE0022759270",
+      "page": 1,
+      "quote": "SE0022759270"
+    },
+    "issue_date": {
+      "value": "2024-09-23",
+      "page": 7,
+      "quote": "First Issue Date” means 23 September 2024"
+    },
+    "issuer": {
+      "value": "Betsson AB (publ)",
+      "page": 1,
+      "quote": "Betsson AB (publ"
+    },
+    "leases": {
+      "value": "debt",
+      "page": 7,
+      "quote": "Finance Lease” means a lease which in accordance with the Accounting Principles is treated as an asset and a corresponding liability"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "3.25",
+      "page": 8,
+      "quote": "Margin” means 3.25 per cent. per annum"
+    },
+    "maturity": {
+      "value": "2027-09-23",
+      "page": 7,
+      "quote": "Final Redemption Date” means 23 September 2027"
+    },
+    "maximum_amount": {
+      "value": "EUR 250",
+      "page": 14,
+      "quote": "The maximum Total Nominal Amount of the Bonds (the Initial Bonds and all Subsequent Bonds) may not exceed EUR 250,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 20,
+      "quote": "each Bondholder shall have the right to request that all, or some only, of its Bonds be repurchased at a price per Bond equal to one hundred and one (101.00) per cent. of the Nominal Amount"
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 21,
+      "quote": "as soon as the same become available, but in any event within two (2) months after the end of each quarter of its financial year"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 13,
+      "quote": "The Bonds constitute direct, general, unconditional, unsubordinated and unsecured obligations of the Issuer"
+    }
+  }
+}

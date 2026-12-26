@@ -1,0 +1,78 @@
+# Exempelbolaget AB (publ)
+SEK 600,000,000 Senior Secured Callable Floating Rate Bonds 2025/2029
+ISIN: SE0000000001
+This bond does not exist. The document was written for the tests and the examples of CovenantLens, and its words are not copied from any real bond.
+
+# 1. Definitions
+“Accounting Principles” means the international financial reporting standards (IFRS) as adopted by the European Union.
+“Base Rate” means three months STIBOR.
+“Bond” means a debt instrument issued under these terms, including the Initial Bonds and any Subsequent Bonds.
+“Change of Control Event” means that one or more persons acting together, other than the Founder Company, come to own or control more than fifty (50) per cent. of the votes in the Issuer.
+“EBITDA” means, for each Reference Period, the consolidated profit of the Group according to its latest Financial Report:
+(a) before deducting any tax on profit;
+(b) before deducting any Net Finance Charges;
+(c) after adding back depreciation, amortisation and impairment of assets;
+(d) before taking into account any Exceptional Items, up to a total of ten (10) per cent. of EBITDA for the Reference Period;
+(e) after excluding any cost for vessels on an Operating Lease; and
+(f) after deducting any profit that belongs to minority interests.
+“Exceptional Items” means costs and income that are one-off and not a part of the ordinary business of the Group.
+“Final Maturity Date” means the date falling four (4) years after the First Issue Date.
+“Finance Lease” means a lease that would have been treated as a finance lease under the Accounting Principles as applied on 31 December 2018.
+“Financial Indebtedness” means money borrowed, bonds and similar instruments, and the liability under any Finance Lease.
+“First Call Date” means the date falling twenty-four (24) months after the First Issue Date.
+“First Issue Date” means 15 May 2025.
+“Group” means the Issuer and its subsidiaries from time to time.
+“Interest Rate” means the Base Rate plus the Margin.
+“Issuer” means Exempelbolaget AB (publ), a company incorporated in Sweden.
+“Leverage Ratio” means the ratio of Net Interest Bearing Debt to EBITDA.
+“Interest Coverage Ratio” means the ratio of EBITDA to Net Finance Charges.
+“Margin” means 6.25 per cent. per annum.
+“Net Finance Charges” means the finance costs of the Group for the Reference Period, less its interest income.
+“Net Interest Bearing Debt” means the interest bearing Financial Indebtedness of the Group (excluding Subordinated Loans, guarantees and any Bonds owned by the Group) less cash and cash equivalents.
+“Operating Lease” means a lease that is not a Finance Lease.
+“Permitted Debt” means any Financial Indebtedness:
+(a) under the Finance Documents, but not Subsequent Bonds unless the Incurrence Test is met;
+(b) under any Finance Lease in the ordinary course of business, up to SEK 40,000,000;
+(c) under Subordinated Loans; and
+(d) not permitted by paragraphs (a) to (c) above, in a total amount of no more than SEK 20,000,000.
+“Reference Period” means each period of twelve (12) consecutive calendar months that ends on a quarter date.
+“Subordinated Loan” means a loan from the owners of the Issuer that ranks after the Bonds.
+
+# 2. The Bonds
+2.1 The total nominal amount of the Initial Bonds is SEK 400,000,000. Each Bond has a nominal amount of SEK 1,250,000.
+2.2 The Issuer may issue Subsequent Bonds if the Incurrence Test is met. The total nominal amount of the Initial Bonds and all Subsequent Bonds may not exceed SEK 600,000,000.
+2.3 The Bonds constitute direct, unconditional, unsubordinated and secured obligations of the Issuer.
+
+# 3. Redemption
+3.1 The Issuer may redeem all Bonds early:
+(a) before the First Call Date, at the price in paragraph (b) together with all interest up to the First Call Date;
+(b) from and including the First Call Date to, but excluding, the date falling thirty-six (36) months after the First Issue Date, at 103.125 per cent. of the Nominal Amount; and
+(c) after that date, at 101 per cent. of the Nominal Amount.
+3.2 After an Equity Listing Event the Issuer may once use the proceeds to repay up to thirty (30) per cent. of the total Nominal Amount.
+3.3 After a Change of Control Event each holder has the right to request that all, or only some, of its Bonds are repurchased at a price per Bond equal to 101 per cent. of the Nominal Amount.
+
+# 4. Information
+4.1 The Issuer shall publish its audited annual report no later than four (4) months after the end of each financial year.
+4.2 The Issuer shall publish its unaudited interim report no later than two (2) months after the end of each quarter.
+
+# 5. Financial covenants
+5.1 Maintenance Test
+The Maintenance Test is met if:
+(a) the Leverage Ratio is not greater than:
+(i) 5.50:1 from the First Issue Date to and including 31 December 2026;
+(ii) 5.00:1 from but excluding 31 December 2026 to and including the Final Maturity Date; and
+(b) the cash and cash equivalents of the Group are at least SEK 50,000,000.
+5.2 Incurrence Test
+The Incurrence Test is met if:
+(a) the Leverage Ratio is less than:
+(i) 4.00:1 from the First Issue Date until the date falling twenty-four (24) months after the First Issue Date; and
+(ii) 3.50:1 from but excluding the date falling twenty-four (24) months after the First Issue Date until the Final Maturity Date; and
+(b) the Interest Coverage Ratio exceeds 2.00:1.
+
+# 6. Special undertakings
+6.1 The Issuer may only make a Restricted Payment if the Incurrence Test is met and all Restricted Payments of the financial year are together no more than fifty (50) per cent. of the consolidated net profit of the Group for the previous financial year.
+6.2 No Group company may incur any Financial Indebtedness other than Permitted Debt.
+
+# 7. Events of default
+7.1 Cross default. Any Financial Indebtedness of a Group company is not paid when due, or falls due early because of an event of default. This is not an event of default under these terms if the total amount of Financial Indebtedness that is due is less than SEK 15,000,000.
+7.2 The Issuer does not pay an amount on its due date, unless the reason is a technical error and it pays within five (5) business days.

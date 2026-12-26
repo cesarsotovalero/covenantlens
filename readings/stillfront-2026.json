@@ -1,0 +1,389 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 22,
+      "quote": "but in any event within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 4,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "103",
+      "page": 21,
+      "quote": "from and including the First Call Date to, but excluding, the first Business Day falling twenty-four(24) months after the First Issue Date at an amount per Bond equal to 103 per cent."
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 6,
+      "quote": "more than fifty (50) per cent."
+    },
+    "cross_default": {
+      "value": "SEK 50",
+      "page": 27,
+      "quote": "payable without such notice being given). (c) Cross payment default and cross acceleration Any Financial Indebtedness of a Group Company is not paid when due nor within any originally applicable grace period, or is declared to be or otherwise becomes due and payable prior to its specified maturity a …"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 17,
+      "quote": "SEK 1,000,000,000"
+    },
+    "distribution_cap": {
+      "value": "none"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "no limit",
+      "page": 6,
+      "quote": "(e) before taking into account any Exceptional Items;"
+    },
+    "first_call": {
+      "value": "18",
+      "page": 8,
+      "quote": "means the date falling eighteen (18) months after"
+    },
+    "general_basket": {
+      "value": "SEK 50",
+      "page": 13,
+      "quote": "not permitted by items (a) to (r) above, in an aggregate amount not at any time exceeding SEK 50,000,000"
+    },
+    "incurrence_cover": {
+      "value": "2.75",
+      "page": 9,
+      "quote": "2.75:1"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "3",
+      "page": 9,
+      "quote": "3.00:1"
+    },
+    "initial_amount": {
+      "value": "SEK 1000",
+      "page": 17,
+      "quote": "Nominal Amount of the Initial Bonds as at the First Issue Date is SEK 1,000,000,000"
+    },
+    "isin": {
+      "value": "SE0028329201",
+      "page": 1,
+      "quote": "ISIN: SE0028329201"
+    },
+    "issue_date": {
+      "value": "2026-04-07",
+      "page": 8,
+      "quote": "7 April 2026"
+    },
+    "issuer": {
+      "value": "Stillfront Group AB (publ)",
+      "page": 10,
+      "quote": "means Stillfront Group AB (publ)"
+    },
+    "leases": {
+      "value": "not debt",
+      "page": 11,
+      "quote": "excluding any interest bearing Financial Indebtedness borrowed from any Group Company and Financial Indebtedness related to any agreements under which a Group Company leases office space (kontorshyresavtal) or other premises or sites"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "5",
+      "page": 9,
+      "quote": "5.00 per cent."
+    },
+    "maturity": {
+      "value": "2030-04-07",
+      "page": 7,
+      "quote": "7 April 2030"
+    },
+    "maximum_amount": {
+      "value": "SEK 2000",
+      "page": 17,
+      "quote": "Nominal Amount. The maximum Total Nominal Amount of the Bonds (the Initial Bonds and all Subsequent Bonds) may not exceed SEK 2,000,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 22,
+      "quote": "right to request that all, or some only, of its Bonds be repurchased (whereby the Issuer shall have the obligation to repurchase such Bonds) at a price per Bond equal to one hundred and one (101) per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 22,
+      "quote": "but in any event within two (2) months after the end of each relevant interim period"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 17,
+      "quote": "constitute direct, general, unconditional, unsubordinated and unsecured"
+    }
+  },
+  "earnings": {
+    "term": "EBITDA",
+    "steps": [
+      {
+        "item": "profit",
+        "effect": "start",
+        "page": 6,
+        "quote": "“EBITDA” means, in respect of the Relevant Period, the consolidated profit of the Group from ordinary activities according to the latest Financial Report:"
+      },
+      {
+        "item": "tax",
+        "effect": "add",
+        "page": 6,
+        "quote": "(a) before deducting any amount of tax on profits, gains or income paid or payable by any Group Company;"
+      },
+      {
+        "item": "finance_costs",
+        "effect": "add",
+        "page": 6,
+        "quote": "(b) before deducting any Net Finance Charges;"
+      },
+      {
+        "item": "group_interest",
+        "effect": "leave",
+        "page": 6,
+        "quote": "(c) not including any accrued interest owing to any Group Company;"
+      },
+      {
+        "item": "depreciation",
+        "effect": "add",
+        "page": 6,
+        "quote": "(d) after adding back any amount attributable to the amortisation, depreciation or impairment of assets of Group Companies;"
+      },
+      {
+        "item": "exceptional_items",
+        "effect": "add",
+        "page": 6,
+        "quote": "(e) before taking into account any Exceptional Items;"
+      },
+      {
+        "item": "transaction_costs",
+        "effect": "add",
+        "page": 7,
+        "quote": "(f) before deducting any Transaction Costs;"
+      },
+      {
+        "item": "minorities",
+        "effect": "deduct",
+        "page": 7,
+        "quote": "(g) after deducting the amount of any profit (or adding back the amount of any loss) of any Group Company which is attributable to minority interests;"
+      },
+      {
+        "item": "associates",
+        "effect": "add",
+        "page": 7,
+        "quote": "(h) plus or minus the Group’s share of the profits or losses (after finance costs and tax) of entities which are not part of the Group;"
+      },
+      {
+        "item": "derivatives",
+        "effect": "add",
+        "page": 7,
+        "quote": "(i) before taking into account any unrealised gains or losses on any derivative instrument;"
+      },
+      {
+        "item": "disposals",
+        "effect": "add",
+        "page": 7,
+        "quote": "(j) after adding back or deducting, as the case may be, the amount of any loss or gain against book value arising on a disposal of any asset (other than in the ordinary course of trading);"
+      },
+      {
+        "item": "revaluations",
+        "effect": "add",
+        "page": 7,
+        "quote": "(k) before taking into account any gain or loss arising from an upward or downward revaluation of any other asset;"
+      },
+      {
+        "item": "debt_buybacks",
+        "effect": "add",
+        "page": 7,
+        "quote": "(l) before taking into account any gains from debt buy-backs; and"
+      },
+      {
+        "item": "earn_out_changes",
+        "effect": "add",
+        "page": 7,
+        "quote": "(m) not including any revaluation of amounts payable under any Earn-Out Agreement."
+      }
+    ]
+  },
+  "net_debt": {
+    "term": "Net Interest Bearing Debt",
+    "steps": [
+      {
+        "item": "debt",
+        "effect": "start",
+        "page": 11,
+        "quote": "“Net Interest Bearing Debt” means the aggregate interest bearing Financial Indebtedness of the Group (excluding any interest bearing Financial Indebtedness borrowed from any Group Company and Financial Indebtedness related to any agreements under which a Group Company leases office space (kontorshyr …"
+      },
+      {
+        "item": "leases",
+        "effect": "leave",
+        "page": 11,
+        "quote": "excluding any interest bearing Financial Indebtedness borrowed from any Group Company and Financial Indebtedness related to any agreements under which a Group Company leases office space (kontorshyresavtal) or other premises or sites"
+      },
+      {
+        "item": "group_loans",
+        "effect": "leave",
+        "page": 11,
+        "quote": "excluding any interest bearing Financial Indebtedness borrowed from any Group Company"
+      },
+      {
+        "item": "cash",
+        "effect": "deduct",
+        "page": 11,
+        "quote": "less cash"
+      }
+    ]
+  },
+  "model_name": "gemma4:e4b-it-qat",
+  "model": {
+    "annual_report": {
+      "value": "4",
+      "page": 22,
+      "quote": "as soon as the same become available, but in any event within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 4,
+      "quote": "Base Rate” means STIBOR or any reference rate replacing STIBOR in accordance with Clause 19 (Replacement of Base Rate"
+    },
+    "call_price": {
+      "value": "103",
+      "page": 21,
+      "quote": "any time from and including the First Call Date to, but excluding, the first Business Day falling twenty-four(24) months after the First Issue Date at an amount per Bond equal to 103 per cent. of the Nominal Amount"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 6,
+      "quote": "acquiring or controlling, directly or indirectly, more than fifty (50) per cent. of the voting rights or share capital of the Issuer"
+    },
+    "cross_default": {
+      "value": "SEK 50",
+      "page": 27,
+      "quote": "provided that no Event of Default will occur under this paragraph (c) if the aggregate amount of Financial Indebtedness referred to herein is less than SEK 50,000,000"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 16,
+      "quote": "The Bonds are denominated in Swedish Kronor"
+    },
+    "distribution_cap": {
+      "value": "none"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "none"
+    },
+    "first_call": {
+      "value": "18",
+      "page": 8,
+      "quote": "First Call Date” means the date falling eighteen (18) months after the First Issue Date"
+    },
+    "general_basket": {
+      "value": "SEK 50",
+      "page": 13,
+      "quote": "not permitted by items (a) to (r) above, in an aggregate amount not at any time exceeding SEK 50,000,000"
+    },
+    "incurrence_cover": {
+      "value": "2.75",
+      "page": 9,
+      "quote": "the Interest Coverage Ratio exceeds 2.75:1"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "3",
+      "page": 50,
+      "quote": "The Leverage Ratio (in each case after [●]:1 adjustments) is"
+    },
+    "initial_amount": {
+      "value": "SEK 1000",
+      "page": 17,
+      "quote": "The Total Nominal Amount of the Initial Bonds as at the First Issue Date is SEK 1,000,000,000"
+    },
+    "issue_date": {
+      "value": "2026-04-07",
+      "page": 8,
+      "quote": "First Issue Date” means 7 April 2026"
+    },
+    "issuer": {
+      "value": "Stillfront Group AB (publ)",
+      "page": 10,
+      "quote": "Issuer” means Stillfront Group AB (publ), a public limited liability company incorporated under the laws of Sweden with Reg. No. 556721-3078"
+    },
+    "leases": {
+      "value": "not debt",
+      "page": 11,
+      "quote": "excluding any interest bearing Financial Indebtedness borrowed from any Group Company and Financial Indebtedness related to any agreements under which a Group Company leases office space (kontorshyresavtal) or other premises or sites"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "5",
+      "page": 9,
+      "quote": "Interest Rate” means the Base Rate plus 5.00 per cent. per annum as adjusted by any application of Clause 19 (Replacement of Base Rate"
+    },
+    "maturity": {
+      "value": "2030-04-07",
+      "page": 7,
+      "quote": "Final Maturity Date” means 7 April 2030 or such earlier date on which the Bonds are redeemed in full"
+    },
+    "maximum_amount": {
+      "value": "SEK 2000",
+      "page": 17,
+      "quote": "The maximum Total Nominal Amount of the Bonds (the Initial Bonds and all Subsequent Bonds) may not exceed SEK 2,000,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 22,
+      "quote": "at a price per Bond equal to one hundred and one (101) per cent. of the Nominal Amount together with accrued but unpaid Interest"
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 22,
+      "quote": "as soon as the same become available, but in any event within two (2) months after the end of each relevant interim period"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 17,
+      "quote": "The Bonds constitute direct, general, unconditional, unsubordinated and unsecured obligations of the Issuer and shall at all times rank pari passu and without any preference among them"
+    }
+  },
+  "dropped": {
+    "isin": "“SE0020846624, SE0021770955, SE0023439674”, with words that are not in the document: “SE0020846624, the SEK 2,000,000,000 senior unsecured floating rate bonds 2023/2027 with ISIN SE0020846624, the SEK 2,000,000,000 senior unsecured floating rate bonds 2024/2028 with ISIN SE0021770955 and the SEK 850,000,000 senior unsecured floating rate bonds 2024/2029 with ISIN SE0023439674.”"
+  }
+}

@@ -1,0 +1,409 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 28,
+      "quote": "four months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 4,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "104.25",
+      "page": 26,
+      "quote": "from and including the First Call Date to, but excluding, the first CSD Business Day falling 27 months after the First Issue Date at an amount per Bond equal to 104.25 per cent."
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 5,
+      "quote": "more than 50.00 per cent."
+    },
+    "cross_default": {
+      "value": "SEK 10",
+      "page": 37,
+      "quote": "due and payable without such prior written request). 14.4 Cross Payment Default and Cross-Acceleration Any Financial Indebtedness of a Group Company is not paid when due as extended by any originally applicable grace period, or is declared to be due and payable prior to its specified maturity as a r …"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 19,
+      "quote": "SEK 300,000,000"
+    },
+    "distribution_cap": {
+      "value": "none"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "10",
+      "page": 6,
+      "quote": "(c) before taking into account any extraordinary or non-recurring items provided that such in aggregate do not exceed 10 per cent. of EBITDA for the Reference Period;"
+    },
+    "first_call": {
+      "value": "21",
+      "page": 9,
+      "quote": "21 months after"
+    },
+    "general_basket": {
+      "value": "SEK 10",
+      "page": 14,
+      "quote": "not otherwise permitted by paragraphs (a) - (p) above, in a maximum aggregate amount of SEK 10,000,000"
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "3.5, 3.25 after 12m, 3 after 24m",
+      "page": 31,
+      "quote": "3.50:1 from the First Issue Date until (and including) the date falling twelve months after the First Issue Date; (ii) 3.25:1 from (but excluding) the date falling twelve months after the First Issue Date until (and including) the date falling 24 months after the First Issue Date; and (iii) 3.00:1"
+    },
+    "initial_amount": {
+      "value": "SEK 300",
+      "page": 19,
+      "quote": "nominal amount of the Initial Bonds is SEK 300,000,000"
+    },
+    "isin": {
+      "value": "NO0013262378",
+      "page": 19,
+      "quote": "ISIN of the Bonds is NO0013262378"
+    },
+    "issue_date": {
+      "value": "2024-12-30",
+      "page": 9,
+      "quote": "30 December 2024"
+    },
+    "issuer": {
+      "value": "Remagruppen BidCo 2 AB (publ)",
+      "page": 10,
+      "quote": "means Remagruppen BidCo 2 AB (publ)"
+    },
+    "leases": {
+      "value": "not debt",
+      "page": 8,
+      "quote": "applicable to the Issuer on the First Issue Date"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "4.9, 4.7 after 12m, 4.5 after 24m",
+      "page": 31,
+      "quote": "4.90:1 from the First Issue Date until (and including) the date falling twelve months after the First Issue Date; (b) 4.70:1 from (but excluding) the date falling twelve months after the First Issue Date until (and including) the date falling 24 months after the First Issue Date; and (c) 4.50:1"
+    },
+    "margin": {
+      "value": "8.5",
+      "page": 9,
+      "quote": "8.50 per cent."
+    },
+    "maturity": {
+      "value": "2028-06-30",
+      "page": 7,
+      "quote": "30 June 2028"
+    },
+    "maximum_amount": {
+      "value": "SEK 500",
+      "page": 20,
+      "quote": "Nominal Amount. The maximum total nominal amount of the Bonds (the Initial Bonds and all Subsequent Bonds) may not exceed SEK 500,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 27,
+      "quote": "right to request that all, or some only, of its Bonds are repurchased at a price per Bond equal to 101 per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 29,
+      "quote": "two months after the end of each quarter"
+    },
+    "ranking": {
+      "value": "secured",
+      "page": 20,
+      "quote": "constitute direct, general, unconditional, unsubordinated and secured"
+    }
+  },
+  "earnings": {
+    "term": "EBITDA",
+    "steps": [
+      {
+        "item": "profit",
+        "effect": "start",
+        "page": 6,
+        "quote": "\"EBITDA\" means, in respect of the Reference Period, the consolidated profit of the Group from ordinary activities according to the latest Financial Report(s):"
+      },
+      {
+        "item": "tax",
+        "effect": "add",
+        "page": 6,
+        "quote": "(a) before deducting any amount of tax on profits, gains or income paid or payable by any Group Company;"
+      },
+      {
+        "item": "finance_costs",
+        "effect": "add",
+        "page": 6,
+        "quote": "(b) before deducting any Net Finance Charges;"
+      },
+      {
+        "item": "exceptional_items",
+        "effect": "add",
+        "cap": {
+          "share": 0.1,
+          "before": false
+        },
+        "page": 6,
+        "quote": "(c) before taking into account any extraordinary or non-recurring items provided that such in aggregate do not exceed 10 per cent. of EBITDA for the Reference Period;"
+      },
+      {
+        "item": "group_interest",
+        "effect": "leave",
+        "page": 6,
+        "quote": "(d) not including any accrued interest owing to any Group Company;"
+      },
+      {
+        "item": "derivatives",
+        "effect": "add",
+        "page": 6,
+        "quote": "(e) before taking into account any unrealised gains or losses on any derivative instrument (other than any derivative instruments which is accounted for on a hedge account basis);"
+      },
+      {
+        "item": "disposals",
+        "effect": "add",
+        "page": 7,
+        "quote": "(f) after adding back or deducting, as the case may be, the amount of any loss or gain against book value arising on a disposal of any asset and any loss or gain arising from an upward or downward revaluation of any asset (in each case, other than in the ordinary course of trading);"
+      },
+      {
+        "item": "minorities",
+        "effect": "deduct",
+        "page": 7,
+        "quote": "(g) after deducting the amount of any profit (or adding back the amount of any loss) of any Group Company which is attributable to minority interests;"
+      },
+      {
+        "item": "associates",
+        "effect": "add",
+        "page": 7,
+        "quote": "(h) plus or minus the Group’s share of the profits or losses of entities which are not part of the Group;"
+      },
+      {
+        "item": "insurance",
+        "effect": "add",
+        "page": 7,
+        "quote": "(i) after adding any amounts claimed and received under loss of profit or business interruption or equivalent insurance; and"
+      },
+      {
+        "item": "transaction_costs",
+        "effect": "add",
+        "page": 7,
+        "quote": "(j) before taking into account any Transaction Costs; and"
+      },
+      {
+        "item": "depreciation",
+        "effect": "add",
+        "page": 7,
+        "quote": "(k) after adding back any amount attributable to the amortisation, depreciation or depletion of assets of any Group Company, provided that any leasing liability shall, for the purpose of determining EBITDA, be treated in accordance with the Accounting Principles as in force on the First Issue Date."
+      },
+      {
+        "item": "lease_costs",
+        "effect": "deduct",
+        "page": 7,
+        "quote": "provided that any leasing liability shall, for the purpose of determining EBITDA, be treated in accordance with the Accounting Principles as in force on the First Issue Date."
+      }
+    ]
+  },
+  "net_debt": {
+    "term": "Net Interest Bearing Debt",
+    "steps": [
+      {
+        "item": "debt",
+        "effect": "start",
+        "page": 11,
+        "quote": "\"Net Interest Bearing Debt\" means the aggregate interest bearing Financial Indebtedness less cash and cash equivalents of the Group in accordance with the Accounting Principles (for the avoidance of doubt, excluding any Bonds owned by the Issuer, guarantees, bank guarantees, Subordinated Debt, any c …"
+      },
+      {
+        "item": "leases",
+        "effect": "leave",
+        "page": 8,
+        "quote": "applicable to the Issuer on the First Issue Date"
+      },
+      {
+        "item": "cash",
+        "effect": "deduct",
+        "page": 11,
+        "quote": "less cash"
+      },
+      {
+        "item": "own_bonds",
+        "effect": "leave",
+        "page": 11,
+        "quote": "excluding any Bonds owned by the Issuer"
+      },
+      {
+        "item": "guarantees",
+        "effect": "leave",
+        "page": 11,
+        "quote": "guarantees"
+      },
+      {
+        "item": "subordinated",
+        "effect": "leave",
+        "page": 11,
+        "quote": "Subordinated Debt"
+      },
+      {
+        "item": "group_loans",
+        "effect": "leave",
+        "page": 11,
+        "quote": "and interest bearing Financial Indebtedness borrowed from any Group Company"
+      }
+    ]
+  },
+  "model_name": "gemma4:e4b-it-qat",
+  "model": {
+    "annual_report": {
+      "value": "4",
+      "page": 28,
+      "quote": "as soon as the same become available, but in any event within four months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 4,
+      "quote": "Base Rate\" means STIBOR or any reference rate replacing STIBOR in accordance with Clause 20 (Replacement of Base Rate"
+    },
+    "call_price": {
+      "value": "104.25",
+      "page": 26,
+      "quote": "any time from and including the First Call Date to, but excluding, the first CSD Business Day falling 27 months after the First Issue Date at an amount per Bond equal to 104.25 per cent. of the Nominal Amount"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 5,
+      "quote": "acquiring or controlling, directly or indirectly, more than 50.00 per cent. of the shares of the Issuer"
+    },
+    "cross_default": {
+      "value": "SEK 10",
+      "page": 37,
+      "quote": "the aggregate amount of Financial Indebtedness that has fallen due is less than SEK 10,000,000 (or the equivalent thereof in any other currency"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 19,
+      "quote": "The Bonds are denominated in SEK"
+    },
+    "distribution_cap": {
+      "value": "none"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "10",
+      "page": 6,
+      "quote": "before taking into account any extraordinary or non-recurring items provided that such in aggregate do not exceed 10 per cent. of EBITDA for the Reference Period"
+    },
+    "first_call": {
+      "value": "21",
+      "page": 9,
+      "quote": "First Call Date\" means the date falling 21 months after the First Issue Date"
+    },
+    "general_basket": {
+      "value": "SEK 10",
+      "page": 14,
+      "quote": "in a maximum aggregate amount of SEK 10,000,000 (or its equivalent in any other currency or currencies"
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "3.5, 3.25 after 12m, 3 after 24m",
+      "page": 31,
+      "quote": "the Net Leverage Ratio is less than: (i) 3.50:1 from the First Issue Date until (and including) the date falling twelve months after the First Issue Date; (ii) 3.25:1 from (but excluding) the date falling twelve months after the First Issue Date until (and including) the date falling 24 months after …"
+    },
+    "initial_amount": {
+      "value": "SEK 300",
+      "page": 19,
+      "quote": "The total nominal amount of the Initial Bonds is SEK 300,000,000"
+    },
+    "isin": {
+      "value": "NO0013262378",
+      "page": 1,
+      "quote": "ISIN: NO0013262378"
+    },
+    "issue_date": {
+      "value": "2024-12-30",
+      "page": 9,
+      "quote": "First Issue Date\" means 30 December 2024"
+    },
+    "issuer": {
+      "value": "Remagruppen BidCo 2 AB (publ) (u.n.c.t Dura AB (publ))",
+      "page": 1,
+      "quote": "Remagruppen BidCo 2 AB (publ) (u.n.c.t Dura AB (publ"
+    },
+    "leases": {
+      "value": "not debt",
+      "page": 8,
+      "quote": "any leases treated as operating leases under the Accounting Principles as applicable to the Issuer on the First Issue Date shall not, regardless of any subsequent changes or amendments of the Accounting Principles, be considered as a Finance Lease"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "4.9, 4.7 after 12m, 4.5 after 24m",
+      "page": 31,
+      "quote": "The Issuer shall ensure that the Net Leverage Ratio is less than: (a) 4.90:1 from the First Issue Date until (and including) the date falling twelve months after the First Issue Date; (b) 4.70:1 from (but excluding) the date falling twelve months after the First Issue Date until (and including) the …"
+    },
+    "margin": {
+      "value": "8.5",
+      "page": 9,
+      "quote": "Floating Rate Margin\" means 8.50 per cent. per annum"
+    },
+    "maturity": {
+      "value": "2028-06-30",
+      "page": 7,
+      "quote": "Final Maturity Date\" means 30 June 2028"
+    },
+    "maximum_amount": {
+      "value": "SEK 500",
+      "page": 19,
+      "quote": "The maximum total nominal amount of the Initial Bonds together with any Subsequent Bonds issued pursuant to paragraph (f) is SEK 500,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 27,
+      "quote": "each Bondholder shall have the right to request that all, or some only, of its Bonds are repurchased at a price per Bond equal to 101 per cent. of the Nominal Amount"
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 29,
+      "quote": "as soon as the same become available, but in any event within two months after the end of each quarter of its financial year"
+    },
+    "ranking": {
+      "value": "secured",
+      "page": 20,
+      "quote": "The Bonds constitute direct, general, unconditional, unsubordinated and secured obligations of the Issuer"
+    }
+  }
+}
