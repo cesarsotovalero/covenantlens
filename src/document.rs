@@ -86,6 +86,15 @@ impl Document {
         self.text[part.clone()].split_whitespace().collect::<Vec<_>>().join(" ")
     }
 
+    /// The same for a person: without a stray bracket at the start, and cut after 300 letters.
+    pub fn short_quote(&self, part: &Range<usize>) -> String {
+        let quote = self.quote(part).trim_start_matches([')', ',', ';', ' ']).to_owned();
+        match quote.char_indices().nth(300) {
+            Some((end, _)) => format!("{} …", quote[..end].trim_end()),
+            None => quote,
+        }
+    }
+
     /// One mark for each row that the part touches.
     pub fn marks(&self, part: &Range<usize>) -> Vec<Mark> {
         let mut marks = Vec::new();

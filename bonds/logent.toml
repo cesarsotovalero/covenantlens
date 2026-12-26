@@ -1,3 +1,4 @@
+name = "Logent"
 url = "https://logent.se/wp-content/uploads/2023/12/SSCP-Lager-BidCo-AB-publ-Prospectus.pdf"
 sha256 = "a9c453dc71bba738a9a535d2ec600a96730733a83cebea5157ed9676c776cc71"
 kept_aside = true

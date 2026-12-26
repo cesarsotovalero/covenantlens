@@ -1,3 +1,4 @@
+name = "Novedo"
 url = "https://storage.mfn.se/e9e66c16-7996-42c3-85b8-6db09c7eb216/prospectus-bonds-2024-2027-isin-se0022240529.pdf"
 sha256 = "f24246a9abf7ae58a87803bc0c9ae484e84fe846c19dfaee7ee0d63d8ac1857b"
 kept_aside = true

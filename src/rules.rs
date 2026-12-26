@@ -324,7 +324,7 @@ impl Reader<'_> {
         let text = self.text(scope);
         let mut measure = None;
         let mut purpose = Purpose::Debt;
-        let mut found: Vec<(Measure, Purpose, Vec<(f64, Range<usize>)>)> = Vec::new();
+        let mut found: Vec<(Measure, Purpose, Levels)> = Vec::new();
         for m in token.captures_iter(text) {
             let named = |name: &str| m.name(name).is_some();
             let (value, fits): (_, fn(Measure) -> bool) = if named("cover") {
@@ -402,14 +402,17 @@ impl Reader<'_> {
 
     fn debt(&mut self) {
         let body = self.body.clone();
-        if let Some(earnings) = formula::earnings(self.document, self.definitions)
+        if let Some(earnings) = formula::earnings(self.document, self.definitions, None)
             && let Some(step) = earnings.steps.iter().find(|step| step.item == Item::ExceptionalItems)
         {
             let share =
                 step.cap.and_then(|cap| cap.share).map_or("no limit".into(), |share| short(share * 100.0));
             self.set("exceptional_cap", share, step.part.clone());
         }
-        self.leases();
+        if let Some((count, part)) = formula::leases(self.document, self.definitions, self.date("issue_date"))
+        {
+            self.set("leases", if count { "debt" } else { "not debt" }, part);
+        }
         if let Some(m) = self.find(&body, r"<n><%> of (?:the )?[^.;]{0,60}?net (?:profits?|income|results?)")
             && let Some(share) = self.number(&m[1])
         {
@@ -441,50 +444,6 @@ impl Reader<'_> {
         {
             self.set("cross_default", value, m[0].clone());
         }
-    }
-
-    /// Whether leases that IFRS 16 put on the balance sheet count as debt. The answer is often three definitions away.
-    fn leases(&mut self) {
-        let Some(net_debt) = self.definitions.first(&formula::NET_DEBT) else { return };
-        let below = self.definitions.below(&net_debt.term);
-        let out = r"(?:exclud|other than|not includ|less|without|deduct|adjust)[^.;]{0,200}?(?:operating leas|office|premises|rental|\bleas(?:es|ing)|IFRS 16)[^.;,]{0,60}";
-        if let Some(m) = self.find(&net_debt.part, out)
-            && !self.text(&m[0]).to_lowercase().contains("capitalised value")
-        {
-            return self.set("leases", "not debt", m[0].clone());
-        }
-        let frozen = r"(?:[^.;]{0,120}(?:31 December 201[78]|1 January 2019|prior to[^.;]{0,60}IFRS 16|(?:exclud|disregard|without)[^.;]{0,60}IFRS 16)[^.;]{0,60})";
-        let at_issue = r"(?:applicable|applied|in force|in effect)[^.;]{0,60}(?:First )?Issue Date";
-        let leases: Vec<Range<usize>> = [
-            "Finance Leases",
-            "Finance Lease",
-            "Capital Lease",
-            "Operating Lease",
-            "Operating Leases",
-            "Financial Indebtedness",
-        ]
-        .iter()
-        .filter(|term| below.contains(*term))
-        .filter_map(|term| self.definition(&[term]))
-        .chain(self.definition(&["Finance Leases", "Finance Lease"]))
-        .collect();
-        for part in &leases {
-            if let Some(m) = self.find(part, frozen) {
-                return self.set("leases", "not debt", m[0].clone());
-            }
-        }
-        // Swedish rules (K2 and K3) leave operating leases out of the balance sheet, as IFRS did before 2019.
-        let swedish = |part: &Range<usize>| self.find(part, r"\bK[23]\b|Swedish GAAP").is_some();
-        let principles = self.definition(&["Accounting Principles"]);
-        let ifrs = !principles.iter().chain(&leases).any(swedish);
-        let before = self.date("issue_date").is_some_and(|date| date < Date(2019, 1, 1));
-        for part in &leases {
-            if let Some(m) = self.find(part, at_issue) {
-                return self.set("leases", if ifrs && !before { "debt" } else { "not debt" }, m[0].clone());
-            }
-        }
-        let part = leases.first().cloned().unwrap_or(net_debt.part.clone());
-        self.set("leases", "debt", part);
     }
 
     fn reports(&mut self) {
@@ -522,6 +481,9 @@ enum Purpose {
     Debt,
     Dividend,
 }
+
+/// Levels with their place in the text.
+type Levels = Vec<(f64, Range<usize>)>;
 
 #[cfg(test)]
 mod tests {

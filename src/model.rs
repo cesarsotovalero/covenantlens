@@ -68,6 +68,7 @@ const SUBJECTS: [Subject; 9] = [
             (r"^.Call Option Amount. means", 9),
             (r"issuer may redeem all", 7),
             (r"on or after the first call date|including,? the first call date", 6),
+            (r"(repay|redeem) up to", 7),
             (r"equity claw|equity listing event|public offering", 5),
             (r"per cent\. of the (outstanding )?nominal amount", 2),
         ],
@@ -120,7 +121,11 @@ const SUBJECTS: [Subject; 9] = [
         keys: &["distribution_cap", "general_basket", "cross_default"],
         words: &[
             (r"per cent\. of .{0,60}net (profit|income|result)", 9),
-            (r"not (otherwise )?(permitted|covered) (by|under|pursuant)", 6),
+            (
+                r"not (otherwise )?(permitted|covered) (by|under|pursuant)|in addition to the (exemptions|exceptions)",
+                8,
+            ),
+            (r"any other financial indebtedness|general basket", 5),
             (r"cross.{0,3}(default|acceleration|payment)", 7),
             (r"financial indebtedness.{0,250}less than (SEK|EUR|NOK)", 7),
             (r"^.Permitted (Debt|Financial Indebtedness). means", 2),
@@ -156,13 +161,17 @@ pub fn forms(document: &Document) -> Vec<Form> {
     SUBJECTS
         .iter()
         .map(|subject| {
-            let words: Vec<(Regex, u32)> =
-                subject.words.iter().map(|(text, weight)| (pattern(&format!("(?im){text}")), *weight)).collect();
+            let words: Vec<(Regex, u32)> = subject
+                .words
+                .iter()
+                .map(|(text, weight)| (pattern(&format!("(?ims){text}")), *weight))
+                .collect();
             let score = |part: &Range<usize>| -> u32 {
                 let text = &document.text[part.clone()];
                 words.iter().filter(|(word, _)| word.is_match(text)).map(|(_, weight)| weight).sum()
             };
-            let mut best: Vec<_> = passages.iter().map(|part| (score(part), part)).filter(|(score, _)| *score > 0).collect();
+            let mut best: Vec<_> =
+                passages.iter().map(|part| (score(part), part)).filter(|(score, _)| *score > 0).collect();
             best.sort_by_key(|(score, part)| (std::cmp::Reverse(*score), part.start));
             let mut room = ROOM;
             best.retain(|(_, part)| {
@@ -173,26 +182,50 @@ pub fn forms(document: &Document) -> Vec<Form> {
             best.sort_by_key(|(_, part)| part.start);
             let mut user = String::from("Excerpts:\n");
             for (_, part) in best {
-                user += &format!("\n[page {}]\n{}\n", document.page(part.start), document.text[part.clone()].trim());
+                // A straight quotation mark in a quote breaks the JSON of a small model.
+                let text = document.text[part.clone()].replace('"', "'");
+                user += &format!("\n[page {}]\n{}\n", document.page(part.start), text.trim());
             }
             user += "\nQuestions:\n";
             for key in subject.keys {
                 user += &format!("{key}: {}\n", terms::find(key).expect("every key is a term").question);
             }
+            let entries: Vec<_> = subject
+                .keys
+                .iter()
+                .map(|key| format!(r#""{key}": {{"quote": "...", "value": "..."}}"#))
+                .collect();
+            user += &format!("\nReply in this form:\n{{{}}}\n", entries.join(", "));
             Form { name: subject.name, keys: subject.keys, system: TASK, user }
         })
         .collect()
 }
 
-/// The document in pieces: one for each definition and clause, and long ones cut at the end of a row.
+/// The document in pieces: one for each definition and clause, and long ones in parts.
 fn passages(document: &Document) -> Vec<Range<usize>> {
-    static START: LazyLock<Regex> =
-        LazyLock::new(|| Regex::new(r#"^(["“”„]\s*[A-ZÅÄÖ0-9]|\d{1,2}(\.\d{1,2}){0,2}\.?\s+[A-ZÅÄÖ])"#).expect("valid"));
+    static START: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r#"^(["“”„]\s*[A-ZÅÄÖ0-9]|\d{1,2}(\.\d{1,2}){0,2}\.?\s+[A-ZÅÄÖ])"#).expect("valid")
+    });
+    // A point of a list, such as "(a)".
+    static POINT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^\([a-z]{1,2}\)\s").expect("valid"));
     let mut parts: Vec<Range<usize>> = Vec::new();
+    let mut point = 0;
     for (start, _, row) in document.lines() {
         let end = start + row.len();
         match parts.last_mut() {
-            Some(part) if !START.is_match(row) && end - part.start <= PASSAGE => part.end = end,
+            Some(part) if !START.is_match(row) => {
+                if POINT.is_match(row) {
+                    point = start;
+                }
+                if end - part.start <= PASSAGE {
+                    part.end = end;
+                } else {
+                    // Long lists are cut between two points.
+                    let cut = if point > part.start && point < start { point } else { start };
+                    part.end = part.end.min(cut);
+                    parts.push(cut..end);
+                }
+            }
             _ => parts.push(start..end),
         }
     }
@@ -212,17 +245,23 @@ pub fn read(document: &Document, form: &Form, reply: &str, issued: Option<Date>)
     let mut answers = Answers::default();
     let start = reply.find('{').unwrap_or(0);
     let end = reply.rfind('}').map_or(reply.len(), |end| end + 1);
-    let json: serde_json::Value = serde_json::from_str(reply.get(start..end).unwrap_or("")).unwrap_or_default();
+    let json: serde_json::Value =
+        serde_json::from_str(reply.get(start..end).unwrap_or("")).unwrap_or_default();
+    let missing = if json.is_null() { "the reply is not JSON" } else { "no answer" };
     let mut issued = issued;
     for &key in form.keys {
         let term = terms::find(key).expect("every key is a term");
-        let text = |name: &str| match &json[key][name] {
-            serde_json::Value::String(text) => text.clone(),
-            serde_json::Value::Number(number) => number.to_string(),
-            _ => String::new(),
+        let text = |name: &str| match &json[key] {
+            // A small model sometimes gives the words alone, which then have to hold the value.
+            serde_json::Value::String(words) => words.clone(),
+            entry => match &entry[name] {
+                serde_json::Value::String(text) => text.clone(),
+                serde_json::Value::Number(number) => number.to_string(),
+                _ => String::new(),
+            },
         };
-        if !json[key].is_object() {
-            answers.dropped.insert(key, "no answer".into());
+        if !json[key].is_object() && !json[key].is_string() {
+            answers.dropped.insert(key, missing.into());
             continue;
         }
         let (value, quote) = (text("value"), text("quote"));
@@ -257,7 +296,8 @@ pub fn find(document: &Document, quote: &str) -> Option<Range<usize>> {
     if words.is_empty() {
         return None;
     }
-    let found = Regex::new(&format!(r"(?i)\b{}\b", words.join(r"[^\p{L}\p{N}]+"))).ok()?.find(&document.text)?;
+    let found =
+        Regex::new(&format!(r"(?i)\b{}\b", words.join(r"[^\p{L}\p{N}]+"))).ok()?.find(&document.text)?;
     Some(found.range())
 }
 
@@ -297,7 +337,11 @@ mod tests {
             ```"#;
         let answers = read(&document, &form, reply, None);
         assert_eq!(answers.readings["put_price"].value, "101");
-        assert!(document.quote(answers.readings["put_price"].part.as_ref().unwrap()).starts_with("at a price per Bond"));
+        assert!(
+            document
+                .quote(answers.readings["put_price"].part.as_ref().unwrap())
+                .starts_with("at a price per Bond")
+        );
         assert!(answers.dropped["control_threshold"].contains("not in the document"));
     }
 }

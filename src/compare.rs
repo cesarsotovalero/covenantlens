@@ -4,12 +4,11 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
+use crate::definitions::Definitions;
 use crate::document::{Document, Mark};
-use crate::rules::Readings;
-use crate::terms::{NONE, TERMS};
-
-/// The longest quote that is kept, in letters.
-const QUOTE: usize = 300;
+use crate::formula::{self, Formula};
+use crate::rules::{self, Readings};
+use crate::terms::{Date, NONE, TERMS};
 
 /// A value with its words and their page.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -32,12 +31,8 @@ pub fn found(document: &Document, readings: &Readings, marks: bool) -> Reader {
         .map(|(&key, reading)| {
             let mut found = Found { value: reading.value.clone(), ..Found::default() };
             if let Some(part) = &reading.part {
-                let quote = document.quote(part);
                 found.page = Some(document.page(part.start));
-                found.quote = match quote.char_indices().nth(QUOTE) {
-                    Some((end, _)) => format!("{} …", quote[..end].trim_end()),
-                    None => quote,
-                };
+                found.quote = document.short_quote(part);
                 if marks {
                     found.marks = document.marks(part);
                 }
@@ -51,6 +46,11 @@ pub fn found(document: &Document, readings: &Readings, marks: bool) -> Reader {
 #[derive(Debug, Default, Serialize, Deserialize)]
 pub struct Record {
     pub rules: Reader,
+    /// How the document calculates EBITDA and net debt.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub earnings: Option<Formula>,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub net_debt: Option<Formula>,
     /// The name of the model that filled in the forms.
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub model_name: Option<String>,
@@ -61,9 +61,25 @@ pub struct Record {
     pub dropped: BTreeMap<String, String>,
 }
 
+impl Record {
+    /// What the rules find.
+    pub fn read(document: &Document, definitions: &Definitions, marks: bool) -> Self {
+        let readings = rules::read(document, definitions);
+        let issued = Date::read(&readings["issue_date"].value);
+        Self {
+            rules: found(document, &readings, marks),
+            earnings: formula::earnings(document, definitions, issued),
+            net_debt: formula::net_debt(document, definitions, issued),
+            ..Self::default()
+        }
+    }
+}
+
 /// A bond with its right answers, as kept in `bonds/`.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Bond {
+    /// The name that people know the issuer by.
+    pub name: String,
     pub url: String,
     pub sha256: String,
     /// The rules were written without a test on this bond.
@@ -113,7 +129,9 @@ impl Score {
 }
 
 /// The score of all bonds, and of each term, for one half of the bonds.
-pub fn score<'a>(bonds: impl Iterator<Item = (&'a Bond, &'a Record)>) -> (Score, BTreeMap<&'static str, Score>) {
+pub fn score<'a>(
+    bonds: impl Iterator<Item = (&'a Bond, &'a Record)>,
+) -> (Score, BTreeMap<&'static str, Score>) {
     let mut all = Score::default();
     let mut each: BTreeMap<&str, Score> = BTreeMap::new();
     for (bond, record) in bonds {
@@ -134,7 +152,12 @@ mod tests {
     fn agreement_is_counted_apart_from_being_right() {
         let found = |value: &str| Found { value: value.into(), ..Found::default() };
         let record = Record {
-            rules: [("margin".into(), found("5")), ("put_price".into(), found("101")), ("isin".into(), found("none"))].into(),
+            rules: [
+                ("margin".into(), found("5")),
+                ("put_price".into(), found("101")),
+                ("isin".into(), found("none")),
+            ]
+            .into(),
             model: [("margin".into(), found("5")), ("put_price".into(), found("100"))].into(),
             ..Record::default()
         };

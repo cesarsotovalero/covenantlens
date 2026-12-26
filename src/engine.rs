@@ -15,8 +15,10 @@ pub type Figures = BTreeMap<Item, f64>;
 pub struct Line {
     pub item: Item,
     pub effect: Effect,
-    /// `None` if the company did not report it. It then counts as zero.
+    /// `None` if there is no such number. It then counts as zero.
     pub reported: Option<f64>,
+    /// The item is already in the EBITDA that the company reports.
+    pub included: bool,
     /// What the step adds to the result.
     pub counted: f64,
     /// The most that the definition lets count.
@@ -31,18 +33,26 @@ pub struct Worked {
 }
 
 pub fn run(formula: &Formula, figures: &Figures) -> Worked {
+    let ebitda = figures.get(&Item::Ebitda).copied();
     let mut lines: Vec<Line> = formula
         .steps
         .iter()
         .map(|step| {
-            let reported = figures.get(&step.item).copied();
+            // Companies report EBITDA, and seldom all the numbers that lead to it.
+            let included =
+                ebitda.is_some() && matches!(step.item, Item::Tax | Item::FinanceCosts | Item::Depreciation);
+            let reported = match step.item {
+                Item::Profit if ebitda.is_some() => ebitda,
+                _ if included => None,
+                item => figures.get(&item).copied(),
+            };
             let amount = reported.unwrap_or(0.0);
             let counted = match step.effect {
                 Effect::Start | Effect::Add => amount,
                 Effect::Deduct => -amount,
                 Effect::Leave => 0.0,
             };
-            Line { item: step.item, effect: step.effect, reported, counted, limit: None }
+            Line { item: step.item, effect: step.effect, reported, included, counted, limit: None }
         })
         .collect();
     // "Not more than 10 per cent of EBITDA" limits a part of EBITDA by EBITDA itself. The limits are found by going
@@ -76,38 +86,44 @@ pub enum Measure {
     Leverage,
     /// EBITDA divided by net finance costs. It has to stay above the level.
     InterestCover,
+    /// Cash. It has to stay above the level, in millions.
+    Cash,
 }
 
 /// How far a company is from a level.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize)]
 pub struct Headroom {
-    /// `None` if EBITDA is not positive, because the ratio then has no meaning.
+    /// `None` if EBITDA is not positive, because the ratio then has no meaning. For cash, the cash itself.
     pub ratio: Option<f64>,
     pub level: f64,
     pub met: bool,
     /// The share of EBITDA that can be lost before the level is reached. Negative if it has been passed.
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub earnings: Option<f64>,
     /// New debt that fits under the level, in millions. Only for leverage.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub debt: Option<f64>,
 }
 
-/// `other` is net debt for leverage, and net finance costs for interest cover.
+/// `other` is net debt for leverage, net finance costs for interest cover, and cash for cash.
 pub fn headroom(measure: Measure, level: f64, ebitda: f64, other: f64) -> Headroom {
     // The EBITDA at which the ratio is exactly at the level.
     let needed = match measure {
         Measure::Leverage => other / level,
         Measure::InterestCover => other * level,
+        Measure::Cash => {
+            return Headroom { ratio: Some(other), level, met: other >= level, earnings: None, debt: None };
+        }
     };
     let ratio = match measure {
         Measure::Leverage => (ebitda > 0.0).then(|| other / ebitda),
-        Measure::InterestCover => (other > 0.0).then(|| ebitda / other),
+        _ => (other > 0.0).then(|| ebitda / other),
     };
     // More cash than debt meets a leverage test, whatever EBITDA is.
     let met = match measure {
         Measure::Leverage if other <= 0.0 => true,
         Measure::Leverage => ebitda > 0.0 && ebitda >= needed,
-        Measure::InterestCover => ebitda >= needed,
+        _ => ebitda >= needed,
     };
     Headroom {
         ratio,
@@ -124,14 +140,22 @@ mod tests {
     use crate::formula::{Cap, Step};
 
     fn formula(cap: Cap) -> Formula {
-        let step = |item, effect, cap| Step { item, effect, cap, or: None, part: 0..0 };
+        let step = |item, effect, cap| Step {
+            item,
+            effect,
+            cap,
+            or: None,
+            page: 1,
+            quote: String::new(),
+            part: 0..0,
+        };
         let steps = vec![
             step(Item::Profit, Effect::Start, None),
             step(Item::Tax, Effect::Add, None),
             step(Item::ExceptionalItems, Effect::Add, Some(cap)),
             step(Item::LeaseCosts, Effect::Deduct, None),
         ];
-        Formula { term: "EBITDA".into(), steps, part: 0..0 }
+        Formula { term: "EBITDA".into(), steps }
     }
 
     fn figures(exceptional: f64) -> Figures {
@@ -181,5 +205,14 @@ mod tests {
         let h = headroom(Measure::InterestCover, 2.0, 100.0, 40.0);
         assert_eq!((h.ratio, h.met), (Some(2.5), true));
         assert!((h.earnings.unwrap() - 0.2).abs() < 1e-9);
+    }
+
+    #[test]
+    fn reported_ebitda_holds_tax_already() {
+        let formula = formula(Cap { share: None, amount: Some(5.0), before: false });
+        let figures = [(Item::Ebitda, 110.0), (Item::Tax, 30.0), (Item::LeaseCosts, 10.0)].into();
+        let worked = run(&formula, &figures);
+        assert_eq!(worked.total, 100.0);
+        assert!(worked.lines[1].included);
     }
 }

@@ -1,0 +1,118 @@
+# MEKO, twelve months rolling, SEK million. Every number is from the page of the report named next to it, or the sum of
+# numbers there. One-off items are only those above EBITDA: write-downs and the amortisation of bought assets are left out.
+name = "MEKO"
+bond = "meko-2025"
+currency = "SEK"
+
+[decisions.lease_costs]
+effect = "deduct"
+why = "MEKO deducts them in the ratio that it reports, and its earlier bond says “deducting the cost for any Operating Lease”."
+
+[[periods]]
+day = "2024-09-30"
+source = "https://meko.com/media/cu3pobm3/meko-interim-report-q3-2024.pdf"
+pages = [18, 24]
+reported = 2.1
+ebitda = 1929
+exceptional_items = 17 # costs of 193, and a gain of 176 from a purchase below book value
+lease_costs = 736
+debt = 3207
+leases = 1886
+cash = 762
+
+[[periods]]
+day = "2024-12-31"
+source = "https://storage.mfn.se/35fb29d9-d90b-4ae0-840e-dd1f756564da/meko-interim-report-january-september-2025.pdf"
+pages = [18, 24]
+reported = 2.1
+ebitda = 1961
+exceptional_items = -28 # costs of 148, and the gain of 176
+lease_costs = 707
+debt = 3208
+leases = 2069
+cash = 607
+
+[[periods]]
+day = "2025-03-31"
+source = "https://meko.com/media/s1mpxdd2/meko-interim-report-january-march-2026.pdf"
+pages = [16, 22]
+note = "The twelve months are the year 2024, less the first quarter of 2024, plus the first quarter of 2025."
+reported = 2.4
+ebitda = 1988
+exceptional_items = -17
+lease_costs = 724
+debt = 3306
+leases = 3180
+cash = 293
+
+[[periods]]
+day = "2025-06-30"
+source = "https://storage.mfn.se/15d9fa29-6ebb-47d4-b2bf-ba02f65f0605/meko-interim-report-january-june-2025.pdf"
+pages = [17, 23]
+reported = 2.7
+ebitda = 1823
+exceptional_items = -2 # costs of 174, and the gain of 176
+lease_costs = 755
+debt = 3817
+leases = 3341
+cash = 957
+
+[[periods]]
+day = "2025-09-30"
+source = "https://storage.mfn.se/35fb29d9-d90b-4ae0-840e-dd1f756564da/meko-interim-report-january-september-2025.pdf"
+pages = [18, 24]
+reported = 3.6
+ebitda = 1555
+exceptional_items = 193
+lease_costs = 817
+debt = 3201
+leases = 3231
+cash = 528
+
+[[periods]]
+day = "2025-12-31"
+source = "https://meko.com/media/s1mpxdd2/meko-interim-report-january-march-2026.pdf"
+pages = [16, 22]
+reported = 4.0
+ebitda = 1523
+exceptional_items = 194
+lease_costs = 831
+debt = 3372
+leases = 3106
+cash = 588
+
+[[periods]]
+day = "2026-03-31"
+source = "https://meko.com/media/s1mpxdd2/meko-interim-report-january-march-2026.pdf"
+pages = [16, 22]
+reported = 3.6
+ebitda = 1529
+exceptional_items = 151
+lease_costs = 849
+debt = 3875
+leases = 3155
+cash = 1417
+
+[[periods]]
+day = "2026-06-30"
+source = "https://storage.mfn.se/c5a4e868-24cd-40ef-8a52-b2a4deab98a7/meko-interim-report-q2-2026.pdf"
+pages = [17, 23]
+reported = 3.4
+ebitda = 1632
+exceptional_items = 102
+lease_costs = 866
+debt = 3176
+leases = 3087
+cash = 562
+
+[[periods]]
+day = "2026-09-30"
+source = "https://storage.mfn.se/a0be2eaa-014b-4465-87a7-fb9a7da4095d/meko-interim-report-q3-2026.pdf"
+pages = [18, 24]
+reported = 3.0
+ebitda = 1654
+exceptional_items = 70
+lease_costs = 856
+debt = 3181
+leases = 3065
+cash = 761

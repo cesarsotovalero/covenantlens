@@ -196,7 +196,7 @@ pub const TERMS: [Term; 30] = [
         "general_basket",
         "Any other debt, at most",
         Kind::Amount,
-        "Permitted debt: the amount of the last, general point, for debt that no other point permits.",
+        "The list of permitted debt ends with a general point, for debt that the other points do not permit. What is its largest amount?",
     ),
     term(
         "cross_default",
@@ -311,6 +311,26 @@ fn levels(text: &str) -> Option<String> {
         }
     }
     (!parts.is_empty()).then(|| parts.join(", "))
+}
+
+/// The level that counts on a day. The value is written as `Kind::Levels`.
+pub fn level_on(levels: &str, issued: Option<Date>, day: Date) -> Option<f64> {
+    let mut now = None;
+    for (at, part) in levels.split(", ").enumerate() {
+        let (level, start) =
+            part.split_once(" after ").map_or((part, None), |(level, start)| (level, Some(start)));
+        let begun = match start.map(|start| (start, start.strip_suffix('m'))) {
+            None => at == 0,
+            Some((_, Some(months))) => {
+                issued.is_some_and(|issued| months.parse().is_ok_and(|m| day > issued.plus_months(m)))
+            }
+            Some((date, None)) => Date::read(date).is_some_and(|start| day > start),
+        };
+        if begun {
+            now = level.parse().ok();
+        }
+    }
+    now
 }
 
 fn split_levels(text: &str) -> Vec<String> {
@@ -515,6 +535,16 @@ mod tests {
             assert_eq!(find(key).unwrap().kind.normal(text, issued).as_deref(), Some(value), "{key}: {text}");
         }
         assert_eq!(Kind::Isin.normal("the ISIN of the bonds", None), None);
+    }
+
+    #[test]
+    fn levels_change_with_time() {
+        let issued = Some(Date(2024, 12, 30));
+        let on = |levels, day| level_on(levels, issued, Date::read(day).unwrap());
+        assert_eq!(on("4.9, 4.7 after 12m, 4.5 after 24m", "2025-12-30"), Some(4.9));
+        assert_eq!(on("4.9, 4.7 after 12m, 4.5 after 24m", "2025-12-31"), Some(4.7));
+        assert_eq!(on("5, 4.5 after 2026-06-30", "2026-09-30"), Some(4.5));
+        assert_eq!(on("none", "2026-09-30"), None);
     }
 
     #[test]

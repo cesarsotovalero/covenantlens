@@ -83,8 +83,7 @@ impl Device<'_> for Letters {
 }
 
 pub fn read(data: &[u8]) -> Result<Vec<Page>> {
-    let pdf =
-        Pdf::new(data.to_vec()).map_err(|e| anyhow!("this is not a PDF file that can be read: {e:?}"))?;
+    let pdf = open(data)?;
     ensure!(!pdf.pages().is_empty(), "the PDF file has no pages");
     let cache = InterpreterCache::new();
     let mut pages = Vec::new();
@@ -98,6 +97,10 @@ pub fn read(data: &[u8]) -> Result<Vec<Page>> {
         pages.push(Page { width, height, rows: rows(number + 1, letters.0) });
     }
     Ok(pages)
+}
+
+pub fn open(data: &[u8]) -> Result<Pdf> {
+    Pdf::new(data.to_vec()).map_err(|e| anyhow!("this is not a PDF file that can be read: {e:?}"))
 }
 
 /// Letters on about the same height belong to one row. Files often leave out spaces, so wide gaps become one.
