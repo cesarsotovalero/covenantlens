@@ -6,7 +6,7 @@ export interface Server {
   model: string
 }
 
-export const LOCAL: Server = { url: 'http://localhost:11434/v1', model: 'gemma4:e4b' }
+export const LOCAL: Server = { url: 'http://localhost:11434/v1', model: 'gemma4:e4b-it-qat' }
 
 /** The names of the models at a server. Throws if there is no server. */
 export async function models(url: string): Promise<string[]> {

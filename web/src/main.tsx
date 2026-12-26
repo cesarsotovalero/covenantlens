@@ -1,6 +1,5 @@
 import '@fontsource-variable/atkinson-hyperlegible-next'
 import '@fontsource-variable/literata'
-import '@fontsource-variable/literata/wght-italic.css'
 import './style.css'
 import { StrictMode, useEffect, useState, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'

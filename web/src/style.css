@@ -283,9 +283,11 @@ h1 strong {
 .chart .level-name {
   fill: var(--ink);
   font-weight: 600;
-  paint-order: stroke;
+}
+.chart .edge {
   stroke: var(--ground);
-  stroke-width: 5px;
+  stroke-width: 6px;
+  stroke-linejoin: round;
 }
 .chart text.picked {
   fill: var(--ink);

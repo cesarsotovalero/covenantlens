@@ -331,10 +331,16 @@ function Others(props: {
     .filter((sheet) => sheet.id === props.sheet.id || LEVERAGE.some((key) => (sheet.terms[key] ?? 'none') !== 'none'))
     .map((sheet) => {
       const earnings = decide(sheet.earnings!, sheet.id === props.sheet.id ? props.chosen : {})
-      const ratios = run(earnings, sheet.net_debt!, sheet.terms, props.figures, props.day).map((way) => way.leverage ?? Infinity)
-      return { sheet, low: Math.min(...ratios), high: Math.max(...ratios) }
+      const ways = run(earnings, sheet.net_debt!, sheet.terms, props.figures, props.day)
+      const ratios = ways.map((way) => way.leverage ?? Infinity)
+      const missing = ways
+        .flatMap((way) => [...way.earnings.lines, ...way.net_debt.lines])
+        .filter((line) => ENTRIES.includes(line.item) && !line.included && line.effect !== 'leave' && line.reported === null)
+      const [low, high] = missing.length > 0 ? [Infinity, Infinity] : [Math.min(...ratios), Math.max(...ratios)]
+      return { sheet, earnings, low, high, missing: [...new Set(missing.map((line) => ITEMS[line.item]!))].join(', ') }
     })
-    .sort((a, b) => a.low - b.low || a.high - b.high)
+    // Infinity less Infinity is no number.
+    .sort((a, b) => (a.low === b.low ? 0 : a.low - b.low) || (a.high === b.high ? 0 : a.high - b.high))
   const level = run(props.sheet.earnings!, props.sheet.net_debt!, props.sheet.terms, props.figures, props.day)[0]!.outcomes.find(
     (o) => o.measure === 'leverage',
   )?.level
@@ -351,12 +357,12 @@ function Others(props: {
         see its words.
       </p>
       <ul className="others">
-        {rows.map(({ sheet, low, high }) => (
+        {rows.map(({ sheet, earnings, low, high, missing }) => (
           <li key={sheet.id}>
             <button aria-current={sheet.id === props.sheet.id} onClick={() => props.pick(sheet.id)}>
               <span className="who">
                 <b>{sheet.label}</b>
-                <small>{gist(sheet)}</small>
+                <small>{missing ? `needs a number for: ${missing}` : gist({ ...sheet, earnings })}</small>
               </span>
               <span className="track">
                 {high > low && <span className="bar unclear" style={{ width: width(high) }} />}

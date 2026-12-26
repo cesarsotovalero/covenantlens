@@ -29,7 +29,7 @@ struct Server {
     #[arg(long, env = "COVENANTLENS_MODEL_URL", global = true)]
     model_url: Option<String>,
     /// The model that reads.
-    #[arg(long, env = "COVENANTLENS_MODEL", default_value = "gemma4:e4b", global = true)]
+    #[arg(long, env = "COVENANTLENS_MODEL", default_value = "gemma4:e4b-it-qat", global = true)]
     model: String,
     /// Key for a server that asks for one.
     #[arg(long, env = "COVENANTLENS_MODEL_KEY", hide_env_values = true, global = true)]
@@ -258,7 +258,7 @@ fn check() -> Result<()> {
             let value =
                 |reader: &Reader| reader.get(term.key).map_or("?".to_owned(), |found| found.value.clone());
             let (rules, model) = (value(&record.rules), value(&record.model));
-            if rules != *right || !record.model.is_empty() && model != *right {
+            if !compare::same(&rules, right) || !record.model.is_empty() && !compare::same(&model, right) {
                 println!("- {name}, {}: right `{right}`, rules `{rules}`, model `{model}`", term.key);
             }
         }
@@ -313,7 +313,9 @@ fn library() -> Result<Value> {
         for (key, right) in &bond.terms {
             scores[usize::from(bond.kept_aside)].add(right, &record, key);
             let mut found = [&record.rules, &record.model].into_iter().filter_map(|reader| reader.get(key));
-            if let Some(found) = found.find(|found| found.value == *right && found.page.is_some()) {
+            if let Some(found) =
+                found.find(|found| compare::same(&found.value, right) && found.page.is_some())
+            {
                 words.insert(key.clone(), json!({ "page": found.page, "quote": found.quote }));
             }
         }

@@ -74,7 +74,7 @@ pub enum Effect {
 }
 
 /// How much of an item may be added.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Serialize, Deserialize)]
 pub struct Cap {
     /// A share of the result, such as 0.1.
     #[serde(skip_serializing_if = "Option::is_none", default)]
@@ -84,6 +84,9 @@ pub struct Cap {
     pub amount: Option<f64>,
     /// The share is counted on the result before the item is added.
     pub before: bool,
+    /// Of a share and an amount, the higher one counts and not the lower one.
+    #[serde(skip_serializing_if = "std::ops::Not::not", default)]
+    pub higher: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -132,7 +135,7 @@ impl Formula {
             });
             let step = &mut formula.steps[at];
             step.effect = effect;
-            let cap = step.cap.unwrap_or(Cap { share: None, amount: None, before: false });
+            let cap = step.cap.unwrap_or_default();
             step.cap = share.map(|_| Cap { share, ..cap });
         };
         let term = |key: &str| terms.get(key).map(String::as_str);
@@ -320,7 +323,41 @@ pub fn earnings(document: &Document, definitions: &Definitions, issued: Option<D
             }
         }
     }
+    if steps.iter().all(|step| step.item != Item::LeaseCosts)
+        && let Some((part, or)) = old_rules(document, definitions, issued)
+    {
+        steps.push(Step { or, ..Step::new(document, Item::LeaseCosts, Effect::Deduct, part) });
+    }
     Some(Formula { term: definition.term.clone(), steps })
+}
+
+/// Words outside the definition of EBITDA that keep the accounting rules from before IFRS 16. Under those rules the cost
+/// of a leased office lowers earnings, and the EBITDA that a company reports today leaves it out. Also gives the other
+/// way to read them, if there is one.
+fn old_rules(
+    document: &Document,
+    definitions: &Definitions,
+    issued: Option<Date>,
+) -> Option<(Range<usize>, Option<Effect>)> {
+    static CLAUSES: LazyLock<[Regex; 2]> = LazyLock::new(|| {
+        [
+            r"(?i)[^.;:]{0,200}IFRS 16[^.;]{0,90}disregarded[^.;]{0,120}",
+            r#"(?i)[“"][^“”"]{3,60}[”"] means[^.;]{0,500}frozen GAAP"#,
+        ]
+        .map(pattern)
+    });
+    let found = CLAUSES.iter().find_map(|clause| clause.find(&document.text));
+    if let Some(m) = found {
+        return Some((whole_words(document, m.range()), None));
+    }
+    let principles = definitions.first(&["Accounting Principles", "IFRS"])?;
+    let words = document.quote(&principles.part);
+    if AT_ISSUE.is_match(&words) && issued.is_some_and(|date| date < Date(2019, 1, 1)) {
+        return Some((principles.part.clone(), None));
+    }
+    // Swedish rules until the bond is listed, and IFRS from then on.
+    let later = words.contains("(IFRS)").then_some(Effect::Leave);
+    SWEDISH.is_match(&words).then(|| (principles.part.clone(), later))
 }
 
 /// The formula for net debt that this document defines.
@@ -364,6 +401,9 @@ impl Step {
     }
 }
 
+/// Swedish rules (K2 and K3) leave operating leases out of the balance sheet, as IFRS did before 2019.
+static SWEDISH: LazyLock<Regex> = LazyLock::new(|| pattern(r"\bK[23]\b|Swedish GAAP"));
+
 /// The accounting rules of the day on which the bond was issued.
 static AT_ISSUE: LazyLock<Regex> = LazyLock::new(|| {
     pattern(r"(?i)(?:applicable|applied|in force|in effect)[^.;]{0,60}(?:First )?Issue Date")
@@ -386,15 +426,9 @@ pub fn leases(
             r"(?i)[^.;]{0,120}(?:31 December 201[78]|1 January 2019|prior to[^.;]{0,60}IFRS 16|(?:exclud|disregard|without)[^.;]{0,60}IFRS 16)[^.;]{0,60}",
         )
     });
-    // Swedish rules (K2 and K3) leave operating leases out of the balance sheet, as IFRS did before 2019.
-    static SWEDISH: LazyLock<Regex> = LazyLock::new(|| pattern(r"\bK[23]\b|Swedish GAAP"));
     let find = |rule: &Regex, part: &Range<usize>| {
-        let text = &document.text[part.clone()];
-        rule.find(text).map(|m| {
-            // From the start of the word.
-            let start = text[..m.start()].rfind(char::is_whitespace).map_or(0, |gap| gap + 1);
-            part.start + start..part.start + m.end()
-        })
+        rule.find(&document.text[part.clone()])
+            .map(|m| whole_words(document, part.start + m.start()..part.start + m.end()))
     };
     let net_debt = definitions.first(&NET_DEBT)?;
     if let Some(part) = find(&OUT, &net_debt.part)
@@ -514,6 +548,13 @@ fn phrases(document: &Document, part: &Range<usize>) -> Vec<Range<usize>> {
         .collect()
 }
 
+/// A pattern with "up to 200 letters" can start in the middle of a word.
+fn whole_words(document: &Document, part: Range<usize>) -> Range<usize> {
+    let word = document.text[..part.start].trim_end_matches(char::is_alphanumeric).len();
+    let inside = document.text[part.clone()].starts_with(char::is_alphanumeric);
+    trim(document, if inside { word..part.end } else { part })
+}
+
 fn trim(document: &Document, part: Range<usize>) -> Range<usize> {
     let text = &document.text[part.clone()];
     let start = part.start + (text.len() - text.trim_start().len());
@@ -534,11 +575,13 @@ fn cap(words: &str) -> Option<Cap> {
     });
     static BEFORE: LazyLock<Regex> =
         LazyLock::new(|| pattern(r"(?i)(prior to|before) (any |such |making |taking |the )"));
+    static HIGHER: LazyLock<Regex> = LazyLock::new(|| pattern(r"(?i)(higher|greater) of"));
     let share =
         SHARE.captures(words).and_then(|m| m[2].replace(',', ".").parse::<f64>().ok()).map(|p| p / 100.0);
     let amount = AMOUNT.captures(words).and_then(|m| millions(&m[2]));
     let after = &words[SHARE.find(words).map_or(0, |m| m.end())..];
-    (share.is_some() || amount.is_some()).then(|| Cap { share, amount, before: BEFORE.is_match(after) })
+    let (before, higher) = (BEFORE.is_match(after), HIGHER.is_match(words));
+    (share.is_some() || amount.is_some()).then_some(Cap { share, amount, before, higher })
 }
 
 #[cfg(test)]
@@ -567,7 +610,7 @@ mod tests {
                 (Item::Minorities, Deduct),
             ]
         );
-        assert_eq!(formula.steps[4].cap, Some(Cap { share: Some(0.1), amount: None, before: false }));
+        assert_eq!(formula.steps[4].cap, Some(Cap { share: Some(0.1), ..Cap::default() }));
         assert_eq!(formula.steps[5].or, Some(Deduct), "the words can be read in two ways");
     }
 
@@ -585,6 +628,34 @@ mod tests {
             (Item::Cash, Deduct),
         ];
         assert_eq!(steps(&formula), expected);
+    }
+
+    #[test]
+    fn a_limit_can_be_the_higher_of_two() {
+        let words = "excluding one-off items not exceeding the higher of (i) SEK 5,000,000 and (ii) 10 per cent. of EBITDA";
+        let higher = Cap { share: Some(0.1), amount: Some(5.0), before: false, higher: true };
+        assert_eq!(cap(words), Some(higher));
+        assert_eq!(cap(&words.replace("higher", "lower")), Some(Cap { higher: false, ..higher }));
+    }
+
+    #[test]
+    fn old_accounting_rules_take_the_cost_of_leases_off() {
+        let costs = |rules: &str, year| {
+            let text =
+                format!("“EBITDA” means the consolidated profit:\n(a) before deducting any tax.\n{rules}\n");
+            let document = Document::plain(&text);
+            let formula = earnings(&document, &Definitions::read(&document), Some(Date(year, 5, 1))).unwrap();
+            formula.steps.into_iter().find(|step| step.item == Item::LeaseCosts).map(|s| (s.effect, s.or))
+        };
+        let clause = "13.2 Any change that comes from IFRS 16 shall be disregarded for these undertakings.";
+        assert_eq!(costs(clause, 2025), Some((Effect::Deduct, None)));
+        let on_the_day = "“Accounting Principles” means IFRS as in force on the First Issue Date.";
+        assert_eq!(costs(on_the_day, 2018), Some((Effect::Deduct, None)));
+        assert_eq!(costs(on_the_day, 2025), None);
+        let swedish = "“Accounting Principles” means Swedish GAAP";
+        assert_eq!(costs(swedish, 2025), Some((Effect::Deduct, None)));
+        let changes = format!("{swedish}, and after the listing the reporting standards (IFRS).");
+        assert_eq!(costs(&changes, 2025), Some((Effect::Deduct, Some(Effect::Leave))));
     }
 
     #[test]

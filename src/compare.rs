@@ -98,9 +98,14 @@ pub enum Status {
     Differ,
 }
 
+/// Names are often in capital letters on the first page.
+pub fn same(one: &str, other: &str) -> bool {
+    one.to_lowercase() == other.to_lowercase()
+}
+
 pub fn status(rules: Option<&Found>, model: Option<&Found>) -> Status {
     match (rules, model) {
-        (Some(rules), Some(model)) if rules.value == model.value => Status::Agree,
+        (Some(rules), Some(model)) if same(&rules.value, &model.value) => Status::Agree,
         _ => Status::Differ,
     }
 }
@@ -117,7 +122,8 @@ pub struct Score {
 impl Score {
     pub fn add(&mut self, right: &str, record: &Record, key: &str) {
         let (rules, model) = (record.rules.get(key), record.model.get(key));
-        let is_right = |found: Option<&Found>| usize::from(found.is_some_and(|found| found.value == right));
+        let is_right =
+            |found: Option<&Found>| usize::from(found.is_some_and(|found| same(&found.value, right)));
         self.terms += 1;
         self.rules_right += is_right(rules);
         self.model_right += is_right(model);

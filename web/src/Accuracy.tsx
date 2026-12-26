@@ -1,4 +1,4 @@
-import type { Bond, Library, Score } from './engine'
+import { type Bond, type Library, same, type Score } from './engine'
 import { Glyph } from './Reader'
 import { percent, shown } from './words'
 
@@ -9,11 +9,11 @@ export function count(bonds: Bond[], keys: string[]): Score {
     for (const key of keys) {
       const [right, rules, model] = [bond.terms[key], bond.rules[key], bond.model[key]]
       score.terms += 1
-      if (rules === right) score.rules_right += 1
-      if (model === right) score.model_right += 1
-      if (rules !== undefined && rules === model) {
+      if (same(rules, right)) score.rules_right += 1
+      if (same(model, right)) score.model_right += 1
+      if (same(rules, model)) {
         score.agree += 1
-        if (rules === right) score.agree_right += 1
+        if (same(rules, right)) score.agree_right += 1
       }
     }
   return score
@@ -25,7 +25,7 @@ export function Accuracy({ library }: { library: Library }) {
   const keys = library.terms.map((term) => term.key)
   const [built, aside] = [false, true].map((kept) => library.bonds.filter((bond) => bond.kept_aside === kept))
   const wrong = aside!.flatMap((bond) =>
-    keys.filter((key) => bond.rules[key] === bond.model[key] && bond.rules[key] !== bond.terms[key]).map((key) => ({ bond, key })),
+    keys.filter((key) => same(bond.rules[key], bond.model[key]) && !same(bond.rules[key], bond.terms[key])).map((key) => ({ bond, key })),
   )
   return (
     <section>

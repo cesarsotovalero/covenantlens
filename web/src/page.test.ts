@@ -70,5 +70,7 @@ test('agreement counts apart from being right', () => {
 test('values are written for a person', () => {
   expect(levels('5.5, 5 after 2026-12-31, 4.5 after 24m')).toBe('5.50x, 5.00x after 2026-12-31, 4.50x after 24 months')
   expect(shown('general_basket', '1.75%')).toBe('1.75 % of total assets')
+  expect(shown('maintenance_cash', '150, 100 after 12m')).toBe('150 million, 100 million after 12 months')
+  expect(shown('maintenance_cash', '12 months of interest')).toBe('12 months of interest')
   expect(shown('maturity', '2030-06-18')).toBe('18 June 2030')
 })

@@ -130,7 +130,7 @@ pub const TERMS: [Term; 30] = [
         "maintenance_leverage",
         "Always: net debt / EBITDA below",
         Kind::Levels,
-        "Maintenance test, which the issuer must always meet: the highest ratio of net debt to EBITDA (leverage).",
+        "Maintenance test, which the issuer must always meet: the highest ratio of net debt to EBITDA (leverage). An incurrence test is no maintenance test. If the bond has only an incurrence test, all answers here are \"none\". If it changes with time, give every level, such as \"3.00, 2.50 after 18 months\".",
     ),
     term(
         "maintenance_cover",
@@ -154,7 +154,7 @@ pub const TERMS: [Term; 30] = [
         "incurrence_leverage",
         "For new debt: net debt / EBITDA below",
         Kind::Levels,
-        "Incurrence test, for new debt: the highest ratio of net debt to EBITDA (leverage).",
+        "Incurrence test, for new debt: the highest ratio of net debt to EBITDA (leverage). If it changes with time, give every level, such as \"3.00, 2.50 after 18 months\".",
     ),
     term(
         "distribution_leverage",
@@ -242,13 +242,19 @@ impl Kind {
                 .filter(|choice| lower.contains(&choice.to_lowercase()))
                 .max_by_key(|choice| choice.len())
                 .map(|&choice| choice.to_owned()),
-            Self::Amount if lower.contains('%') || lower.contains("per cent") => {
-                Some(format!("{}%", short(number(text)?)))
-            }
+            // "The higher of SEK 50,000,000 and 20 per cent. of EBITDA" counts as the amount.
             Self::Amount => {
-                let currency =
-                    ["SEK", "EUR", "NOK", "DKK", "USD"].into_iter().find(|code| text.contains(code))?;
-                Some(format!("{currency} {}", short(large(text)?)))
+                let codes = ["SEK", "EUR", "NOK", "DKK", "USD"];
+                match codes.into_iter().find(|code| text.contains(code)) {
+                    Some(currency) => {
+                        let after = text.split(currency).nth(1).and_then(large);
+                        Some(format!("{currency} {}", short(after.or_else(|| large(text))?)))
+                    }
+                    None if lower.contains('%') || lower.contains("per cent") => {
+                        Some(format!("{}%", short(number(text)?)))
+                    }
+                    None => None,
+                }
             }
             Self::Date => {
                 let date = Date::read(text).or_else(|| Some(issued?.plus_months(months(text)? as i32)))?;
@@ -256,6 +262,9 @@ impl Kind {
             }
             Self::Percent if lower.contains("no limit") || lower.contains("unlimited") => {
                 Some("no limit".into())
+            }
+            Self::Percent if lower.contains("basis point") => {
+                number(text).map(|points| short(points / 100.0))
             }
             Self::Percent => number(text).map(short),
             Self::Months => months(text).map(short),
@@ -522,6 +531,8 @@ mod tests {
             ("general_basket", "1.75 per cent. of total assets", "1.75%"),
             ("maturity", "five (5) years after the First Issue Date", "2030-06-18"),
             ("margin", "8.50 per cent.", "8.5"),
+            ("margin", "625 basis points per annum", "6.25"),
+            ("general_basket", "the higher of SEK 50,000,000 and 20 per cent. of EBITDA", "SEK 50"),
             ("annual_report", "120 days", "4"),
             (
                 "incurrence_leverage",

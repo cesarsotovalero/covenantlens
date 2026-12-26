@@ -26,7 +26,7 @@ export type Effect = 'start' | 'add' | 'deduct' | 'leave'
 export interface Step {
   item: string
   effect: Effect
-  cap?: { share?: number; amount?: number; before: boolean }
+  cap?: { share?: number; amount?: number; before: boolean; higher?: boolean }
   or?: Effect
   page: number
   quote: string
@@ -141,6 +141,9 @@ export const run = (earnings: Formula, netDebt: Formula, terms: Record<string, s
 /** The formula, made to fit terms that a person has checked. */
 export const corrected = (formula: Formula, terms: Record<string, string>) =>
   JSON.parse(wasm.corrected(JSON.stringify(formula), JSON.stringify(terms))) as Formula
+
+/** Names are often in capital letters on the first page. */
+export const same = (one?: string, other?: string) => one !== undefined && one.toLowerCase() === other?.toLowerCase()
 
 /** What a person typed, in the way that values are written. */
 export const normal = (key: string, value: string, issued?: string) => wasm.normal(key, value, issued)

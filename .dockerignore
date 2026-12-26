@@ -1,0 +1,12 @@
+*
+!rust-toolchain.toml
+!Cargo.toml
+!Cargo.lock
+!src
+!bonds
+!readings
+!figures
+!web
+web/node_modules
+web/dist
+web/src/engine

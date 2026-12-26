@@ -59,10 +59,12 @@ export function Chart(props: { points: Point[]; day: string; pick: (day: string)
             </g>
           ))}
           <polyline className="level" points={steps} />
-          <text className="level-name" x={PAD.left + 4} y={y(points[0]!.level) - 8}>
-            Allowed {points[0]!.level.toFixed(2)}x
-            {points[0]!.level !== last.level && `, later ${last.level.toFixed(2)}x`}
-          </text>
+          {/* The first one is the edge around the letters. */}
+          {['level-name edge', 'level-name'].map((name) => (
+            <text key={name} className={name} x={PAD.left + 4} y={y(points[0]!.level) - 8}>
+              Allowed {points[0]!.level.toFixed(2)}x{points[0]!.level !== last.level && `, later ${last.level.toFixed(2)}x`}
+            </text>
+          ))}
           <polyline className="ratio" points={line} />
           {points.map((p, index) => (
             <g key={p.day}>

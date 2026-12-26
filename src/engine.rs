@@ -65,7 +65,12 @@ pub fn run(formula: &Formula, figures: &Figures) -> Worked {
         for (line, step) in lines.iter_mut().zip(&formula.steps) {
             let Some(cap) = step.cap else { continue };
             let share = cap.share.map(|share| share * if cap.before { free } else { total });
-            let limit = share.into_iter().chain(cap.amount).fold(f64::INFINITY, f64::min).max(0.0);
+            let limit = match (share, cap.amount) {
+                (Some(share), Some(amount)) if cap.higher => share.max(amount),
+                (Some(share), Some(amount)) => share.min(amount),
+                (share, amount) => share.or(amount).unwrap_or(f64::INFINITY),
+            }
+            .max(0.0);
             line.limit = Some(limit);
             line.counted = line.reported.unwrap_or(0.0).min(limit);
             next += line.counted;
@@ -170,19 +175,17 @@ mod tests {
 
     #[test]
     fn a_limit_before_the_item_is_a_plain_share() {
-        let worked = run(&formula(Cap { share: Some(0.1), amount: None, before: true }), &figures(50.0));
+        let worked = run(&formula(Cap { share: Some(0.1), before: true, ..Cap::default() }), &figures(50.0));
         assert!((worked.total - 110.0).abs() < 1e-6, "{worked:?}");
     }
 
     #[test]
     fn a_limit_on_the_result_includes_the_item_itself() {
         // 10 % of the result of which it is a part: x = 0.1 (100 + x)
-        let worked = run(&formula(Cap { share: Some(0.1), amount: None, before: false }), &figures(50.0));
+        let worked = run(&formula(Cap { share: Some(0.1), ..Cap::default() }), &figures(50.0));
         assert!((worked.total - 100.0 / 0.9).abs() < 1e-6, "{worked:?}");
         assert!(
-            (run(&formula(Cap { share: Some(0.1), amount: None, before: false }), &figures(5.0)).total
-                - 105.0)
-                .abs()
+            (run(&formula(Cap { share: Some(0.1), ..Cap::default() }), &figures(5.0)).total - 105.0).abs()
                 < 1e-6
         );
     }
@@ -191,7 +194,7 @@ mod tests {
     fn a_loss_leaves_no_room_for_items_with_a_limit() {
         let mut figures = figures(50.0);
         figures.insert(Item::Profit, -200.0);
-        let worked = run(&formula(Cap { share: Some(0.1), amount: None, before: true }), &figures);
+        let worked = run(&formula(Cap { share: Some(0.1), before: true, ..Cap::default() }), &figures);
         assert!((worked.total + 180.0).abs() < 1e-6, "{worked:?}");
     }
 
@@ -209,7 +212,7 @@ mod tests {
 
     #[test]
     fn reported_ebitda_holds_tax_already() {
-        let formula = formula(Cap { share: None, amount: Some(5.0), before: false });
+        let formula = formula(Cap { amount: Some(5.0), ..Cap::default() });
         let figures = [(Item::Ebitda, 110.0), (Item::Tax, 30.0), (Item::LeaseCosts, 10.0)].into();
         let worked = run(&formula, &figures);
         assert_eq!(worked.total, 100.0);

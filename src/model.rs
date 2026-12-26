@@ -274,7 +274,9 @@ pub fn read(document: &Document, form: &Form, reply: &str, issued: Option<Date>)
             continue;
         }
         let Some(part) = find(document, &quote) else {
-            answers.dropped.insert(key, format!("“{value}”, with words that are not in the document"));
+            answers
+                .dropped
+                .insert(key, format!("“{value}”, with words that are not in the document: “{quote}”"));
             continue;
         };
         if key == "issue_date" {
@@ -285,20 +287,23 @@ pub fn read(document: &Document, form: &Form, reply: &str, issued: Option<Date>)
     answers
 }
 
-/// The place of a quote. Gaps, quotation marks, points and the case of the letters may differ.
+/// The place of a quote, or of its longest part if the model left words out with "...". Gaps, quotation marks, points and the case of the letters may differ.
 pub fn find(document: &Document, quote: &str) -> Option<Range<usize>> {
-    let words: Vec<String> = quote
-        .split(|c: char| !c.is_alphanumeric())
-        .filter(|word| !word.is_empty())
-        .take(60)
-        .map(regex::escape)
-        .collect();
-    if words.is_empty() {
-        return None;
-    }
-    let found =
-        Regex::new(&format!(r"(?i)\b{}\b", words.join(r"[^\p{L}\p{N}]+"))).ok()?.find(&document.text)?;
-    Some(found.range())
+    let mut parts: Vec<&str> = quote.split("...").flat_map(|part| part.split('…')).collect();
+    parts.sort_by_key(|part| std::cmp::Reverse(part.len()));
+    parts.into_iter().find_map(|part| {
+        let words: Vec<String> = part
+            .split(|c: char| !c.is_alphanumeric())
+            .filter(|word| !word.is_empty())
+            .take(60)
+            .map(regex::escape)
+            .collect();
+        if words.is_empty() {
+            return None;
+        }
+        let words = Regex::new(&format!(r"(?i)\b{}\b", words.join(r"[^\p{L}\p{N}]+"))).ok()?;
+        words.find(&document.text).map(|found| found.range())
+    })
 }
 
 #[cfg(test)]

@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { type Found, normal, type Term } from './engine'
+import { type Found, normal, same, type Term } from './engine'
 import { Page } from './Covenants'
 import { Glyph } from './Reader'
 import { type Sheet, status, testCase } from './sheet'
@@ -156,7 +156,7 @@ function Reading(props: { who: 'rules' | 'model'; keyOf: string; value: string; 
   return (
     <span className="reading">
       <Glyph who={props.who} />
-      <span className="hidden">{props.who}</span> {props.value !== props.right && <s>{shown(props.keyOf, props.value)}</s>}
+      <span className="hidden">{props.who}</span> {!same(props.value, props.right) && <s>{shown(props.keyOf, props.value)}</s>}
     </span>
   )
 }

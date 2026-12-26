@@ -87,7 +87,7 @@ export function shown(key: string, value: string | undefined): string {
   if (value === 'none') return 'none'
   if (/_(leverage|cover)$/.test(key)) return levels(value)
   if (key.endsWith('_equity')) return levels(value, ' %')
-  if (key === 'maintenance_cash') return levels(value, ' million')
+  if (key === 'maintenance_cash') return /[a-z]{4}/.test(value.replace('after', '')) ? value : levels(value, ' million')
   if (/^(initial_amount|maximum_amount|general_basket|cross_default)$/.test(key))
     return value.endsWith('%') ? value.replace('%', ' % of total assets') : `${value} million`
   if (/^(margin|call_price|put_price|control_threshold|equity_claw|exceptional_cap|distribution_cap)$/.test(key))
@@ -106,7 +106,7 @@ export function gist(bond: Pick<Bond, 'terms' | 'earnings'>): string {
   return [
     cap === 'none' ? 'no one-off costs added back' : cap === 'no limit' ? 'all one-off costs added back' : `one-off costs up to ${cap} %`,
     bond.terms.leases === 'debt' ? 'leases are debt' : 'leases are not debt',
-    costs && costs.effect === 'deduct' ? 'the cost of leases is taken off' : '',
+    costs?.or ? 'the cost of leases is unclear' : costs?.effect === 'deduct' ? 'the cost of leases is taken off' : '',
   ]
     .filter(Boolean)
     .join(', ')
@@ -114,12 +114,12 @@ export function gist(bond: Pick<Bond, 'terms' | 'earnings'>): string {
 
 export function limitWords(step: Step): string {
   if (!step.cap) return ''
-  const { share, amount: most, before } = step.cap
+  const { share, amount: most, before, higher } = step.cap
   const parts = [
     share === undefined ? '' : `${short(share * 100)} % of EBITDA${before ? ' before them' : ''}`,
     most === undefined ? '' : `${amount(most)} million`,
   ].filter(Boolean)
-  return `at most ${parts.join(' or ')}`
+  return `at most ${parts.join(' or ')}${parts.length > 1 ? `, the ${higher ? 'higher' : 'lower'} one` : ''}`
 }
 
 const short = (value: number) => String(Math.round(value * 100) / 100)

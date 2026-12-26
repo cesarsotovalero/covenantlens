@@ -1,4 +1,4 @@
-import { type Bond, corrected, type Formula, type Found, type Library, type OwnFile } from './engine'
+import { type Bond, corrected, type Formula, type Found, type Library, type OwnFile, same } from './engine'
 import { title } from './words'
 
 /** A bond on the page, from the collection or from the person's own file. */
@@ -39,7 +39,7 @@ export function status(sheet: Pick<Sheet, 'rules' | 'model' | 'own'>, key: strin
   const [rules, model] = [sheet.rules[key]?.value, sheet.model[key]?.value]
   if (rules === undefined && model === undefined) return 'none'
   if (rules === undefined || model === undefined) return 'one'
-  return rules === model ? 'agree' : 'differ'
+  return same(rules, model) ? 'agree' : 'differ'
 }
 
 const values = (reader: Record<string, string>): Record<string, Found> =>
