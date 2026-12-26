@@ -1,0 +1,32 @@
+[package]
+name = "covenantlens"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+description = "Reads the terms of a bond, turns its covenants into formulas, and runs them on the reported numbers"
+license = "MIT"
+repository = "https://github.com/cesarsotovalero/covenantlens"
+readme = "README.md"
+keywords = ["bonds", "covenants", "finance", "contracts", "wasm"]
+categories = ["finance", "command-line-utilities", "wasm"]
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+anyhow = "1"
+hayro = "0.10.0"
+regex = "1"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 2 # reading a PDF file is slow without it
