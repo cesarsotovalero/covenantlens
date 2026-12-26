@@ -33,6 +33,8 @@ struct Subject {
     keys: &'static [&'static str],
     /// Each has a weight. A passage counts each of them once.
     words: &'static [(&'static str, u32)],
+    /// Words of a passage that belongs to another subject, unless it also has the name of this one.
+    not: Option<&'static str>,
 }
 
 const SUBJECTS: [Subject; 9] = [
@@ -47,6 +49,7 @@ const SUBJECTS: [Subject; 9] = [
             (r"constitutes? direct", 9),
             (r"(SEK|EUR|NOK) ?\d{2,3}[,. ]\d{3}[,. ]\d{3}", 2),
         ],
+        not: None,
     },
     Subject {
         name: "interest",
@@ -59,6 +62,7 @@ const SUBJECTS: [Subject; 9] = [
             (r"^.[a-z ]*Margin. means", 9),
             (r"\d per cent\. per annum", 3),
         ],
+        not: None,
     },
     Subject {
         name: "redemption",
@@ -72,6 +76,7 @@ const SUBJECTS: [Subject; 9] = [
             (r"equity claw|equity listing event|public offering", 5),
             (r"per cent\. of the (outstanding )?nominal amount", 2),
         ],
+        not: None,
     },
     Subject {
         name: "control",
@@ -82,6 +87,7 @@ const SUBJECTS: [Subject; 9] = [
             (r"repurchased? at a price|price per bond", 4),
             (r"change of control", 2),
         ],
+        not: None,
     },
     Subject {
         name: "maintenance",
@@ -93,6 +99,7 @@ const SUBJECTS: [Subject; 9] = [
             (r"equity ratio|interest cover|leverage ratio|liquidity", 3),
             (r"at all times|each reference date", 1),
         ],
+        not: Some(r"incurrence test (is|shall be) (met|satisfied)"),
     },
     Subject {
         name: "incurrence",
@@ -103,6 +110,7 @@ const SUBJECTS: [Subject; 9] = [
             (r"equity ratio|interest cover|leverage|net debt", 3),
             (r"incurrence test", 2),
         ],
+        not: Some(r"maintenance (test|covenants?) (is|are|shall be) (met|satisfied)"),
     },
     Subject {
         name: "earnings",
@@ -115,6 +123,7 @@ const SUBJECTS: [Subject; 9] = [
             (r"^.Accounting Principles. means", 5),
             (r"IFRS 16|operating lease|office space", 3),
         ],
+        not: None,
     },
     Subject {
         name: "limits",
@@ -130,6 +139,7 @@ const SUBJECTS: [Subject; 9] = [
             (r"financial indebtedness.{0,250}less than (SEK|EUR|NOK)", 7),
             (r"^.Permitted (Debt|Financial Indebtedness). means", 2),
         ],
+        not: None,
     },
     Subject {
         name: "reports",
@@ -139,11 +149,12 @@ const SUBJECTS: [Subject; 9] = [
             (r"(end|expiry) of (each|every)( relevant)? (quarter|interim period)", 9),
             (r"audited consolidated financial statements|interim", 2),
         ],
+        not: None,
     },
 ];
 
-/// The longest text of excerpts in one form, in bytes. About 2,000 tokens.
-const ROOM: usize = 7000;
+/// The longest text of excerpts in one form, in bytes. About 2,200 tokens.
+const ROOM: usize = 8000;
 /// The longest passage.
 const PASSAGE: usize = 2400;
 
@@ -166,8 +177,14 @@ pub fn forms(document: &Document) -> Vec<Form> {
                 .iter()
                 .map(|(text, weight)| (pattern(&format!("(?ims){text}")), *weight))
                 .collect();
+            let other = subject.not.map(|words| pattern(&format!("(?i){words}")));
             let score = |part: &Range<usize>| -> u32 {
                 let text = &document.text[part.clone()];
+                if other.as_ref().is_some_and(|other| other.is_match(text))
+                    && !text.to_lowercase().contains(subject.name)
+                {
+                    return 0;
+                }
                 words.iter().filter(|(word, _)| word.is_match(text)).map(|(_, weight)| weight).sum()
             };
             let mut best: Vec<_> =

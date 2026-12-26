@@ -37,7 +37,7 @@ cargo run --release -- record meko-2025 --model-url http://localhost:11434/v1
 - **Term**: one of the 30 values that both readers look for, such as `put_price`.
 - **Reading**: a value with the place of its words.
 - **Step**: one change in a definition, such as "add tax".
-- **Kept aside**: a bond that nobody looked at while writing the rules.
+- **Kept aside**: a bond that is not used to write the rules or the questions, only to test them.
 
 ## Rules
 
