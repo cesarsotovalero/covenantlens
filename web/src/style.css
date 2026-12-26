@@ -668,6 +668,7 @@ tr.picked > * {
 }
 .drop input {
   position: absolute;
+  width: 1px;
   opacity: 0;
 }
 .drop:focus-within {
