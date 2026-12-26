@@ -9,9 +9,10 @@ use serde::Serialize;
 
 use crate::pdf::{self, Page, Row};
 
-/// A regular expression in which a space stands for any gap, also the end of a row.
+/// A regular expression in which a space stands for any gap, also the end of a row, and ` ?` for a gap or none.
 pub fn pattern(text: &str) -> Regex {
-    Regex::new(&text.replace(' ', r"\s+")).expect("the patterns of the program are valid")
+    Regex::new(&text.replace(" ?", r"\s*").replace(' ', r"\s+"))
+        .expect("the patterns of the program are valid")
 }
 
 #[derive(Debug, Default)]

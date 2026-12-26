@@ -25,10 +25,11 @@ pub struct Definitions {
 impl Definitions {
     pub fn read(document: &Document) -> Self {
         static START: LazyLock<Regex> = LazyLock::new(|| {
-            Regex::new(r#"^["“”„]\s*([^"“”„]{2,90}?)\s*["“”]\s*(means|shall mean|has the meaning|is |are |refers to|each |shall have|or ["“”]|and ["“”]|:|in relation|\(|,|avser|betyder|$)"#)
+            Regex::new(r#"^["“”„]\s*([A-ZÅÄÖ0-9][^"“”„]{1,89}?)\s*["“”]\s*(means|shall mean|has the meaning|is |are |refers to|each |shall have|or ["“”]|and ["“”]|:|in relation|\(|,|avser|betyder|$)"#)
                 .expect("valid")
         });
-        static CLAUSE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^\d{1,2}(\.\d{1,2})?\.?\s+[A-ZÅÄÖ]").expect("valid"));
+        static CLAUSE: LazyLock<Regex> =
+            LazyLock::new(|| Regex::new(r"^\d{1,2}(\.\d{1,2})?\.?\s+[A-ZÅÄÖ]").expect("valid"));
         let mut found: Vec<(String, usize)> = Vec::new();
         let mut ends = Vec::new();
         for (start, _, row) in document.lines() {
@@ -98,9 +99,12 @@ impl Finder {
         let mut terms: Vec<&String> = terms.collect();
         terms.sort_by_key(|term| std::cmp::Reverse(term.len()));
         let known = terms.iter().map(|term| (words(term), (*term).clone())).collect();
-        let either: Vec<String> =
-            terms.iter().map(|term| regex::escape(term).replace(' ', r"\s+").replace(r"\ ", r"\s+")).collect();
-        let terms = Regex::new(&format!(r"\b({})(s|es|’s|'s)?\b", either.join("|"))).expect("terms are escaped");
+        let either: Vec<String> = terms
+            .iter()
+            .map(|term| regex::escape(term).replace(' ', r"\s+").replace(r"\ ", r"\s+"))
+            .collect();
+        let terms =
+            Regex::new(&format!(r"\b({})(s|es|’s|'s)?\b", either.join("|"))).expect("terms are escaped");
         Self { terms, known }
     }
 
@@ -138,7 +142,10 @@ mod tests {
         );
         let definitions = Definitions::read(&document);
         assert_eq!(definitions.get("EBITDA").unwrap().uses, ["Group", "Net Finance Charges"]);
-        assert_eq!(document.quote(&definitions.get("Net Finance Charges").unwrap().part), "“Net Finance Charges” means interest.");
+        assert_eq!(
+            document.quote(&definitions.get("Net Finance Charges").unwrap().part),
+            "“Net Finance Charges” means interest."
+        );
         let below: Vec<_> = definitions.below("Leverage Ratio").into_iter().collect();
         assert_eq!(below, ["EBITDA", "Group", "Leverage Ratio", "Net Debt", "Net Finance Charges"]);
     }

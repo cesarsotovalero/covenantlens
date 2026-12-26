@@ -47,7 +47,8 @@ pub fn run(formula: &Formula, figures: &Figures) -> Worked {
         .collect();
     // "Not more than 10 per cent of EBITDA" limits a part of EBITDA by EBITDA itself. The limits are found by going
     // round until nothing moves. The shares of all limits together are far below 100 %, so this settles.
-    let free: f64 = lines.iter().zip(&formula.steps).filter(|(_, s)| s.cap.is_none()).map(|(l, _)| l.counted).sum();
+    let free: f64 =
+        lines.iter().zip(&formula.steps).filter(|(_, s)| s.cap.is_none()).map(|(l, _)| l.counted).sum();
     let mut total = free;
     for _ in 0..100 {
         let mut next = free;
@@ -123,7 +124,7 @@ mod tests {
     use crate::formula::{Cap, Step};
 
     fn formula(cap: Cap) -> Formula {
-        let step = |item, effect, cap| Step { item, effect, cap, part: 0..0 };
+        let step = |item, effect, cap| Step { item, effect, cap, or: None, part: 0..0 };
         let steps = vec![
             step(Item::Profit, Effect::Start, None),
             step(Item::Tax, Effect::Add, None),
@@ -134,7 +135,13 @@ mod tests {
     }
 
     fn figures(exceptional: f64) -> Figures {
-        [(Item::Profit, 80.0), (Item::Tax, 30.0), (Item::LeaseCosts, 10.0), (Item::ExceptionalItems, exceptional)].into()
+        [
+            (Item::Profit, 80.0),
+            (Item::Tax, 30.0),
+            (Item::LeaseCosts, 10.0),
+            (Item::ExceptionalItems, exceptional),
+        ]
+        .into()
     }
 
     #[test]
@@ -148,7 +155,12 @@ mod tests {
         // 10 % of the result of which it is a part: x = 0.1 (100 + x)
         let worked = run(&formula(Cap { share: Some(0.1), amount: None, before: false }), &figures(50.0));
         assert!((worked.total - 100.0 / 0.9).abs() < 1e-6, "{worked:?}");
-        assert!((run(&formula(Cap { share: Some(0.1), amount: None, before: false }), &figures(5.0)).total - 105.0).abs() < 1e-6);
+        assert!(
+            (run(&formula(Cap { share: Some(0.1), amount: None, before: false }), &figures(5.0)).total
+                - 105.0)
+                .abs()
+                < 1e-6
+        );
     }
 
     #[test]

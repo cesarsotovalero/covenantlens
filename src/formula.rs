@@ -12,6 +12,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::definitions::{Definition, Definitions};
 use crate::document::{Document, pattern};
+use crate::terms::millions;
 
 /// The kinds of numbers that a definition can start with, add or leave out. Costs and debts are positive.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -86,6 +87,9 @@ pub struct Step {
     pub effect: Effect,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cap: Option<Cap>,
+    /// The words can also be read in this way. A person has to decide.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub or: Option<Effect>,
     #[serde(skip)]
     pub part: Range<usize>,
 }
@@ -98,8 +102,14 @@ pub struct Formula {
     pub part: Range<usize>,
 }
 
-pub const EBITDA: [&str; 6] =
-    ["EBITDA", "Consolidated EBITDA", "Adjusted EBITDA", "Consolidated Adjusted EBITDA", "Group EBITDA", "Consolidated Pro Forma EBITDA"];
+pub const EBITDA: [&str; 6] = [
+    "EBITDA",
+    "Consolidated EBITDA",
+    "Adjusted EBITDA",
+    "Consolidated Adjusted EBITDA",
+    "Group EBITDA",
+    "Consolidated Pro Forma EBITDA",
+];
 pub const NET_DEBT: [&str; 7] = [
     "Net Interest Bearing Debt",
     "Net Interest-Bearing Debt",
@@ -122,26 +132,43 @@ static EARNINGS: Rules = LazyLock::new(|| {
     use Item::*;
     rules(&[
         (r"^\W*(\(\w+\) )?before (deducting|taking into account)( any| the)?( amount of)? tax", Tax, Add),
-        (r"extraordinary|exceptional|non-?recurring|one-?off|items affecting comparability", ExceptionalItems, Add),
+        (
+            r"extraordinary|exceptional|non-?recurring|one-?off|items affecting comparability",
+            ExceptionalItems,
+            Add,
+        ),
         (r"synerg|cost savings", Synergies, Add),
         (r"insurance", Insurance, Add),
         (r"interest.{0,60}(subordinated|shareholder|hybrid|capital securities)", SubordinatedInterest, Add),
         (r"interest (owing|owed|payable) to", GroupInterest, Leave),
         (r"earn-?out", EarnOutChanges, Add),
         (r"debt buy-?backs?", DebtBuybacks, Add),
-        (r"incentive|stock option|share option|share-based|option or share|compensation in stock|stock appreciation", ShareBasedPay, Add),
+        (r"repurchase obligation", Unknown, Deduct),
+        (
+            r"vesting of|incentive|stock option|share option|share-based|option or share|compensation in stock|stock appreciation",
+            ShareBasedPay,
+            Add,
+        ),
         (r"derivative|hedg|financial instrument", Derivatives, Add),
-        (r"arising on (a|any|the) disposal|disposals? of any", Disposals, Add),
+        (r"arising on (a|any|the) disposal|(disposals?|sale) of (a|any)", Disposals, Add),
         (r"revaluation", Revaluations, Add),
         (r"minority|non-controlling", Minorities, Deduct),
         (r"share of the profits|not part of the group|associate|joint venture", Associates, Add),
-        (r"excluding any cost.{0,20}lease", LeaseCosts, Leave),
-        (r"lease|rental|premises|ifrs 16", LeaseCosts, Deduct),
+        (r"excluding any cost.{0,40}lease", LeaseCosts, Leave),
+        (r"leas(e|ing)|rental|premises|ifrs 16", LeaseCosts, Deduct),
         (r"deducting.{0,40}capital(ised)? (operating )?expend", CapitalExpenditure, Deduct),
         (r"restructuring", Restructuring, Add),
-        (r"transaction costs?|acquisition costs?|costs? .{0,40}(acquisition|divestment|listing|issue)", TransactionCosts, Add),
+        (
+            r"transaction costs?|acquisition costs?|costs? .{0,40}(acquisition|divestment|listing|issue)",
+            TransactionCosts,
+            Add,
+        ),
         (r"pension", PensionInterest, Add),
-        (r"finance charges|finance payments|interest, commission|financial (items|income|expenses?)|net financial|before (deducting )?interest", FinanceCosts, Add),
+        (
+            r"finance charges|finance payments|interest, commission|financial (items|income|expenses?)|net financial|before (deducting )?interest",
+            FinanceCosts,
+            Add,
+        ),
         (r"depreciation|amorti[sz]ation|impairment|depletion", Depreciation, Add),
         (r"\btax(es)?\b", Tax, Add),
     ])
@@ -153,10 +180,15 @@ static DEBT: Rules = LazyLock::new(|| {
     rules(&[
         (r"proceeds from the", BondProceeds, Deduct),
         (r"\bcash\b", Cash, Deduct),
-        (r"(borrowed from|owing by|owed to|loans?).{0,40}\bgroup compan|intra-?group", GroupLoans, Leave),
+        (r"(in respect of|in the case of) finance leases", Debt, Add),
+        (
+            r"(borrowed from|owing by|owed to|loans?).{0,40}\b(group compan|member)|intra-?group",
+            GroupLoans,
+            Leave,
+        ),
         (r"subordinat|shareholder loan|shareholders? debt|parent company loan", Subordinated, Leave),
         (r"hybrid|capital securities", Hybrids, Leave),
-        (r"guarantee|counter-? ?indemnit", Guarantees, Leave),
+        (r"guarantee|counter-? ?indemnit|letters? of credit", Guarantees, Leave),
         (r"\b(bonds|notes)\b.{0,40}(owned|held)", OwnBonds, Leave),
         (r"pension", Pensions, Leave),
         (r"earn-?out", EarnOuts, Leave),
@@ -170,40 +202,88 @@ static DEBT: Rules = LazyLock::new(|| {
 /// The formula for earnings that this document defines.
 pub fn earnings(document: &Document, definitions: &Definitions) -> Option<Formula> {
     let definition = definitions.first(&EBITDA)?;
-    let mut steps = Vec::new();
-    let (start, limbs) = limbs(document, definition);
+    let (start, mut limbs) = limbs(document, definition);
     // "earnings before interest, taxes, depreciation and amortisation" says in one sentence what others list.
     static SHORT: LazyLock<Regex> = LazyLock::new(|| {
-        pattern(r"(?i)(earnings|profit|result|income).{0,30}before (deducting )?(net )?(interest|financ).{0,120}(depreciation|amorti[sz]ation)")
+        pattern(
+            r"(?i)(earnings|profit|result|income).{0,30}before (deducting )?(net )?(interest|financ).{0,120}(depreciation|amorti[sz]ation)",
+        )
     });
-    let step = |item, effect, part| Step { item, effect, cap: None, part };
-    steps.push(step(Item::Profit, Effect::Start, start.clone()));
-    if SHORT.is_match(&document.quote(&start)) {
+    static TAIL: LazyLock<Regex> = LazyLock::new(|| {
+        pattern(r"(?i)\b(but|and|or)? ?(after|before|adjusted|less|plus|excluding|including) ")
+    });
+    static PROVIDED: LazyLock<Regex> = LazyLock::new(|| pattern(r"(?i)provided that"));
+    let mut steps = vec![Step::new(Item::Profit, Effect::Start, start.clone())];
+    if let Some(m) = SHORT.find(&document.text[start.clone()]) {
         for item in [Item::Tax, Item::FinanceCosts, Item::Depreciation] {
-            steps.push(step(item, Effect::Add, start.clone()));
+            steps.push(Step::new(item, Effect::Add, start.clone()));
+        }
+        // What stands after that sentence, if there is no list.
+        let rest = start.start + m.end()..start.end;
+        if limbs.is_empty()
+            && let Some(m) = TAIL.find(&document.text[rest.clone()])
+        {
+            limbs.push(trim(document, rest.start + m.start()..rest.end));
         }
     }
     for part in limbs {
-        let (item, effect) = classify(&EARNINGS, &document.quote(&part));
-        steps.push(Step { item, effect, cap: cap(&document.quote(&part)), part });
+        let words = document.quote(&part);
+        let condition = PROVIDED.find(&words).map_or(words.len(), |m| m.start());
+        let (item, effect) = classify(&EARNINGS, &words[..condition]);
+        // The same change twice is one change.
+        if item == Item::Unknown || steps.iter().all(|step| step.item != item) {
+            // "Excluding any cost for leases" may mean that the cost does not lower earnings, or that it is taken off.
+            let or = (item == Item::LeaseCosts && effect == Effect::Leave).then_some(Effect::Deduct);
+            steps.push(Step { cap: cap(&words), or, ..Step::new(item, effect, part.clone()) });
+        }
+        // A point about depreciation may end with a rule about leases.
+        if let Some(m) = PROVIDED.find(&document.text[part.clone()])
+            && item == Item::Depreciation
+        {
+            let tail = part.start + m.start()..part.end;
+            if classify(&EARNINGS, &document.quote(&tail)).0 == Item::LeaseCosts {
+                steps.push(Step::new(Item::LeaseCosts, Effect::Deduct, tail));
+            }
+        }
     }
     Some(Formula { term: definition.term.clone(), steps, part: definition.part.clone() })
 }
 
 /// The formula for net debt that this document defines.
 pub fn net_debt(document: &Document, definitions: &Definitions) -> Option<Formula> {
+    static LESS: LazyLock<Regex> =
+        LazyLock::new(|| pattern(r"(?i)^(less|minus|reduced by|after deducting)\b"));
     let definition = definitions.first(&NET_DEBT)?;
     let (start, limbs) = limbs(document, definition);
-    let mut steps = vec![Step { item: Item::Debt, effect: Effect::Start, cap: None, part: start.clone() }];
+    let mut steps = vec![Step::new(Item::Debt, Effect::Start, start.clone())];
     // Many definitions are one sentence: "debt (excluding a, b and c) less cash". Read it phrase by phrase.
-    let parts = if limbs.is_empty() { phrases(document, &start) } else { [phrases(document, &start), limbs].concat() };
-    for part in parts {
-        let (item, effect) = classify(&DEBT, &document.quote(&part));
-        if item != Item::Debt && item != Item::Unknown && steps.iter().all(|s| s.item != item) {
-            steps.push(Step { item, effect, cap: None, part });
+    let mut less = false;
+    let mut include = false;
+    for part in [start].iter().chain(&limbs).flat_map(|part| phrases(document, part)) {
+        let words = document.quote(&part);
+        let (item, effect) = classify(&DEBT, &words);
+        less |= LESS.is_match(&words);
+        include = words.starts_with("including") || include && !words.starts_with("excluding") && !less;
+        let letters = LESS.replace(&words, "").chars().filter(|c| c.is_alphabetic()).count();
+        if item == Item::Unknown {
+            // Something is taken off the debt that has no kind of its own.
+            if less && letters > 8 {
+                steps.push(Step::new(item, Effect::Deduct, part));
+            }
+        } else if item != Item::Debt && steps.iter().all(|step| step.item != item) {
+            // Bonds that the group itself holds may count like cash.
+            let effect = if include && item == Item::OwnBonds { Effect::Deduct } else { effect };
+            steps.push(Step::new(item, effect, part));
         }
+        less &= letters <= 3;
     }
     Some(Formula { term: definition.term.clone(), steps, part: definition.part.clone() })
+}
+
+impl Step {
+    fn new(item: Item, effect: Effect, part: Range<usize>) -> Self {
+        Self { item, effect, cap: None, or: None, part }
+    }
 }
 
 fn classify(rules: &[(Regex, Item, Effect)], words: &str) -> (Item, Effect) {
@@ -225,20 +305,25 @@ fn limbs(document: &Document, definition: &Definition) -> (Range<usize>, Vec<Ran
         return (definition.part.clone(), Vec::new());
     };
     let ends = starts.iter().copied().skip(1).chain([text.len()]);
-    let limbs = starts.iter().zip(ends).map(|(&start, end)| trim(document, base + start..base + end)).collect();
+    let limbs =
+        starts.iter().zip(ends).map(|(&start, end)| trim(document, base + start..base + end)).collect();
     (trim(document, base..base + first), limbs)
 }
 
 /// Where (a), (b), (c) and so on start. A point (i) after (h) is a letter, and after (c) it is part of (c).
 fn letters(text: &str) -> Vec<usize> {
-    static MARKER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?:^|[\n:;,] ?(?:and |or )?|\s)\(([a-z])\)\s").expect("valid"));
+    static MARKER: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"(?:^|[\n:;,] ?(?:and |or )?|\s)\(([a-z])\)\s").expect("valid"));
     let mut starts = Vec::new();
     let mut next = b'a';
     for marker in MARKER.captures_iter(text) {
         let letter = marker.get(1).expect("the pattern has one group");
         // "paragraph (a) above" is not the start of a point.
         let before = text[..letter.start() - 1].trim_end();
-        let refers = before.ends_with("paragraph") || before.ends_with("item") || before.ends_with("limb") || before.ends_with("under");
+        let refers = before.ends_with("paragraph")
+            || before.ends_with("item")
+            || before.ends_with("limb")
+            || before.ends_with("under");
         if letter.as_str().as_bytes()[0] == next && !refers {
             starts.push(letter.start() - 1);
             next += 1;
@@ -252,7 +337,12 @@ fn points(text: &str) -> Vec<usize> {
     let Some(colon) = text.find(":\n") else { return Vec::new() };
     let mut starts = vec![colon + 2];
     starts.extend(text.match_indices(";").map(|(at, _)| at + 1).filter(|&at| {
-        at > colon && text[at..].trim_start_matches(" and").trim_start_matches(" or").trim_start_matches(' ').starts_with('\n')
+        at > colon
+            && text[at..]
+                .trim_start_matches(" and")
+                .trim_start_matches(" or")
+                .trim_start_matches(' ')
+                .starts_with('\n')
     }));
     if starts.len() < 3 { Vec::new() } else { starts }
 }
@@ -260,7 +350,9 @@ fn points(text: &str) -> Vec<usize> {
 /// Parts of a sentence between commas and brackets.
 fn phrases(document: &Document, part: &Range<usize>) -> Vec<Range<usize>> {
     static BREAK: LazyLock<Regex> = LazyLock::new(|| {
-        pattern(r"(?i)[,;:()]|\band\b|\bless\b|\bminus\b|\breduced by\b|\bexcluding\b|\bafter deducting\b")
+        pattern(
+            r"(?i)[,;:()]|\band\b|\bless\b|\bminus\b|\breduced by\b|\bexcluding\b|\bincluding\b|\bafter deducting\b",
+        )
     });
     let text = &document.text[part.clone()];
     let mut parts = Vec::new();
@@ -271,7 +363,11 @@ fn phrases(document: &Document, part: &Range<usize>) -> Vec<Range<usize>> {
     }
     parts.push(from..text.len());
     // "cash" and "cash equivalents" are cut apart, and a phrase is only looked at once.
-    parts.into_iter().map(|p| trim(document, part.start + p.start..part.start + p.end)).filter(|p| p.len() > 3).collect()
+    parts
+        .into_iter()
+        .map(|p| trim(document, part.start + p.start..part.start + p.end))
+        .filter(|p| p.len() > 3)
+        .collect()
 }
 
 fn trim(document: &Document, part: Range<usize>) -> Range<usize> {
@@ -283,24 +379,83 @@ fn trim(document: &Document, part: Range<usize>) -> Range<usize> {
 /// A limit such as "not exceeding ten (10) per cent. of EBITDA (prior to any adjustments)".
 fn cap(words: &str) -> Option<Cap> {
     static SHARE: LazyLock<Regex> = LazyLock::new(|| {
-        pattern(r"(?i)(exceed|not more than|up to|in excess of|maximum|limited to|capped at|higher than|greater than).{0,120}?(\d{1,2}(?:[.,]\d+)?)\)? ?(?:%|per cent)")
+        pattern(
+            r"(?i)(exceed|not more than|up to|in excess of|maximum|limited to|capped at|higher than|greater than).{0,120}?(\d{1,2}(?:[.,]\d+)?)\)? ?(?:%|per cent)",
+        )
     });
     static AMOUNT: LazyLock<Regex> = LazyLock::new(|| {
-        pattern(r"(?i)(exceed|not more than|up to|in excess of|maximum|limited to|capped at).{0,80}?(SEK|EUR|NOK|DKK|USD) ?(\d[\d,. ]*\d|\d)( million| m\b)?")
+        pattern(
+            r"(?i)(exceed|not more than|up to|in excess of|maximum|limited to|capped at).{0,80}?((?:SEK|EUR|NOK|DKK|USD) ?(?:\d[\d,. ]*\d|\d)(?: million| m\b)?)",
+        )
     });
     static BEFORE: LazyLock<Regex> =
         LazyLock::new(|| pattern(r"(?i)(prior to|before) (any |such |making |taking |the )"));
-    let share = SHARE.captures(words).and_then(|m| m[2].replace(',', ".").parse::<f64>().ok()).map(|p| p / 100.0);
-    let amount = AMOUNT.captures(words).and_then(|m| millions(&m[3], m.get(4).is_some()));
+    let share =
+        SHARE.captures(words).and_then(|m| m[2].replace(',', ".").parse::<f64>().ok()).map(|p| p / 100.0);
+    let amount = AMOUNT.captures(words).and_then(|m| millions(&m[2]));
     let after = &words[SHARE.find(words).map_or(0, |m| m.end())..];
     (share.is_some() || amount.is_some()).then(|| Cap { share, amount, before: BEFORE.is_match(after) })
 }
 
-/// "15,000,000" and "15 million" are both 15.
-pub fn millions(number: &str, already: bool) -> Option<f64> {
-    if already {
-        return number.replace([',', ' '], ".").parse().ok();
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn steps(formula: &Formula) -> Vec<(Item, Effect)> {
+        formula.steps.iter().map(|step| (step.item, step.effect)).collect()
     }
-    let digits: String = number.chars().filter(char::is_ascii_digit).collect();
-    digits.parse::<f64>().ok().map(|n| n / 1e6)
+
+    #[test]
+    fn a_list_becomes_steps() {
+        use Effect::*;
+        let document = Document::plain(include_str!("../examples/bond/terms.txt"));
+        let definitions = Definitions::read(&document);
+        let formula = earnings(&document, &definitions).unwrap();
+        assert_eq!(
+            steps(&formula),
+            [
+                (Item::Profit, Start),
+                (Item::Tax, Add),
+                (Item::FinanceCosts, Add),
+                (Item::Depreciation, Add),
+                (Item::ExceptionalItems, Add),
+                (Item::LeaseCosts, Leave),
+                (Item::Minorities, Deduct),
+            ]
+        );
+        assert_eq!(formula.steps[4].cap, Some(Cap { share: Some(0.1), amount: None, before: false }));
+        assert_eq!(formula.steps[5].or, Some(Deduct), "the words can be read in two ways");
+    }
+
+    #[test]
+    fn a_sentence_becomes_steps() {
+        use Effect::*;
+        let document = Document::plain(include_str!("../examples/bond/terms.txt"));
+        let formula = net_debt(&document, &Definitions::read(&document)).unwrap();
+        let expected = [
+            (Item::Debt, Start),
+            (Item::Subordinated, Leave),
+            (Item::Guarantees, Leave),
+            (Item::OwnBonds, Leave),
+            (Item::Cash, Deduct),
+        ];
+        assert_eq!(steps(&formula), expected);
+    }
+
+    #[test]
+    fn a_sentence_can_end_with_more_changes() {
+        let document = Document::plain(
+            "“Adjusted EBITDA” means earnings before interest, tax, depreciation and amortisation, but after deducting the \
+             cost of any Operating Lease.\n“Net Debt” means borrowings less cash and less Prepaid Harbour Fees.\n",
+        );
+        let definitions = Definitions::read(&document);
+        let last = earnings(&document, &definitions).unwrap().steps.pop().unwrap();
+        assert_eq!((last.item, last.effect, last.or), (Item::LeaseCosts, Effect::Deduct, None));
+        let last = net_debt(&document, &definitions).unwrap().steps.pop().unwrap();
+        assert_eq!(
+            (last.item, last.effect),
+            (Item::Unknown, Effect::Deduct),
+            "what has no kind stays visible"
+        );
+    }
 }

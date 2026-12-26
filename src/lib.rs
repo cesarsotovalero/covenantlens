@@ -5,3 +5,5 @@ pub mod document;
 pub mod engine;
 pub mod formula;
 pub mod pdf;
+pub mod rules;
+pub mod terms;

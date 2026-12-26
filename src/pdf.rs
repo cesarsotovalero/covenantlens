@@ -2,6 +2,7 @@
 
 use anyhow::{Result, anyhow, ensure};
 use hayro::hayro_interpret::font::GlyphRun;
+use hayro::hayro_interpret::hayro_cmap::BfString;
 use hayro::hayro_interpret::util::TransformExt;
 use hayro::hayro_interpret::{
     BlendMode, ClipPath, Context, Device, DrawMode, DrawProps, Image, ImageDrawProps, InterpreterCache,
@@ -9,7 +10,6 @@ use hayro::hayro_interpret::{
 };
 use hayro::hayro_syntax::Pdf;
 use hayro::kurbo::{BezPath, Point, Rect};
-use hayro::hayro_interpret::hayro_cmap::BfString;
 
 /// A row of text. Places are in points from the top left corner of the page.
 #[derive(Debug, Clone, PartialEq)]
@@ -83,7 +83,8 @@ impl Device<'_> for Letters {
 }
 
 pub fn read(data: &[u8]) -> Result<Vec<Page>> {
-    let pdf = Pdf::new(data.to_vec()).map_err(|e| anyhow!("this is not a PDF file that can be read: {e:?}"))?;
+    let pdf =
+        Pdf::new(data.to_vec()).map_err(|e| anyhow!("this is not a PDF file that can be read: {e:?}"))?;
     ensure!(!pdf.pages().is_empty(), "the PDF file has no pages");
     let cache = InterpreterCache::new();
     let mut pages = Vec::new();
@@ -105,7 +106,9 @@ fn rows(page: usize, mut letters: Vec<Letter>) -> Vec<Row> {
     let mut lines: Vec<Vec<Letter>> = Vec::new();
     for letter in letters {
         match lines.last_mut() {
-            Some(line) if letter.y - line[line.len() - 1].y < 0.35 * letter.size.max(4.0) => line.push(letter),
+            Some(line) if letter.y - line[line.len() - 1].y < 0.35 * letter.size.max(4.0) => {
+                line.push(letter)
+            }
             _ => lines.push(vec![letter]),
         }
     }
