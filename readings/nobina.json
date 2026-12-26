@@ -1,0 +1,136 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 24,
+      "quote": "120 days after the expiry of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 7,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "101",
+      "page": 19,
+      "quote": "Issuer may redeem all, but not only some, of the Bonds in full on any Business Day at an amount per Bond equal to one hundred and one (101.00) per cent."
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 4,
+      "quote": "more than fifty (50.00) per cent."
+    },
+    "cross_default": {
+      "value": "SEK 30",
+      "page": 27,
+      "quote": "due and payable prior to its specified maturity as a result of an event of default (however described); (ii) any Financial Indebtedness of a Group Company is not paid when due nor within any originally applicable grace period, or is declared to be due and payable prior to its specified maturity as a …"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 12,
+      "quote": "SEK 500,000,000"
+    },
+    "distribution_cap": {
+      "value": "none"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "no limit",
+      "page": 4,
+      "quote": "before taking into account any Exceptional Items;"
+    },
+    "first_call": {
+      "value": "0",
+      "page": 19,
+      "quote": "Issuer may redeem all, but not only some, of the Bonds in full on any Business Day"
+    },
+    "general_basket": {
+      "value": "SEK 5",
+      "page": 9,
+      "quote": "not permitted by paragraphs (a) to (g) above, in an amount not at any time exceeding SEK 5,000,000"
+    },
+    "incurrence_cover": {
+      "value": "2.5",
+      "page": 21,
+      "quote": "2.50:1.00"
+    },
+    "incurrence_equity": {
+      "value": "10",
+      "page": 21,
+      "quote": "10) per cent."
+    },
+    "incurrence_leverage": {
+      "value": "none"
+    },
+    "initial_amount": {
+      "value": "SEK 500",
+      "page": 12,
+      "quote": "nominal amount of the Initial Bonds is SEK 500,000,000"
+    },
+    "isin": {
+      "value": "SE0012194165",
+      "page": 12,
+      "quote": "ISIN for the Bonds is SE0012194165"
+    },
+    "issue_date": {
+      "value": "2019-02-13",
+      "page": 6,
+      "quote": "13 February 2019"
+    },
+    "issuer": {
+      "value": "Nobina AB (publ)",
+      "page": 7,
+      "quote": "means Nobina AB (publ)"
+    },
+    "leases": {
+      "value": "none"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "1.55",
+      "page": 7,
+      "quote": "1.55 per cent."
+    },
+    "maturity": {
+      "value": "2024-02-13",
+      "page": 5,
+      "quote": "13 February 2024"
+    },
+    "maximum_amount": {
+      "value": "SEK 700",
+      "page": 12,
+      "quote": "Nominal Amount. The maximum total nominal amount of the Bonds (the Initial Bonds and all Subsequent Bonds) may not exceed SEK 700,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 20,
+      "quote": "right to request that all, or some only, of its Bonds are repurchased (whereby the Issuer shall have the obligation to repurchase such Bonds) at a price per Bond equal to 101.00 per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 25,
+      "quote": "60 days after the expiry of each relevant interim period"
+    },
+    "ranking": {
+      "value": "secured",
+      "page": 13,
+      "quote": "constitute direct, general, unconditional, unsubordinated and secured"
+    }
+  }
+}

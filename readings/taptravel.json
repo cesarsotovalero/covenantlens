@@ -1,0 +1,140 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 25,
+      "quote": "4 months after the expiry of each financial year"
+    },
+    "base_rate": {
+      "value": "fixed",
+      "page": 8,
+      "quote": "10 per cent."
+    },
+    "call_price": {
+      "value": "105",
+      "page": 5,
+      "quote": "105.00 per cent. of the Nominal Amount if the call option is exercised on or after the First Call Date"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 6,
+      "quote": "more than fifty (50.00) per cent."
+    },
+    "cross_default": {
+      "value": "SEK 1",
+      "page": 34,
+      "quote": "default and cross-acceleration Any Financial Indebtedness of any Material Group Company is not paid when due nor within any originally applicable grace period, or is declared to be due and payable prior to its specified maturity as a result of an event of default (however described), provided howeve …"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 17,
+      "quote": "SEK 104,000,000"
+    },
+    "distribution_cap": {
+      "value": "none"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "10",
+      "page": 27,
+      "quote": "(c) before taking into account any extraordinary items and any non-recurring items which are not in line with the ordinary course of business of the Group (“Exceptional Items”), in an aggregate amount not exceeding 10.00 per cent. of Consolidated EBITDA for the relevant Reference Period;"
+    },
+    "first_call": {
+      "value": "14",
+      "page": 7,
+      "quote": "means the date falling fourteen (14) months after"
+    },
+    "general_basket": {
+      "value": "SEK 6",
+      "page": 11,
+      "quote": "not otherwise permitted by paragraphs (a) to (r) above, in an aggregate amount at any time not exceeding SEK 6,000,000"
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "3",
+      "page": 28,
+      "quote": "3.00:1"
+    },
+    "initial_amount": {
+      "value": "SEK 104",
+      "page": 17,
+      "quote": "nominal amount of the Initial Bonds is SEK 104,000,000"
+    },
+    "isin": {
+      "value": "NO0013699975",
+      "page": 17,
+      "quote": "ISIN for the Bonds is NO0013699975"
+    },
+    "issue_date": {
+      "value": "2025-12-12",
+      "page": 7,
+      "quote": "12 December 2025"
+    },
+    "issuer": {
+      "value": "Taptravel Nordic AB (publ)",
+      "page": 8,
+      "quote": "means Taptravel Nordic AB (publ)"
+    },
+    "leases": {
+      "value": "not debt",
+      "page": 6,
+      "quote": "applied by the Group on the First Issue Date"
+    },
+    "maintenance_cash": {
+      "value": "5, 15 after 2026-12-31",
+      "page": 28,
+      "quote": "SEK 5,000,000, in respect of any Reference Date falling after the Effective Date but on or before 31 December 2026; or (ii) SEK 15,000,000"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "5, 4.5 after 2026-06-30, 4 after 2026-12-31",
+      "page": 28,
+      "quote": "5.00:1, in respect of any Reference Date falling after the Effective Date but on or before 30 June 2026; (ii) 4.50:1, in respect of any Reference Date falling after 30 June 2026 but on or before 31 December 2026; or (iii) 4.00:1"
+    },
+    "margin": {
+      "value": "10",
+      "page": 8,
+      "quote": "10 per cent."
+    },
+    "maturity": {
+      "value": "2028-06-30",
+      "page": 6,
+      "quote": "30 June 2028"
+    },
+    "maximum_amount": {
+      "value": "SEK 124",
+      "page": 17,
+      "quote": "Subsequent Bond Issue”), until the total aggregate nominal amount issued under such Subsequent Bond Issue(s) and the Initial Bond Issue equals SEK 124,000,000"
+    },
+    "put_price": {
+      "value": "103",
+      "page": 22,
+      "quote": "Change of Control or Listing Failure (put option) Upon the occurrence of a Change of Control or Listing Failure each Bondholder shall have the right, during a period of fifteen (15) Business Days following a notice from the Issuer of the Change of Control or Listing Failure (as applicable) pursuant …"
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 25,
+      "quote": "2 months after the expiry of each relevant interim period"
+    },
+    "ranking": {
+      "value": "secured",
+      "page": 16,
+      "quote": "constitute direct, general, unconditional, unsubordinated and secured"
+    }
+  }
+}

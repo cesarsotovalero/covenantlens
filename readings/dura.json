@@ -1,0 +1,138 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 28,
+      "quote": "four months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 4,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "104.25",
+      "page": 26,
+      "quote": "from and including the First Call Date to, but excluding, the first CSD Business Day falling 27 months after the First Issue Date at an amount per Bond equal to 104.25 per cent."
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 5,
+      "quote": "more than 50.00 per cent."
+    },
+    "cross_default": {
+      "value": "SEK 10",
+      "page": 37,
+      "quote": "due and payable without such prior written request). 14.4 Cross Payment Default and Cross-Acceleration Any Financial Indebtedness of a Group Company is not paid when due as extended by any originally applicable grace period, or is declared to be due and payable prior to its specified maturity as a r …"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 19,
+      "quote": "SEK 300,000,000"
+    },
+    "distribution_cap": {
+      "value": "none"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "10",
+      "page": 6,
+      "quote": "(c) before taking into account any extraordinary or non-recurring items provided that such in aggregate do not exceed 10 per cent. of EBITDA for the Reference Period;"
+    },
+    "first_call": {
+      "value": "21",
+      "page": 9,
+      "quote": "21 months after"
+    },
+    "general_basket": {
+      "value": "SEK 10",
+      "page": 14,
+      "quote": "not otherwise permitted by paragraphs (a) - (p) above, in a maximum aggregate amount of SEK 10,000,000"
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "3.5, 3.25 after 12m, 3 after 24m",
+      "page": 31,
+      "quote": "3.50:1 from the First Issue Date until (and including) the date falling twelve months after the First Issue Date; (ii) 3.25:1 from (but excluding) the date falling twelve months after the First Issue Date until (and including) the date falling 24 months after the First Issue Date; and (iii) 3.00:1"
+    },
+    "initial_amount": {
+      "value": "SEK 300",
+      "page": 19,
+      "quote": "nominal amount of the Initial Bonds is SEK 300,000,000"
+    },
+    "isin": {
+      "value": "NO0013262378",
+      "page": 19,
+      "quote": "ISIN of the Bonds is NO0013262378"
+    },
+    "issue_date": {
+      "value": "2024-12-30",
+      "page": 9,
+      "quote": "30 December 2024"
+    },
+    "issuer": {
+      "value": "Remagruppen BidCo 2 AB (publ)",
+      "page": 10,
+      "quote": "means Remagruppen BidCo 2 AB (publ)"
+    },
+    "leases": {
+      "value": "not debt",
+      "page": 8,
+      "quote": "applicable to the Issuer on the First Issue Date"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "4.9, 4.7 after 12m, 4.5 after 24m",
+      "page": 31,
+      "quote": "4.90:1 from the First Issue Date until (and including) the date falling twelve months after the First Issue Date; (b) 4.70:1 from (but excluding) the date falling twelve months after the First Issue Date until (and including) the date falling 24 months after the First Issue Date; and (c) 4.50:1"
+    },
+    "margin": {
+      "value": "8.5",
+      "page": 9,
+      "quote": "8.50 per cent."
+    },
+    "maturity": {
+      "value": "2028-06-30",
+      "page": 7,
+      "quote": "30 June 2028"
+    },
+    "maximum_amount": {
+      "value": "SEK 500",
+      "page": 20,
+      "quote": "Nominal Amount. The maximum total nominal amount of the Bonds (the Initial Bonds and all Subsequent Bonds) may not exceed SEK 500,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 27,
+      "quote": "right to request that all, or some only, of its Bonds are repurchased at a price per Bond equal to 101 per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 29,
+      "quote": "two months after the end of each quarter"
+    },
+    "ranking": {
+      "value": "secured",
+      "page": 20,
+      "quote": "constitute direct, general, unconditional, unsubordinated and secured"
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 21,
+      "quote": "but in any event within four (4) months after the expiry of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 4,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "103.125",
+      "page": 5,
+      "quote": "103.125 per cent. of the Nominal Amount if the call option is exercised on or after the First Call Date"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 5,
+      "quote": "more than fifty (50.00) per cent."
+    },
+    "cross_default": {
+      "value": "SEK 25",
+      "page": 30,
+      "quote": "default/Cross-acceleration (a) Any Financial Indebtedness of a Group Company is not paid when due nor within any originally applicable grace period, or is declared to be or otherwise becomes due and payable prior to its specified maturity as a result of an event of default (however described). (b) A …"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 15,
+      "quote": "SEK 350,000,000"
+    },
+    "distribution_cap": {
+      "value": "50",
+      "page": 27,
+      "quote": "does not exceed fifty (50.00) per cent. of the Group’s consolidated net profit"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "15",
+      "page": 23,
+      "quote": "before taking into account any Exceptional Items, in an aggregate amount not exceeding fifteen (15.00) per cent. of Consolidated EBITDA for the relevant Reference Period (prior to any adjustments for Exceptional Items);"
+    },
+    "first_call": {
+      "value": "24",
+      "page": 7,
+      "quote": "means the date falling twenty-four (24) months after"
+    },
+    "general_basket": {
+      "value": "SEK 50",
+      "page": 10,
+      "quote": "not otherwise permitted by paragraphs (a) to (p) above, in an aggregate amount not at any time exceeding the higher of (i) SEK 50,000,000"
+    },
+    "incurrence_cover": {
+      "value": "2.75",
+      "page": 25,
+      "quote": "2.75:1"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "2.5",
+      "page": 25,
+      "quote": "2.50:1"
+    },
+    "initial_amount": {
+      "value": "SEK 350",
+      "page": 15,
+      "quote": "nominal amount of the Initial Bonds is SEK 350,000,000"
+    },
+    "isin": {
+      "value": "SE0023950720",
+      "page": 15,
+      "quote": "ISIN for the Bonds is SE0023950720"
+    },
+    "issue_date": {
+      "value": "2025-02-28",
+      "page": 7,
+      "quote": "28 February 2025"
+    },
+    "issuer": {
+      "value": "Enad Global 7 AB (publ)",
+      "page": 8,
+      "quote": "means Enad Global 7 AB (publ)"
+    },
+    "leases": {
+      "value": "not debt",
+      "page": 24,
+      "quote": "excluding any Financial Indebtedness related to any agreements under which a Group Company leases office space (Sw"
+    },
+    "maintenance_cash": {
+      "value": "100",
+      "page": 24,
+      "quote": "SEK 100,000,000"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "3.5",
+      "page": 24,
+      "quote": "3.50:1"
+    },
+    "margin": {
+      "value": "6.25",
+      "page": 8,
+      "quote": "625 basis points"
+    },
+    "maturity": {
+      "value": "2028-02-28",
+      "page": 9,
+      "quote": "28 February 2028"
+    },
+    "maximum_amount": {
+      "value": "SEK 1000",
+      "page": 15,
+      "quote": "Subsequent Bond Issue”), until the total aggregate nominal amount issued under such Subsequent Bond Issue(s) and the Initial Bond Issue equals SEK 1,000,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 20,
+      "quote": "right to request that all or only some of its Bonds are repurchased (whereby the Issuer shall have the obligation to repurchase such Bonds) at a price per Bond equal to one hundred and one (101.00) per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 21,
+      "quote": "but in any event within two (2) months after the expiry of each relevant interim period"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 15,
+      "quote": "constitute direct, general, unconditional, unsubordinated and unsecured"
+    }
+  }
+}

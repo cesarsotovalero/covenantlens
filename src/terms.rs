@@ -38,44 +38,291 @@ pub struct Term {
     pub key: &'static str,
     pub name: &'static str,
     pub kind: Kind,
+    /// What the model is asked.
+    pub question: &'static str,
 }
 
-const fn term(key: &'static str, name: &'static str, kind: Kind) -> Term {
-    Term { key, name, kind }
+const fn term(key: &'static str, name: &'static str, kind: Kind, question: &'static str) -> Term {
+    Term { key, name, kind, question }
+}
+
+pub fn find(key: &str) -> Option<&'static Term> {
+    TERMS.iter().find(|term| term.key == key)
 }
 
 pub const TERMS: [Term; 30] = [
-    term("issuer", "Issuer", Kind::Name),
-    term("isin", "ISIN", Kind::Isin),
-    term("currency", "Currency", Kind::Choice(&["SEK", "EUR", "NOK", "DKK", "USD"])),
-    term("initial_amount", "First issue", Kind::Amount),
-    term("maximum_amount", "Largest total amount", Kind::Amount),
-    term("issue_date", "First issue date", Kind::Date),
-    term("maturity", "Final maturity", Kind::Date),
-    term("ranking", "Security", Kind::Choice(&["secured", "unsecured"])),
-    term("base_rate", "Base rate", Kind::Choice(&["STIBOR", "EURIBOR", "NIBOR", "CIBOR", "fixed"])),
-    term("margin", "Margin, or the fixed rate", Kind::Percent),
-    term("first_call", "First call, months after issue", Kind::Months),
-    term("call_price", "Price at the first call", Kind::Percent),
-    term("put_price", "Price after a change of control", Kind::Percent),
-    term("control_threshold", "Share that means control", Kind::Percent),
-    term("equity_claw", "Early repayment after a listing", Kind::Percent),
-    term("maintenance_leverage", "Always: net debt / EBITDA below", Kind::Levels),
-    term("maintenance_cover", "Always: interest cover above", Kind::Levels),
-    term("maintenance_equity", "Always: equity ratio above", Kind::Levels),
-    term("maintenance_cash", "Always: cash above", Kind::Levels),
-    term("incurrence_leverage", "For new debt: net debt / EBITDA below", Kind::Levels),
-    term("distribution_leverage", "For dividends: net debt / EBITDA below", Kind::Levels),
-    term("incurrence_cover", "For new debt: interest cover above", Kind::Levels),
-    term("incurrence_equity", "For new debt or dividends: equity ratio above", Kind::Levels),
-    term("exceptional_cap", "One-off costs added back, at most", Kind::Percent),
-    term("leases", "Leases in net debt", Kind::Choice(&["debt", "not debt"])),
-    term("distribution_cap", "Dividends, at most this share of net profit", Kind::Percent),
-    term("general_basket", "Any other debt, at most", Kind::Amount),
-    term("cross_default", "Unpaid other debt that is a default", Kind::Amount),
-    term("annual_report", "Annual report within", Kind::Months),
-    term("quarterly_report", "Quarterly report within", Kind::Months),
+    term("issuer", "Issuer", Kind::Name, "The full name of the company that issues the bonds, the Issuer."),
+    term("isin", "ISIN", Kind::Isin, "The ISIN of the bonds."),
+    term(
+        "currency",
+        "Currency",
+        Kind::Choice(&["SEK", "EUR", "NOK", "DKK", "USD"]),
+        "The currency of the bonds, as a code of three letters.",
+    ),
+    term(
+        "initial_amount",
+        "First issue",
+        Kind::Amount,
+        "The total nominal amount of the Initial Bonds, or of all bonds if there is only one issue.",
+    ),
+    term(
+        "maximum_amount",
+        "Largest total amount",
+        Kind::Amount,
+        "The largest total nominal amount that the bonds may reach, with all Subsequent Bonds.",
+    ),
+    term("issue_date", "First issue date", Kind::Date, "The First Issue Date."),
+    term(
+        "maturity",
+        "Final maturity",
+        Kind::Date,
+        "The Final Maturity Date, as a date or as a time after the First Issue Date.",
+    ),
+    term(
+        "ranking",
+        "Security",
+        Kind::Choice(&["secured", "unsecured"]),
+        "Are the bonds \"secured\" or \"unsecured\" obligations?",
+    ),
+    term(
+        "base_rate",
+        "Base rate",
+        Kind::Choice(&["STIBOR", "EURIBOR", "NIBOR", "CIBOR", "fixed"]),
+        "The reference rate of the interest: STIBOR, EURIBOR, NIBOR or CIBOR. Answer \"fixed\" if the interest rate is fixed.",
+    ),
+    term(
+        "margin",
+        "Margin, or the fixed rate",
+        Kind::Percent,
+        "The margin above the reference rate in per cent per year. For a fixed rate, the rate itself.",
+    ),
+    term(
+        "first_call",
+        "First call, months after issue",
+        Kind::Months,
+        "How many months after the First Issue Date is the First Call Date? Answer 0 if the issuer may redeem at any time from the start without such a date.",
+    ),
+    term(
+        "call_price",
+        "Price at the first call",
+        Kind::Percent,
+        "The price in per cent of the Nominal Amount if the issuer redeems all bonds on the First Call Date.",
+    ),
+    term(
+        "put_price",
+        "Price after a change of control",
+        Kind::Percent,
+        "The price in per cent of the Nominal Amount at which holders can sell their bonds back after a change of control.",
+    ),
+    term(
+        "control_threshold",
+        "Share that means control",
+        Kind::Percent,
+        "The share of votes or shares, in per cent, that makes a change of control.",
+    ),
+    term(
+        "equity_claw",
+        "Early repayment after a listing",
+        Kind::Percent,
+        "The share of the bonds, in per cent, that the issuer may repay with the proceeds of a stock market listing or share issue (equity claw back). Answer \"none\" if there is no such right.",
+    ),
+    term(
+        "maintenance_leverage",
+        "Always: net debt / EBITDA below",
+        Kind::Levels,
+        "Maintenance test, which the issuer must always meet: the highest ratio of net debt to EBITDA (leverage).",
+    ),
+    term(
+        "maintenance_cover",
+        "Always: interest cover above",
+        Kind::Levels,
+        "Maintenance test: the lowest interest coverage ratio.",
+    ),
+    term(
+        "maintenance_equity",
+        "Always: equity ratio above",
+        Kind::Levels,
+        "Maintenance test: the lowest equity ratio, in per cent.",
+    ),
+    term(
+        "maintenance_cash",
+        "Always: cash above",
+        Kind::Levels,
+        "Maintenance test: the lowest amount of cash or liquidity, in millions.",
+    ),
+    term(
+        "incurrence_leverage",
+        "For new debt: net debt / EBITDA below",
+        Kind::Levels,
+        "Incurrence test, for new debt: the highest ratio of net debt to EBITDA (leverage).",
+    ),
+    term(
+        "distribution_leverage",
+        "For dividends: net debt / EBITDA below",
+        Kind::Levels,
+        "Only if dividends or other restricted payments have another leverage level than new debt: that level.",
+    ),
+    term(
+        "incurrence_cover",
+        "For new debt: interest cover above",
+        Kind::Levels,
+        "Incurrence test: the lowest interest coverage ratio.",
+    ),
+    term(
+        "incurrence_equity",
+        "For new debt or dividends: equity ratio above",
+        Kind::Levels,
+        "Incurrence test: the lowest equity ratio, in per cent.",
+    ),
+    term(
+        "exceptional_cap",
+        "One-off costs added back, at most",
+        Kind::Percent,
+        "EBITDA leaves out exceptional, one-off or non-recurring costs. Up to how many per cent of EBITDA? Answer \"no limit\" if they are left out without a limit, and \"none\" if the definition of EBITDA does not mention them.",
+    ),
+    term(
+        "leases",
+        "Leases in net debt",
+        Kind::Choice(&["debt", "not debt"]),
+        "Does net debt count leases that were operating leases before IFRS 16, such as office rents? Answer \"not debt\" if the definitions leave out operating or office leases, or use the accounting rules from before 2019. Otherwise answer \"debt\".",
+    ),
+    term(
+        "distribution_cap",
+        "Dividends, at most this share of net profit",
+        Kind::Percent,
+        "The largest share of the net profit, in per cent, that may be paid as dividends or other restricted payments in a year.",
+    ),
+    term(
+        "general_basket",
+        "Any other debt, at most",
+        Kind::Amount,
+        "Permitted debt: the amount of the last, general point, for debt that no other point permits.",
+    ),
+    term(
+        "cross_default",
+        "Unpaid other debt that is a default",
+        Kind::Amount,
+        "The amount of other unpaid Financial Indebtedness below which there is no event of default (cross default or cross acceleration).",
+    ),
+    term(
+        "annual_report",
+        "Annual report within",
+        Kind::Months,
+        "How many months after the end of the financial year must the annual report be published?",
+    ),
+    term(
+        "quarterly_report",
+        "Quarterly report within",
+        Kind::Months,
+        "How many months after the end of a quarter must the interim report be published?",
+    ),
 ];
+
+impl Kind {
+    /// What a person or a model wrote, in the way that values are written here. `None` if it is no such value.
+    pub fn normal(self, text: &str, issued: Option<Date>) -> Option<String> {
+        let text = text.trim().trim_matches('"').trim();
+        let lower = text.to_lowercase();
+        if matches!(
+            lower.as_str(),
+            "" | "none" | "null" | "n/a" | "no" | "not applicable" | "not specified" | "-"
+        ) {
+            return Some(NONE.into());
+        }
+        match self {
+            Self::Name => {
+                Some(text.trim_end_matches(['.', ',']).split_whitespace().collect::<Vec<_>>().join(" "))
+            }
+            Self::Isin => {
+                text.split(|c: char| !c.is_ascii_alphanumeric()).find(|part| is_isin(part)).map(str::to_owned)
+            }
+            // "unsecured" holds "secured", so the longest fit counts.
+            Self::Choice(choices) => choices
+                .iter()
+                .filter(|choice| lower.contains(&choice.to_lowercase()))
+                .max_by_key(|choice| choice.len())
+                .map(|&choice| choice.to_owned()),
+            Self::Amount if lower.contains('%') || lower.contains("per cent") => {
+                Some(format!("{}%", short(number(text)?)))
+            }
+            Self::Amount => {
+                let currency =
+                    ["SEK", "EUR", "NOK", "DKK", "USD"].into_iter().find(|code| text.contains(code))?;
+                Some(format!("{currency} {}", short(large(text)?)))
+            }
+            Self::Date => {
+                let date = Date::read(text).or_else(|| Some(issued?.plus_months(months(text)? as i32)))?;
+                Some(date.to_string())
+            }
+            Self::Percent if lower.contains("no limit") || lower.contains("unlimited") => {
+                Some("no limit".into())
+            }
+            Self::Percent => number(text).map(short),
+            Self::Months => months(text).map(short),
+            Self::Levels => levels(text),
+        }
+    }
+}
+
+fn is_isin(text: &str) -> bool {
+    text.len() == 12
+        && text[..2].chars().all(|c| c.is_ascii_uppercase())
+        && text[2..].chars().all(|c| c.is_ascii_alphanumeric())
+        && text.ends_with(|c: char| c.is_ascii_digit())
+}
+
+/// An amount in millions, where a small number without a unit is in millions already.
+fn large(text: &str) -> Option<f64> {
+    let amount = millions(text)?;
+    Some(if amount > 0.0 && amount < 0.01 { amount * 1e6 } else { amount })
+}
+
+/// "4 months", "120 days", "5 years" and "24" in months.
+fn months(text: &str) -> Option<f64> {
+    let (count, lower) = (number(text)?, text.to_lowercase());
+    Some(if lower.contains("year") && !lower.contains("month") {
+        count * 12.0
+    } else if lower.contains("day") && !lower.contains("month") {
+        (count / 30.0).round()
+    } else {
+        count
+    })
+}
+
+/// "3.00:1, 2.75:1 after 24 months" becomes "3, 2.75 after 24m".
+fn levels(text: &str) -> Option<String> {
+    let mut parts = Vec::new();
+    // A comma may stand inside a date or a number, so only a comma before the next level ends a level.
+    let pieces = split_levels(text);
+    for (at, piece) in pieces.iter().enumerate() {
+        let (level, time) =
+            piece.split_once(" after ").map_or((piece.as_str(), None), |(level, time)| (level, Some(time)));
+        let level =
+            if level.contains("SEK") || level.contains("EUR") { large(level)? } else { number(level)? };
+        match time {
+            None if at == 0 => parts.push(short(level)),
+            None => return None,
+            Some(time) => {
+                let time = Date::read(time.trim()).map(|date| date.to_string());
+                let time =
+                    time.or_else(|| Some(format!("{}m", short(months(piece.split_once(" after ")?.1)?))))?;
+                parts.push(format!("{} after {time}", short(level)));
+            }
+        }
+    }
+    (!parts.is_empty()).then(|| parts.join(", "))
+}
+
+fn split_levels(text: &str) -> Vec<String> {
+    let mut pieces: Vec<String> = Vec::new();
+    for piece in text.split([',', ';']).map(str::trim).filter(|piece| !piece.is_empty()) {
+        match pieces.last_mut() {
+            Some(last) if !piece.contains(" after ") => *last = format!("{last},{piece}"),
+            _ => pieces.push(piece.to_owned()),
+        }
+    }
+    pieces
+}
 
 /// A value and the words that it was read from.
 #[derive(Debug, Clone, PartialEq)]
@@ -242,6 +489,32 @@ mod tests {
         ] {
             assert_eq!(millions(text), Some(value), "{text}");
         }
+    }
+
+    #[test]
+    fn values_have_one_form() {
+        let issued = Some(Date(2025, 6, 18));
+        for (key, text, value) in [
+            ("ranking", "senior unsecured", "unsecured"),
+            ("leases", "Not debt", "not debt"),
+            ("initial_amount", "SEK 1,250,000,000", "SEK 1250"),
+            ("cross_default", "EUR 2.5 million", "EUR 2.5"),
+            ("general_basket", "1.75 per cent. of total assets", "1.75%"),
+            ("maturity", "five (5) years after the First Issue Date", "2030-06-18"),
+            ("margin", "8.50 per cent.", "8.5"),
+            ("annual_report", "120 days", "4"),
+            (
+                "incurrence_leverage",
+                "3.00:1, 2.75:1 after 24 months, 2.50:1 after 36 months",
+                "3, 2.75 after 24m, 2.5 after 36m",
+            ),
+            ("maintenance_leverage", "8.00x; 5.50x after June 30, 2027", "8, 5.5 after 2027-06-30"),
+            ("maintenance_cash", "SEK 100,000,000", "100"),
+            ("equity_claw", "None", "none"),
+        ] {
+            assert_eq!(find(key).unwrap().kind.normal(text, issued).as_deref(), Some(value), "{key}: {text}");
+        }
+        assert_eq!(Kind::Isin.normal("the ISIN of the bonds", None), None);
     }
 
     #[test]

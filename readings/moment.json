@@ -1,0 +1,130 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 21,
+      "quote": "but in any event within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 7,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "100",
+      "page": 19,
+      "quote": "Issuer may redeem all, but not only some, of the Notes on any CSD Business Day before the Maturity Date at a price equal to 100 per cent"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 3,
+      "quote": "more than 50 per cent."
+    },
+    "cross_default": {
+      "value": "SEK 5",
+      "page": 27,
+      "quote": "due and payable without such prior written request). 15.3 Payment Cross Default and Cross-Acceleration Any Financial Indebtedness of a Group Company is not paid when due as extended by any originally applicable grace period or is declared to be due and payable prior to its specified maturity as a re …"
+    },
+    "currency": {
+      "value": "none"
+    },
+    "distribution_cap": {
+      "value": "none"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "10",
+      "page": 4,
+      "quote": "(c) excluding any items (positive or negative) of a one off, non-recurring, non-operational, extraordinary, unusual or exceptional nature (including, without limitation, restructuring expenditures), provided that such items in no event shall exceed an aggregate amount of the higher of (i) SEK 5,000, …"
+    },
+    "first_call": {
+      "value": "12",
+      "page": 6,
+      "quote": "means the date falling twelve (12) months after"
+    },
+    "general_basket": {
+      "value": "SEK 2",
+      "page": 10,
+      "quote": "not permitted by the preceding paragraphs and the outstanding amount of which does not exceed SEK 2,000,000"
+    },
+    "incurrence_cover": {
+      "value": "2",
+      "page": 22,
+      "quote": "2.00:1.00"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "3",
+      "page": 22,
+      "quote": "3.00:1.00"
+    },
+    "initial_amount": {
+      "value": "none"
+    },
+    "isin": {
+      "value": "SE0010985978",
+      "page": 1,
+      "quote": "ISIN: SE0010985978"
+    },
+    "issue_date": {
+      "value": "2018-03-27",
+      "page": 6,
+      "quote": "27 March 2018"
+    },
+    "issuer": {
+      "value": "Moment Group AB (publ)",
+      "page": 7,
+      "quote": "means Moment Group AB (publ)"
+    },
+    "leases": {
+      "value": "debt",
+      "page": 5,
+      "quote": "“Finance Lease” means any finance leases, to the extent the arrangement is or would have been treated as a finance or a capital lease in accordance with IFRS (a lease which in the accounts of the Group is treated as an asset and a corresponding liability), and for the avoidance of doubt, any leases …"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "6.75",
+      "page": 7,
+      "quote": "6.75 per cent."
+    },
+    "maturity": {
+      "value": "none"
+    },
+    "maximum_amount": {
+      "value": "none"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 20,
+      "quote": "right to request that all, or only some, of its Notes be repurchased at a price per Note equal to one hundred and one (101) per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 21,
+      "quote": "but in any event within two (2) months after the end of each quarter"
+    },
+    "ranking": {
+      "value": "secured",
+      "page": 14,
+      "quote": "constitute direct, unconditional, unsubordinated and secured"
+    }
+  }
+}

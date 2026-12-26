@@ -1,0 +1,138 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 71,
+      "quote": "four months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 44,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "102.75",
+      "page": 67,
+      "quote": "on or after the First Call Date, to, but not including, the date falling 30 months after the First Issue Date, at an amount per Bond equal to 102.75 per cent."
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 45,
+      "quote": "more than 50 per cent."
+    },
+    "cross_default": {
+      "value": "SEK 15",
+      "page": 80,
+      "quote": "default and Cross-acceleration Any Financial Indebtedness of a Material Group Company or of the Parent is: (a) not paid when due nor within any originally applicable grace period or is declared to be or otherwise becomes due and payable prior to its specified maturity as a result of an event of defa …"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 61,
+      "quote": "SEK 1,700,000,000"
+    },
+    "distribution_cap": {
+      "value": "50",
+      "page": 54,
+      "quote": "50 per cent. of previous financial year's net profit"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "10",
+      "page": 46,
+      "quote": "(c) excluding any items (positive or negative) of a one off, non-recurring, non- operational, extraordinary, unusual or exceptional nature (including, without limitation, restructuring expenditures) not exceeding 10 per cent. of EBITDA for any Reference Period;"
+    },
+    "first_call": {
+      "value": "24",
+      "page": 49,
+      "quote": "24 months after"
+    },
+    "general_basket": {
+      "value": "SEK 60",
+      "page": 53,
+      "quote": "not otherwise permitted by the preceding paragraphs, the aggregate outstanding principal amount of which does not exceed the higher of (i) SEK 60,000,000"
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "2.5",
+      "page": 73,
+      "quote": "2.50:1"
+    },
+    "initial_amount": {
+      "value": "SEK 1700",
+      "page": 61,
+      "quote": "nominal amount of the Initial Bonds is SEK 1,700,000,000"
+    },
+    "isin": {
+      "value": "SE0022421756",
+      "page": 61,
+      "quote": "ISIN of the Bonds is SE0022421756"
+    },
+    "issue_date": {
+      "value": "2024-07-11",
+      "page": 49,
+      "quote": "11 July 2024"
+    },
+    "issuer": {
+      "value": "Neo BidCo AB (publ)",
+      "page": 50,
+      "quote": "means Neo BidCo AB (publ)"
+    },
+    "leases": {
+      "value": "debt",
+      "page": 47,
+      "quote": "\"Finance Lease\" means any lease or hire purchase contract, a liability under which would, in accordance with the accounting principles applicable from time to time, be treated as a balance sheet liability (however excluding leases related to any agreement under which any Group Company leases office …"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "5.5",
+      "page": 49,
+      "quote": "5.50 per cent."
+    },
+    "maturity": {
+      "value": "2028-07-11",
+      "page": 47,
+      "quote": "11 July 2028"
+    },
+    "maximum_amount": {
+      "value": "SEK 3000",
+      "page": 61,
+      "quote": "Nominal Amount. The maximum total nominal amount of the Bonds (the Initial Bonds and all Subsequent Bonds) may not exceed SEK 3,000,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 69,
+      "quote": "right to request that all, or some only, of its Bonds be repurchased at a price per Bond equal to 101 per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 71,
+      "quote": "two months after the end of each quarter"
+    },
+    "ranking": {
+      "value": "secured",
+      "page": 61,
+      "quote": "constitute direct, unconditional, unsubordinated and secured"
+    }
+  }
+}

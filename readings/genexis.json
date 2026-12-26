@@ -1,0 +1,140 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 66,
+      "quote": "and thereafter within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "EURIBOR",
+      "page": 42,
+      "quote": "EURIBOR"
+    },
+    "call_price": {
+      "value": "103.75",
+      "page": 64,
+      "quote": "on or after the First Call Date to, but not including, the date falling thirty (30) months after the First Issue Date, at an amount per Bond equal to the sum of (i) 103.75 per cent."
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 43,
+      "quote": "more than fifty (50) per cent."
+    },
+    "cross_default": {
+      "value": "EUR 1",
+      "page": 74,
+      "quote": "payable without such prior written request). 14.3 Cross payment default and Cross-acceleration Any Financial Indebtedness of a Group Company is: 71 (a) not paid when due as extended by any originally applicable grace period (if there is one); or (b) declared to be due and payable prior to its specif …"
+    },
+    "currency": {
+      "value": "EUR",
+      "page": 57,
+      "quote": "EUR 55,000,000"
+    },
+    "distribution_cap": {
+      "value": "50",
+      "page": 70,
+      "quote": "does not exceed fifty (50) per cent. of the Group’s consolidated net profit"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "30",
+      "page": 65,
+      "quote": "Equity Claw Back (a) The Issuer may on one occasion, in connection with an Equity Listing Event, redeem up to thirty (30) per cent."
+    },
+    "exceptional_cap": {
+      "value": "10",
+      "page": 44,
+      "quote": "(c) before taking into account any extraordinary items and restructuring costs which are not in line with the ordinary course of business of the Group (“Exceptional Items”) in an aggregate amount not exceeding ten (10) per cent. of EBITDA for the relevant Reference Period when aggregated with any ad …"
+    },
+    "first_call": {
+      "value": "24",
+      "page": 46,
+      "quote": "means the date falling twenty-four (24) months after"
+    },
+    "general_basket": {
+      "value": "EUR 1.5",
+      "page": 51,
+      "quote": "not otherwise permitted under (a) to (r) above in the aggregate total amount which does not exceed the higher of EUR 1,500,000"
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "4.5, 4 after 24m, 3 after 36m",
+      "page": 68,
+      "quote": "4.50:1 for the period up to, and including, the date falling twenty four (24) months after the First Issue Date; (ii) 4.00:1 for the period from, but excluding, the date falling twenty four (24) months after the First Issue Date up to, and including, the date falling thirty six (36) months after the …"
+    },
+    "initial_amount": {
+      "value": "EUR 55",
+      "page": 57,
+      "quote": "nominal amount of the Initial Bonds is EUR 55,000,000"
+    },
+    "isin": {
+      "value": "SE0018040891",
+      "page": 57,
+      "quote": "ISIN of the Bonds is SE0018040891"
+    },
+    "issue_date": {
+      "value": "2022-09-06",
+      "page": 46,
+      "quote": "6 September 2022"
+    },
+    "issuer": {
+      "value": "GC 100876 BidCo AB (publ)",
+      "page": 48,
+      "quote": "means GC 100876 BidCo AB (publ)"
+    },
+    "leases": {
+      "value": "debt",
+      "page": 46,
+      "quote": "applicable on the First Issue Date"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "7.5",
+      "page": 48,
+      "quote": "7.50 per cent."
+    },
+    "maturity": {
+      "value": "2026-09-06",
+      "page": 45,
+      "quote": "6 September 2026"
+    },
+    "maximum_amount": {
+      "value": "EUR 100",
+      "page": 57,
+      "quote": "Nominal Amount. The maximum total nominal amount of the Bonds (the Initial Bonds and all Subsequent Bonds) may not exceed EUR 100,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 65,
+      "quote": "right to request that all, or some only, of its Bonds be repurchased at a price per Bond equal to 101 per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 66,
+      "quote": "but in any event within two (2) months after the end of each quarter"
+    },
+    "ranking": {
+      "value": "secured",
+      "page": 58,
+      "quote": "constitute direct, general, unconditional, unsubordinated and secured"
+    }
+  }
+}

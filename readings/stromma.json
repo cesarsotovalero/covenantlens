@@ -1,0 +1,124 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 24,
+      "quote": "on its website not later than four (4) months after the expiry of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 9,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "103.085",
+      "page": 5,
+      "quote": "one hundred and three point zero eighty-five (103.085) per cent. of the Nominal Amount if the call option is exercised on or after the First Call Date"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 5,
+      "quote": "more than fifty (50.00) per cent."
+    },
+    "cross_default": {
+      "value": "none"
+    },
+    "currency": {
+      "value": "none"
+    },
+    "distribution_cap": {
+      "value": "50",
+      "page": 22,
+      "quote": "does not exceed fifty (50.00) per cent. of the Group’s consolidated net profit"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "no limit",
+      "page": 6,
+      "quote": "(c) before taking into account any exceptional items (including any earn out payments under the share purchase agreement relating to the Investment and any Transaction Costs) which are not in line with the ordinary course of business;"
+    },
+    "first_call": {
+      "value": "30",
+      "page": 8,
+      "quote": "means the date falling thirty (30) months after"
+    },
+    "general_basket": {
+      "value": "none"
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "none"
+    },
+    "initial_amount": {
+      "value": "none"
+    },
+    "isin": {
+      "value": "SE0008322333",
+      "page": 16,
+      "quote": "ISIN for the Bonds is SE0008322333"
+    },
+    "issue_date": {
+      "value": "2016-05-27",
+      "page": 9,
+      "quote": "27 May 2016"
+    },
+    "issuer": {
+      "value": "Strömma Turism & Sjöfart AB (publ)",
+      "page": 9,
+      "quote": "means Strömma Turism & Sjöfart AB (publ)"
+    },
+    "leases": {
+      "value": "none"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "5.9",
+      "page": 9,
+      "quote": "590 basis points"
+    },
+    "maturity": {
+      "value": "2021-05-27",
+      "page": 7,
+      "quote": "27 May 2021"
+    },
+    "maximum_amount": {
+      "value": "none"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 21,
+      "quote": "right to request that all, but not only some, of its Bonds are repurchased (whereby the Issuer shall have the obligation to repurchase such Bonds) at a price per Bond equal to one hundred and one (101.00) per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 24,
+      "quote": "on its website not later than two (2) months after the expiry of each relevant interim period"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 17,
+      "quote": "constitute direct, general, unconditional, unsubordinated and unsecured"
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 56,
+      "quote": "but in any event within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 39,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "101",
+      "page": 54,
+      "quote": "Issuer may redeem all, but not some only, of the Bonds in full: (a) provided that a Substantial Repurchase Event has occurred, on any Business Day falling on or after the First Issue Date up to (but excluding) the Final Redemption Date, at a price per Bond equal to 101.00 per cent."
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 40,
+      "quote": "hold more than fifty (50.00) per cent."
+    },
+    "cross_default": {
+      "value": "SEK 25",
+      "page": 65,
+      "quote": "default and cross acceleration (a) Any Financial Indebtedness of a Material Group Company is not paid when due as extended by any originally applicable grace period. (b) Any Financial Indebtedness of a Material Group Company is declared to be due and payable prior to its specified maturity as a resu …"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 50,
+      "quote": "SEK 400,000,000"
+    },
+    "distribution_cap": {
+      "value": "50",
+      "page": 61,
+      "quote": "does not exceed fifty (50.00) per cent. of the Group’s net profit"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "10",
+      "page": 40,
+      "quote": "before taking into account any exceptional, one-off, non-recurring or extraordinary items (including, but not limited to, rental reliefs granted due to COVID-19) which are not in line with the ordinary course of business of the Group, in an aggregate amount not exceeding ten (10.00) per cent. of Con …"
+    },
+    "first_call": {
+      "value": "0",
+      "page": 54,
+      "quote": "Issuer may redeem all, but not some only, of the Bonds in full: (a) provided that a Substantial Repurchase Event has occurred, on any Business Day"
+    },
+    "general_basket": {
+      "value": "50%",
+      "page": 73,
+      "quote": "not covered by Clause 16.4.2 shall require the consent of Bondholders representing more than fifty (50) per cent."
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "30",
+      "page": 59,
+      "quote": "30.00 per cent."
+    },
+    "incurrence_leverage": {
+      "value": "none"
+    },
+    "initial_amount": {
+      "value": "SEK 400",
+      "page": 50,
+      "quote": "nominal amount of the Initial Bonds is SEK 400,000,000"
+    },
+    "isin": {
+      "value": "SE0020354470",
+      "page": 50,
+      "quote": "ISIN for the Bonds is SE0020354470"
+    },
+    "issue_date": {
+      "value": "2024-02-20",
+      "page": 43,
+      "quote": "20 February 2024"
+    },
+    "issuer": {
+      "value": "Arwidsro Fastighets AB (publ)",
+      "page": 44,
+      "quote": "means Arwidsro Fastighets AB (publ)"
+    },
+    "leases": {
+      "value": "debt",
+      "page": 42,
+      "quote": "“Financial Indebtedness” means any indebtedness in respect of: monies borrowed or raised, including under any bank financing or Market Loans; the amount of any liability in respect of any lease or hire purchase contract, a liability under which would, in accordance with the Accounting Principles, be …"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "1.5",
+      "page": 58,
+      "quote": "1.50:1"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "4.75",
+      "page": 44,
+      "quote": "4.75 per cent."
+    },
+    "maturity": {
+      "value": "2027-02-20",
+      "page": 41,
+      "quote": "20 February 2027"
+    },
+    "maximum_amount": {
+      "value": "SEK 600",
+      "page": 50,
+      "quote": "Subsequent Bond Issue(s) and the Initial Bond Issue equals SEK 600,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 55,
+      "quote": "right to request that all, or only some, of its Bonds are repurchased (whereby the Issuer shall have the obligation to repurchase such Bonds) at a price per Bond equal to 101.00 per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 56,
+      "quote": "but in any event within two (2) months after the end of each quarter"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 49,
+      "quote": "constitute direct, general, unconditional, unsubordinated and unsecured"
+    }
+  }
+}

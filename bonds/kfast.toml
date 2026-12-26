@@ -1,5 +1,6 @@
 url = "https://mb.cision.com/Public/18395/4255297/bf02a2280bda66b5.pdf"
 sha256 = "22ace754565657d70d8ecd2963804e1fd5fee907a6a1228aec45d52b7ab1e6f3"
+kept_aside = true
 
 [terms]
 issuer = "K-Fast Holding AB (publ)"

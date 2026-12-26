@@ -1,5 +1,6 @@
 url = "https://www.nobina.com/siteassets/financials/bond/nobina---amended-and-restated-terms-and-conditions-for-bonds-2019_2024.pdf"
 sha256 = "e130d22620da6d053ddf9014facf7dcb6204f7ce18d9308a7ab933b3dbb09a2c"
+kept_aside = true
 
 [terms]
 issuer = "Nobina AB (publ)"

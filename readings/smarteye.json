@@ -1,0 +1,134 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 25,
+      "quote": "but no later than four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 5,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "101.75",
+      "page": 6,
+      "quote": "101.75 per cent. of the Nominal Amount if the Bonds are redeemed on or after the First Call Date"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 6,
+      "quote": "more than fifty (50) per cent."
+    },
+    "cross_default": {
+      "value": "SEK 10",
+      "page": 32,
+      "quote": "default and cross-acceleration Any Financial Indebtedness of a Group Company is: (a) not paid when due as extended by any originally applicable grace period (if there is one); or (b) is declared to be due and payable prior to its specified maturity as a result of an event of default (however describ …"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 16,
+      "quote": "SEK 300,000,000"
+    },
+    "distribution_cap": {
+      "value": "none"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "10",
+      "page": 7,
+      "quote": "(c) before taking into account any extraordinary items which are not in line with the ordinary course of business provided that such items are not in excess of an amount equal to ten (10) per cent. of EBITDA for any Reference Period;"
+    },
+    "first_call": {
+      "value": "24",
+      "page": 9,
+      "quote": "means the date falling twenty-four (24) months after"
+    },
+    "general_basket": {
+      "value": "SEK 25",
+      "page": 12,
+      "quote": "not otherwise permitted under paragraphs (a)-(s) above provided that the aggregate outstanding amount of such Financial Indebtedness does not exceed, at any time, SEK 25,000,000"
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "3",
+      "page": 27,
+      "quote": "3.0x"
+    },
+    "initial_amount": {
+      "value": "SEK 300",
+      "page": 16,
+      "quote": "Nominal Amount of the Initial Bonds is SEK 300,000,000"
+    },
+    "isin": {
+      "value": "SE0027077504",
+      "page": 16,
+      "quote": "ISIN of the Bonds is SE0027077504"
+    },
+    "issue_date": {
+      "value": "2025-12-18",
+      "page": 9,
+      "quote": "18 December 2025"
+    },
+    "issuer": {
+      "value": "Smart Eye Aktiebolag (publ)",
+      "page": 9,
+      "quote": "means Smart Eye Aktiebolag (publ)"
+    },
+    "leases": {
+      "value": "not debt",
+      "page": 8,
+      "quote": "ce leases due to any subsequent change in the Accounting Principles (noting in particular that the Issuer applies GAAP (excluding IFRS 16) as of the First Issue Date and will, subsequent to the lis"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "none"
+    },
+    "maturity": {
+      "value": "2028-12-18",
+      "page": 8,
+      "quote": "18 December 2028"
+    },
+    "maximum_amount": {
+      "value": "SEK 600",
+      "page": 16,
+      "quote": "Nominal Amount. The maximum total nominal amount of the Bonds (the Initial Bonds and all Subsequent Bonds) may not exceed SEK 600,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 24,
+      "quote": "right to request that all, or some only, of its Bonds be repurchased at a price per Bond equal to 101 per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 25,
+      "quote": "but no later than two (2) months after the end of each quarter"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 16,
+      "quote": "constitute direct, general, unconditional, unsubordinated and unsecured"
+    }
+  }
+}

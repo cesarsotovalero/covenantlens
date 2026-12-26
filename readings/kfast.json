@@ -1,0 +1,136 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 52,
+      "quote": "four months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 37,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "103",
+      "page": 50,
+      "quote": "from and including the First Call Date to, but excluding, the date falling 24 months after the First Issue Date at an amount per Bond equal to 103 per cent."
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 38,
+      "quote": "more than 50 per cent."
+    },
+    "cross_default": {
+      "value": "SEK 25",
+      "page": 58,
+      "quote": "default and cross-acceleration Any Financial Indebtedness of a Group Company is: (a) not paid when due as extended by any originally applicable grace period (if there is one); or (b) declared to be due and payable prior to its specified maturity as a result of an event of default (however described) …"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 45,
+      "quote": "SEK 500,000,000"
+    },
+    "distribution_cap": {
+      "value": "50",
+      "page": 56,
+      "quote": "50 per cent. of the Group's consolidated net profit"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "none"
+    },
+    "first_call": {
+      "value": "18",
+      "page": 39,
+      "quote": "18 months after"
+    },
+    "general_basket": {
+      "value": "50%",
+      "page": 62,
+      "quote": "not covered by Clause 15(f) shall require the consent of Bondholders representing more than 50 per cent."
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "30",
+      "page": 54,
+      "quote": "30 per cent."
+    },
+    "incurrence_leverage": {
+      "value": "none"
+    },
+    "initial_amount": {
+      "value": "SEK 500",
+      "page": 45,
+      "quote": "nominal amount of the Initial Bonds is SEK 500,000,000"
+    },
+    "isin": {
+      "value": "SE0017105505",
+      "page": 45,
+      "quote": "ISIN of the Bonds is SE0017105505"
+    },
+    "issue_date": {
+      "value": "2025-07-03",
+      "page": 40,
+      "quote": "3 July 2025"
+    },
+    "issuer": {
+      "value": "K-Fast Holding AB (publ)",
+      "page": 41,
+      "quote": "means K-Fast Holding AB (publ)"
+    },
+    "leases": {
+      "value": "none"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "1.25",
+      "page": 54,
+      "quote": "1.25:1"
+    },
+    "maintenance_equity": {
+      "value": "25",
+      "page": 54,
+      "quote": "25 per cent."
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "6",
+      "page": 40,
+      "quote": "6.00 per cent."
+    },
+    "maturity": {
+      "value": "2028-07-03",
+      "page": 39,
+      "quote": "3 July 2028"
+    },
+    "maximum_amount": {
+      "value": "SEK 1000",
+      "page": 45,
+      "quote": "Nominal Amount. The maximum Total Nominal Amount of the Bonds (the Initial Bonds and all Subsequent Bonds) may not exceed SEK 1,000,000,000"
+    },
+    "put_price": {
+      "value": "none"
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 52,
+      "quote": "two months after the end of each quarter"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 45,
+      "quote": "constitute direct, general, unconditional, unsubordinated and unsecured"
+    }
+  }
+}

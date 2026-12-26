@@ -1,0 +1,140 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 22,
+      "quote": "but in any event within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 9,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "101.375",
+      "page": 20,
+      "quote": "from and including the First Call Date to, but excluding, the first Business Day falling thirty (30) months after the First Issue Date at an amount per Bond equal to 101.375 per cent."
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 5,
+      "quote": "more than fifty (50) per cent."
+    },
+    "cross_default": {
+      "value": "SEK 50",
+      "page": 27,
+      "quote": "payable without such notice being given). (c) Cross payment default and cross acceleration Any Financial Indebtedness of a Group Company is not paid when due nor within any originally applicable grace period, or is declared to be or otherwise becomes due and payable prior to its specified maturity a …"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 16,
+      "quote": "SEK 1,500,000,000"
+    },
+    "distribution_cap": {
+      "value": "50",
+      "page": 24,
+      "quote": "50 per cent. of the Group’s consolidated net profit"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "no limit",
+      "page": 6,
+      "quote": "(e) before taking into account any Exceptional Items;"
+    },
+    "first_call": {
+      "value": "24",
+      "page": 8,
+      "quote": "means the date falling twenty-four (24) months after"
+    },
+    "general_basket": {
+      "value": "SEK 50",
+      "page": 12,
+      "quote": "not permitted by items (a) to (q) above, in an aggregate amount not at any time exceeding SEK 50,000,000"
+    },
+    "incurrence_cover": {
+      "value": "2.75",
+      "page": 8,
+      "quote": "2.75:1"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "3",
+      "page": 8,
+      "quote": "3.00:1"
+    },
+    "initial_amount": {
+      "value": "SEK 1500",
+      "page": 16,
+      "quote": "Nominal Amount of the Initial Bonds as at the First Issue Date is SEK 1,500,000,000"
+    },
+    "isin": {
+      "value": "SE0015961065",
+      "page": 1,
+      "quote": "ISIN: SE0015961065"
+    },
+    "issue_date": {
+      "value": "2021-05-19",
+      "page": 8,
+      "quote": "19 May 2021"
+    },
+    "issuer": {
+      "value": "Stillfront Group AB (publ)",
+      "page": 9,
+      "quote": "means Stillfront Group AB (publ)"
+    },
+    "leases": {
+      "value": "not debt",
+      "page": 10,
+      "quote": "excluding any interest bearing Financial Indebtedness borrowed from any Group Company and Financial Indebtedness related to any agreements under which a Group Company leases office space (kontorshyresavtal) or other premises or sites"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "2.75",
+      "page": 9,
+      "quote": "2.75 per cent."
+    },
+    "maturity": {
+      "value": "2025-05-19",
+      "page": 7,
+      "quote": "19 May 2025"
+    },
+    "maximum_amount": {
+      "value": "SEK 2000",
+      "page": 16,
+      "quote": "Nominal Amount. The maximum Total Nominal Amount of the Bonds (the Initial Bonds and all Subsequent Bonds) may not exceed SEK 2,000,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 21,
+      "quote": "right to request that all, or some only, of its Bonds be repurchased (whereby the Issuer shall have the obligation to repurchase such Bonds) at a price per Bond equal to one hundred and one (101) per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 22,
+      "quote": "but in any event within two (2) months after the end of each relevant interim period"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 16,
+      "quote": "constitute direct, general, unconditional, unsubordinated and unsecured"
+    }
+  }
+}

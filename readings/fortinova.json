@@ -1,0 +1,136 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 21,
+      "quote": "but in any event within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 6,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "100.9",
+      "page": 7,
+      "quote": "100.90 per cent. of the Nominal Amount if the call option is exercised on or after the First Call Date"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 7,
+      "quote": "more than fifty (50.00) per cent."
+    },
+    "cross_default": {
+      "value": "SEK 25",
+      "page": 31,
+      "quote": "Default under any circumstance. 15.4 Cross payment default and cross acceleration (a) Any Financial Indebtedness of a Group Company is not paid when due as extended by any originally applicable grace period, or is declared to be due and payable prior to its specified maturity as a result of an event …"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 15,
+      "quote": "SEK 200,000,000"
+    },
+    "distribution_cap": {
+      "value": "50",
+      "page": 26,
+      "quote": "fifty (50.00) per cent. of the consolidated net profit"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "none"
+    },
+    "first_call": {
+      "value": "24",
+      "page": 9,
+      "quote": "means the date falling twenty-four (24) months after"
+    },
+    "general_basket": {
+      "value": "50%",
+      "page": 38,
+      "quote": "not covered by Clause 16.4.3 shall require the consent of Bondholders representing more than fifty (50.00) per cent."
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "none"
+    },
+    "initial_amount": {
+      "value": "SEK 200",
+      "page": 15,
+      "quote": "nominal amount of the Initial Bonds is SEK 200,000,000"
+    },
+    "isin": {
+      "value": "SE0030361457",
+      "page": 15,
+      "quote": "ISIN for the Bonds is SE0030361457"
+    },
+    "issue_date": {
+      "value": "2026-09-28",
+      "page": 9,
+      "quote": "28 September 2026"
+    },
+    "issuer": {
+      "value": "Fortinova Fastigheter AB (publ)",
+      "page": 10,
+      "quote": "means Fortinova Fastigheter AB (publ)"
+    },
+    "leases": {
+      "value": "debt",
+      "page": 8,
+      "quote": "applicable on the First Issue Date"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "1.35",
+      "page": 25,
+      "quote": "1.35:1.00"
+    },
+    "maintenance_equity": {
+      "value": "25",
+      "page": 25,
+      "quote": "25 per cent."
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "3",
+      "page": 10,
+      "quote": "300 basis points"
+    },
+    "maturity": {
+      "value": "2029-12-28",
+      "page": 8,
+      "quote": "28 December 2029"
+    },
+    "maximum_amount": {
+      "value": "none"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 20,
+      "quote": "right to request that all or only some of its Bonds are repurchased (whereby the Issuer shall have the obligation to repurchase such Bonds) at a price per Bond equal to one hundred and one (101.00) per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 22,
+      "quote": "two months after the end of each quarter"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 14,
+      "quote": "constitute direct, general, unconditional, unsubordinated and unsecured"
+    }
+  }
+}

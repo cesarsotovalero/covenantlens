@@ -1,0 +1,144 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 85,
+      "quote": "but in any event within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 62,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "103.5",
+      "page": 63,
+      "quote": "103.50 per cent. of the Nominal Amount if the call option is exercised on or after the First Call Date"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 63,
+      "quote": "more than fifty (50.00) per cent."
+    },
+    "cross_default": {
+      "value": "SEK 25",
+      "page": 96,
+      "quote": "due and payable prior to its specified maturity as a result of an event of default (however described). (b) Any commitment for any Financial Indebtedness of any Material Group Company is cancelled or suspended by a creditor of any Group Company as a result of an event of default (however described). …"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 76,
+      "quote": "SEK 1,250,000,000"
+    },
+    "distribution_cap": {
+      "value": "50",
+      "page": 89,
+      "quote": "does not exceed fifty (50.00) per cent. of the Group’s consolidated net profit"
+    },
+    "distribution_leverage": {
+      "value": "3.5",
+      "page": 87,
+      "quote": "3.50:1.00"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "10",
+      "page": 64,
+      "quote": "(c) before taking into account any extraordinary items and any non-recurring items which are not in line with the ordinary course of business of the Group (“Exceptional Items”), in an aggregate amount not exceeding ten (10.00) per cent. of Consolidated EBITDA for the relevant Reference Period (prior …"
+    },
+    "first_call": {
+      "value": "18",
+      "page": 67,
+      "quote": "means the date falling eighteen (18) months after"
+    },
+    "general_basket": {
+      "value": "SEK 25",
+      "page": 71,
+      "quote": "not otherwise permitted by paragraphs (a) to (r) above, in an aggregate amount at any time not exceeding SEK 25,000,000"
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "3",
+      "page": 87,
+      "quote": "3.00:1.00"
+    },
+    "initial_amount": {
+      "value": "SEK 1250",
+      "page": 76,
+      "quote": "nominal amount of the Initial Bonds is SEK 1,250,000,000"
+    },
+    "isin": {
+      "value": "SE0022240529",
+      "page": 77,
+      "quote": "ISIN for the Bonds is SE0022240529"
+    },
+    "issue_date": {
+      "value": "2024-09-23",
+      "page": 67,
+      "quote": "23 September 2024"
+    },
+    "issuer": {
+      "value": "Novedo Holding AB (publ)",
+      "page": 68,
+      "quote": "means Novedo Holding AB (publ)"
+    },
+    "leases": {
+      "value": "debt",
+      "page": 66,
+      "quote": "“Finance Lease” means any lease or hire purchase contract, a liability under which would, in accordance with the Accounting Principles, be treated as a balance sheet liability."
+    },
+    "maintenance_cash": {
+      "value": "150",
+      "page": 86,
+      "quote": "SEK 150,000,000"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "4.5",
+      "page": 86,
+      "quote": "4.50:1.00"
+    },
+    "margin": {
+      "value": "7",
+      "page": 68,
+      "quote": "700 basis points"
+    },
+    "maturity": {
+      "value": "2027-09-23",
+      "page": 66,
+      "quote": "23 September 2027"
+    },
+    "maximum_amount": {
+      "value": "SEK 2000",
+      "page": 77,
+      "quote": "Subsequent Bond Issue(s) and the Initial Bond Issue equals SEK 2,000,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 83,
+      "quote": "right to request that all, or only some, of its Bonds are repurchased (whereby the Issuer shall have the obligation to repurchase such Bonds) at a price per Bond equal to one hundred and one (101.00) per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 85,
+      "quote": "but in any event within two (2) months after the end of each quarter"
+    },
+    "ranking": {
+      "value": "secured",
+      "page": 76,
+      "quote": "constitute direct, general, unconditional, unsubordinated and secured"
+    }
+  }
+}

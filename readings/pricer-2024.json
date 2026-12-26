@@ -1,0 +1,138 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 25,
+      "quote": "but in any event within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 6,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "102",
+      "page": 23,
+      "quote": "from (and including) the First Call Date to (but excluding) the first Business Day falling twenty-four (24) months after the First Issue Date, at an amount per Bond equal to 102.00 per cent."
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 7,
+      "quote": "more than fifty (50) per cent."
+    },
+    "cross_default": {
+      "value": "SEK 25",
+      "page": 32,
+      "quote": "default Any Financial Indebtedness of a Group Company is not paid when due nor within any originally applicable grace period, or is declared to be or otherwise becomes due and payable prior to its specified maturity as a result of an event of default (however described), provided that no Event of De …"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 17,
+      "quote": "SEK 300,000,000"
+    },
+    "distribution_cap": {
+      "value": "50",
+      "page": 30,
+      "quote": "50.00 per cent of the Group’s consolidated net profit"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "10",
+      "page": 8,
+      "quote": "(c) before taking into account extraordinary items and non-recurring items which are not in line with the ordinary course of business in an aggregate amount not exceeding ten (10) per cent. of EBITDA for the relevant Reference Period (prior to any adjustments for any such items as described in this …"
+    },
+    "first_call": {
+      "value": "18",
+      "page": 10,
+      "quote": "means the date falling eighteen (18) months after"
+    },
+    "general_basket": {
+      "value": "SEK 25",
+      "page": 13,
+      "quote": "not permitted by the preceding paragraphs and the outstanding principal amount of which does not exceed SEK 25,000,000"
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "3.5",
+      "page": 27,
+      "quote": "3.50x"
+    },
+    "initial_amount": {
+      "value": "SEK 300",
+      "page": 17,
+      "quote": "Nominal Amount of the Bonds as at the First Issue Date is SEK 300,000,000"
+    },
+    "isin": {
+      "value": "SE0023467824",
+      "page": 18,
+      "quote": "ISIN of the Bonds is SE0023467824"
+    },
+    "issue_date": {
+      "value": "2024-12-17",
+      "page": 10,
+      "quote": "17 December 2024"
+    },
+    "issuer": {
+      "value": "Pricer AB (publ)",
+      "page": 11,
+      "quote": "means Pricer AB (publ)"
+    },
+    "leases": {
+      "value": "not debt",
+      "page": 9,
+      "quote": "ould have been treated as a finance or a capital lease in accordance with the Accounting Principles applicable prior to 1 January 2019, and for the avoidance of doubt, any leases treated as oper"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "4",
+      "page": 11,
+      "quote": "4.00 per cent."
+    },
+    "maturity": {
+      "value": "2027-12-17",
+      "page": 9,
+      "quote": "“Final Maturity Date” means the date falling three (3) years after the First Issue Date."
+    },
+    "maximum_amount": {
+      "value": "SEK 500",
+      "page": 18,
+      "quote": "Nominal Amount. The maximum Total Nominal Amount of the Bonds (the Initial Bonds and all Subsequent Bonds) may not exceed SEK 500,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 24,
+      "quote": "right to request that all, or some only, of its Bonds be repurchased at a price per Bond equal to 101.00 per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 25,
+      "quote": "but in any event within two (2) months after the end of each quarter"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 18,
+      "quote": "constitute direct, general, unconditional, unsubordinated and unsecured"
+    }
+  }
+}

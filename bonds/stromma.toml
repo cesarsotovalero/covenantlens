@@ -1,5 +1,6 @@
 url = "https://www.stromma.com/globalassets/sweden/stockholm/about-us/investor-relations/terms-and-conditions-stromma-turism-and-sjofart-ab.pdf"
 sha256 = "0eaa84bb3caa31cd2272aa219e3669ec94641c9daa4bc30a7e57b9d470152993"
+kept_aside = true
 
 [terms]
 issuer = "Strömma Turism & Sjöfart AB (publ)"

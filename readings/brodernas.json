@@ -1,0 +1,132 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "46",
+      "page": 36,
+      "quote": "on its website not later than foursix (46) months after the expiry of each financial year"
+    },
+    "base_rate": {
+      "value": "fixed",
+      "page": 20,
+      "quote": "9.00 per cent"
+    },
+    "call_price": {
+      "value": "108",
+      "page": 15,
+      "quote": "108 per cent. of the Nominal Amount, if the call option is exercised on or after the First Call Date"
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 16,
+      "quote": "more than fifty (50.00) per cent."
+    },
+    "cross_default": {
+      "value": "SEK 5",
+      "page": 42,
+      "quote": "due and payable without such prior written request). 16.3 17.4 Cross-payment default and cross-acceleration (a) Any Financial Indebtedness of a Group Company is not paid when due nor within any originally applicable grace period; or (b) is declared to be or otherwise becomes due and payable prior to …"
+    },
+    "currency": {
+      "value": "none"
+    },
+    "distribution_cap": {
+      "value": "none"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "15",
+      "page": 16,
+      "quote": "(d) before taking into account any extraordinary items and any non-recurring items which are not in line with the ordinary course of business of the Group, in addition to any adjustments made pursuant to item (e) below, in an aggregate amount not exceeding fifteen (15.00) per cent. of EBITDA for the …"
+    },
+    "first_call": {
+      "value": "24",
+      "page": 18,
+      "quote": "means the date twenty-four (24) months after"
+    },
+    "general_basket": {
+      "value": "SEK 5",
+      "page": 22,
+      "quote": "not otherwise permitted by paragraphs (a) to (o) above, in an aggregate amount at any time not exceeding SEK 5,000,000"
+    },
+    "incurrence_cover": {
+      "value": "none"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "none"
+    },
+    "initial_amount": {
+      "value": "none"
+    },
+    "isin": {
+      "value": "NO0013250597",
+      "page": 27,
+      "quote": "ISIN for the Bonds is NO0013250597"
+    },
+    "issue_date": {
+      "value": "2024-06-10",
+      "page": 18,
+      "quote": "10 June 2024"
+    },
+    "issuer": {
+      "value": "Brödernas Group AB (publ)",
+      "page": 20,
+      "quote": "means Brödernas Group AB (publ)"
+    },
+    "leases": {
+      "value": "not debt",
+      "page": 18,
+      "quote": "er than a lease or hire purchase contract which would, in accordance with the Accounting Principles applicable prior to 1 January 2019, have been treated as an operating lease but has subsequent"
+    },
+    "maintenance_cash": {
+      "value": "5",
+      "page": 38,
+      "quote": "SEK 5,000,000"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "8",
+      "page": 38,
+      "quote": "8.00x 31 December 2026 8.00x 31 March 2027 8.00x 30 June 2027 8.00x 30 September 2027 5.50x 31 December 2027 5.50x 31 March 2028 5.50x 30 June 2028 5.50x 30 September 2028 4.00x Each Reference Date thereafter 4.00x"
+    },
+    "margin": {
+      "value": "9",
+      "page": 20,
+      "quote": "9.00 per cent"
+    },
+    "maturity": {
+      "value": "2029-10-10",
+      "page": 17,
+      "quote": "10 October 2029"
+    },
+    "maximum_amount": {
+      "value": "SEK 175",
+      "page": 26,
+      "quote": "maximum aggregate nominal amount of the Bonds issued on the First Issue Date amounted to SEK 175,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 35,
+      "quote": "right to request that all, or only some, of its Bonds are repurchased (whereby the Issuer shall have the obligation to repurchase such Bonds) at a price per Bond equal to 101.00 per cent."
+    },
+    "quarterly_report": {
+      "value": "none"
+    },
+    "ranking": {
+      "value": "secured",
+      "page": 26,
+      "quote": "constitute direct, general, unconditional, unsubordinated and secured"
+    }
+  }
+}

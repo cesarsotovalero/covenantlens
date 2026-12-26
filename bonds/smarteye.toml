@@ -1,5 +1,6 @@
 url = "https://smarteye.se/wp-content/uploads/2025/12/Bond-Terms-and-Conditions-2.pdf"
 sha256 = "ae241716e155b5d5455d8f833c3611f49ace4a84b67bdabf62cb0fd1b662ab99"
+kept_aside = true
 
 [terms]
 issuer = "Smart Eye Aktiebolag (publ)"

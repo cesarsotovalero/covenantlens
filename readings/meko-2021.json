@@ -1,0 +1,136 @@
+{
+  "rules": {
+    "annual_report": {
+      "value": "4",
+      "page": 16,
+      "quote": "but in any event within four (4) months after the end of each financial year"
+    },
+    "base_rate": {
+      "value": "STIBOR",
+      "page": 6,
+      "quote": "STIBOR"
+    },
+    "call_price": {
+      "value": "100",
+      "page": 15,
+      "quote": "months prior to the Final Maturity Date to, but excluding, the Final Maturity Date, at an amount per Bond equal to 100 per cent."
+    },
+    "control_threshold": {
+      "value": "50",
+      "page": 5,
+      "quote": "acquiring fifty (50) per cent"
+    },
+    "cross_default": {
+      "value": "SEK 50",
+      "page": 21,
+      "quote": "due nor within any originally applicable grace period, or is declared to be or otherwise becomes due and payable prior to its specified maturity as a result of an event of default (however described) or (ii) any commitment for any Financial Indebtedness of a Group Company is cancelled or suspended b …"
+    },
+    "currency": {
+      "value": "SEK",
+      "page": 11,
+      "quote": "SEK 1,250,000,000"
+    },
+    "distribution_cap": {
+      "value": "none"
+    },
+    "distribution_leverage": {
+      "value": "none"
+    },
+    "equity_claw": {
+      "value": "none"
+    },
+    "exceptional_cap": {
+      "value": "none"
+    },
+    "first_call": {
+      "value": "54",
+      "page": 15,
+      "quote": "redeem all, but not some only, of the outstanding Bonds in full any time from and including the first Business Day falling six (6) months prior to the Final Maturity Date"
+    },
+    "general_basket": {
+      "value": "SEK 150",
+      "page": 9,
+      "quote": "not permitted by paragraphs (a) to (o) above incurred in the ordinary course of the Group’s business and in an aggregate amount not at any time exceeding SEK 150,000,000"
+    },
+    "incurrence_cover": {
+      "value": "3",
+      "page": 17,
+      "quote": "3.00:1.00"
+    },
+    "incurrence_equity": {
+      "value": "none"
+    },
+    "incurrence_leverage": {
+      "value": "3.5",
+      "page": 17,
+      "quote": "(3.50)"
+    },
+    "initial_amount": {
+      "value": "SEK 1250",
+      "page": 11,
+      "quote": "Nominal Amount of the Initial Bonds is SEK 1,250,000,000"
+    },
+    "isin": {
+      "value": "SE0015660022",
+      "page": 1,
+      "quote": "ISIN: SE0015660022"
+    },
+    "issue_date": {
+      "value": "2021-03-18",
+      "page": 6,
+      "quote": "18 March 2021"
+    },
+    "issuer": {
+      "value": "Mekonomen AB (publ)",
+      "page": 7,
+      "quote": "means Mekonomen AB (publ)"
+    },
+    "leases": {
+      "value": "not debt",
+      "page": 7,
+      "quote": "excluding pension liabilities, Operating Lease"
+    },
+    "maintenance_cash": {
+      "value": "none"
+    },
+    "maintenance_cover": {
+      "value": "none"
+    },
+    "maintenance_equity": {
+      "value": "none"
+    },
+    "maintenance_leverage": {
+      "value": "none"
+    },
+    "margin": {
+      "value": "2.5",
+      "page": 6,
+      "quote": "2.5 per cent."
+    },
+    "maturity": {
+      "value": "2026-03-18",
+      "page": 5,
+      "quote": "“Final Maturity Date” means the date falling five (5) years after the First Issue Date."
+    },
+    "maximum_amount": {
+      "value": "SEK 2000",
+      "page": 12,
+      "quote": "Nominal Amount. The maximum Total Nominal Amount of the Bonds (the Initial Bonds and all Subsequent Bonds) may not exceed SEK 2,000,000,000"
+    },
+    "put_price": {
+      "value": "101",
+      "page": 16,
+      "quote": "right to request that all, or some only, of its Bonds be repurchased at a price per Bond equal to 101 per cent."
+    },
+    "quarterly_report": {
+      "value": "2",
+      "page": 16,
+      "quote": "but in any event within two (2) months after the end of each quarter"
+    },
+    "ranking": {
+      "value": "unsecured",
+      "page": 12,
+      "quote": "constitute direct, general, unconditional, unsubordinated and unsecured"
+    }
+  }
+}
