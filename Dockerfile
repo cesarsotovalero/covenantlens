@@ -1,4 +1,4 @@
-FROM rust:1.100-slim-trixie AS app
+FROM rust:1.101-slim-trixie AS app
 WORKDIR /app
 COPY rust-toolchain.toml Cargo.toml Cargo.lock ./
 # This program must have the same version as the library.
